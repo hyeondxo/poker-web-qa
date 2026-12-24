@@ -12,7 +12,7 @@
 
 **[룰북](docs/rulebook.md)과 테스트 설계([QA Plan](docs/qa-plan.md))까지 끝났고, 게임 엔진을 구현하는 중입니다. 아직 게임은 할 수 없습니다.** 서버는 상태 확인 주소(`GET /health`)만 있고, 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
-엔진에 만든 것: 카드와 셔플
+엔진에 만든 것: 카드와 셔플, 족보 판정
 
 ## 폴더
 
@@ -42,6 +42,17 @@ sbt server/run               # http://localhost:8080/health, 포트는 POKER_POR
 `.sbtopts`의 `--server`는 sbt 2가 뒤에 프로세스를 남기지 않고, 명령 여러 개를 띄어 써도 되게 합니다.
 
 라이브러리를 바꾸면 `sbt dependencyLock`으로 잠금 파일(`deps.lock`)을 다시 만듭니다.
+
+### 족보 판정 함수
+
+`engine` 모듈의 `poker.engine.HandEvaluator.evaluate`에 카드 5~7장을 넣으면 족보 이름(`value.category`), 비교할 수 있는 값(`value`), 그 패를 이루는 5장(`bestFive`)이 나옵니다.
+
+```scala
+import poker.engine.{Card, HandEvaluator}
+
+val cards = "As Ks Qs Js Ts 2d 2c".split(" ").toSeq.flatMap(Card.parse)
+val hand = HandEvaluator.evaluate(cards) // hand.value.category == HandCategory.StraightFlush
+```
 
 ### 화면
 
