@@ -2,21 +2,16 @@
 // 보여 주는 동안 온 다음 핸드의 상태가 덮지 않게 한다. 룰은 계산하지 않고 서버의 events를 나눠 보여 주기만 한다.
 import type { GameState, HandEvent } from './types';
 
-export const STEP_MILLIS = 700;
 /** 이보다 많이 밀리면(봇끼리 빠르게 진행할 때) 중간 상태를 건너뛴다. */
 const MAX_WAITING = 6;
 
-/** 앞의 상태에서 이어서 차례대로 보여 줄 때, 단계마다 보여 줄 events의 길이. 나눌 것이 없으면 빈 배열. */
+/** 앞의 상태에서 이어서 차례대로 보여 줄 때, 단계마다 보여 줄 events의 길이. 나눌 것이 없으면 빈 배열.
+ * 끊는 자리는 서버가 정한다(`hand.replay`). 여기서는 이미 보여 준 것만 뺀다. */
 export function cuts(previous: GameState | null, next: GameState): number[] {
   const hand = next.hand;
-  if (!previous || !hand?.over) return [];
+  if (!previous || !hand?.replay) return [];
   const shown = previous.hand?.number === hand.number ? previous.hand.events.length : 0;
-  const fresh = hand.events.slice(shown);
-  if (!fresh.some((e) => e.type === 'street' || e.type === 'reveal')) return [];
-  const firstAward = hand.events.findIndex((e, i) => i >= shown && e.type === 'award');
-  return hand.events.flatMap((e, i) =>
-    i >= shown && (e.type === 'street' || i === firstAward) ? [i] : [],
-  );
+  return hand.replay.cuts.filter((i) => i >= shown);
 }
 
 type Of<T extends HandEvent['type']> = Extract<HandEvent, { type: T }>;
@@ -86,7 +81,7 @@ export function createPresenter(show: (shown: Shown) => void) {
     show({ ...shown, state: upTo(shown.state, length) });
     timer = setTimeout(() => {
       step(shown, rest);
-    }, STEP_MILLIS);
+    }, shown.state.hand?.replay?.stepMs);
   };
 
   const drain = () => {

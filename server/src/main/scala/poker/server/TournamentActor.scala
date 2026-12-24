@@ -23,7 +23,7 @@ final case class Ticket(code: String, seat: Int, token: String)
 /** 서버가 정하는 값들
   *
   * @param handPauseMillis
-  *   핸드가 끝난 뒤 결과를 볼 시간
+  *   핸드가 끝난 뒤 결과를 볼 시간. 0이 아니면 [[Replay.pauseMillis]]가 공개 시간을 더한다.
   * @param botDelayMillis
   *   봇이 행동하기 전에 기다리는 시간의 범위
   * @param now
@@ -215,7 +215,7 @@ object TournamentActor:
 
     private def scheduleNext(room: Room): Unit =
       if room.betweenHands && !timers.isTimerActive(Msg.NextHand) then
-        val pause = if room.humanDealt then env.handPauseMillis else 0
+        val pause = if room.humanDealt then Replay.pauseMillis(room, env.handPauseMillis) else 0
         timers.startSingleTimer(Msg.NextHand, Msg.NextHand, pause.millis)
 
     private def scheduleBot(room: Room): Unit =

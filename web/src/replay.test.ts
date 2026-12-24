@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
-import { createPresenter, cuts, STEP_MILLIS, upTo, type Shown } from './replay';
+import { createPresenter, cuts, upTo, type Shown } from './replay';
 import { allInState, playingState } from './testing';
-import type { Seat } from './types';
+import type { Hand, Seat } from './types';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -36,7 +36,7 @@ test('보여 주는 동안 온 다음 상태는 끝난 뒤에 보여 준다', ()
   presenter.push({ state: next, receivedAt: 2 });
 
   expect(shown.at(-1)?.state.hand?.board).toEqual([]);
-  vi.advanceTimersByTime(STEP_MILLIS * 4);
+  vi.advanceTimersByTime(700 * 4);
   expect(shown.at(-2)?.state.seats[0]?.stack).toBe(6000);
   expect(shown.at(-1)?.state).toBe(next);
 });
@@ -50,4 +50,19 @@ test('나눠 보여 주는 동안 앞 핸드의 탈락 순위는 남고 이번 �
   state.ranks = { '2': 2, '3': 3 };
 
   expect(upTo(state, 5).ranks).toEqual({ '3': 3 });
+});
+
+test('나눌 자리와 간격은 서버가 준 값을 쓴다', () => {
+  vi.useFakeTimers();
+  const shown: Shown[] = [];
+  const presenter = createPresenter((s) => shown.push(s));
+  const after = allInState();
+  after.hand = { ...(after.hand as Hand), replay: { stepMs: 100, cuts: [8] } };
+
+  presenter.push({ state: playingState(), receivedAt: 0 });
+  presenter.push({ state: after, receivedAt: 1 });
+
+  expect(shown.at(-1)?.state.hand?.events).toHaveLength(8);
+  vi.advanceTimersByTime(100);
+  expect(shown.at(-1)?.state).toBe(after);
 });

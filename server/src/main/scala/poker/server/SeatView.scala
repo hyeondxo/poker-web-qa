@@ -89,8 +89,12 @@ object SeatView:
       "over" -> hand.over,
       // 할 수 있는 행동은 차례인 사람에게만 준다.
       "legal" -> optional(Betting.legalActions(game, viewer))(legal),
+      "replay" -> optional(Option.when(hand.over)(room.handEvents.filter(isPublic)))(replay),
       "events" -> ujson.Arr.from(HandRecord.roundTotals(room.handEvents).flatMap(publicEvent))
     )
+
+  private def replay(shown: Vector[Event]): ujson.Obj =
+    ujson.Obj("stepMs" -> Replay.StepMillis, "cuts" -> ints(Replay.cuts(shown)))
 
   private def legal(value: LegalActions): ujson.Obj =
     def range(amounts: Option[AmountRange]): ujson.Value =
@@ -102,6 +106,9 @@ object SeatView:
       "bet" -> range(value.bet),
       "raiseTo" -> range(value.raiseTo)
     )
+
+  /** `events`에 담는 사건인지. 덱(`HandStarted`)과 손패(`HoleCardsDealt`)는 아니다. */
+  def isPublic(event: Event): Boolean = publicEvent(event, 0).isDefined
 
   /** 핸드에서 일어난 일 가운데 모두가 볼 수 있는 것. 덱(`HandStarted`)과 손패(`HoleCardsDealt`)는 버린다. */
   private def publicEvent(event: Event, total: Int): Option[ujson.Obj] =

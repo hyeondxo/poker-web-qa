@@ -52,6 +52,8 @@ export interface Hand {
   over: boolean;
   legal: Legal | null;
   events: HandEvent[];
+  /** 끝난 핸드를 나눠 보여 주는 방법. 서버가 정하고, 다음 핸드는 이 시간이 지난 뒤에 온다. */
+  replay: { stepMs: number; cuts: number[] } | null;
 }
 
 export interface Level {
