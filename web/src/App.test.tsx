@@ -85,3 +85,31 @@ test('잘못된 토큰은 다시 접속하지 않고 알린다', () => {
 
   expect(screen.getByTestId('fatal-error').textContent).toBe('이 자리의 링크가 올바르지 않습니다.');
 });
+
+test('닉네임은 코드 포인트로 10자까지 들어간다', () => {
+  render(<App />);
+  const input = screen.getByTestId<HTMLInputElement>('nickname-input');
+  const type = (value: string) => fireEvent.change(input, { target: { value } });
+
+  // maxLength는 UTF-16 단위라 이모지를 5개에서 막는다.
+  expect(input.getAttribute('maxlength')).toBeNull();
+  type('😀'.repeat(10));
+  expect(input.value).toBe('😀'.repeat(10));
+  // 가득 찬 뒤에는 더 들어가지 않는다.
+  type('a' + '😀'.repeat(10));
+  expect(input.value).toBe('😀'.repeat(10));
+  type('');
+  type('가'.repeat(12));
+  expect(input.value).toBe('가'.repeat(10));
+});
+
+test('글자를 조합하는 동안에는 자르지 않고 끝나면 자른다', () => {
+  render(<App />);
+  const input = screen.getByTestId<HTMLInputElement>('nickname-input');
+
+  fireEvent.compositionStart(input);
+  fireEvent.input(input, { target: { value: '가'.repeat(10) + 'ㄴ' }, isComposing: true });
+  expect(input.value).toBe('가'.repeat(10) + 'ㄴ');
+  fireEvent.compositionEnd(input);
+  expect(input.value).toBe('가'.repeat(10));
+});
