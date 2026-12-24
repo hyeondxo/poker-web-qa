@@ -12,13 +12,14 @@
 
 **[룰북](docs/rulebook.md)과 테스트 설계([QA Plan](docs/qa-plan.md))까지 끝났고, 게임 엔진을 구현하는 중입니다. 아직 게임은 할 수 없습니다.** 서버는 상태 확인 주소(`GET /health`)만 있고, 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
-엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위. 시나리오 재생은 아직 없습니다.
+엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위, 시나리오 재생. 차례 제한 시간(ON01~ON03)은 아직 없습니다.
 
 ## 폴더
 
 | 폴더 | 내용 |
 |---|---|
 | `engine/` | 룰만 계산하는 순수 Scala 모듈 |
+| `scenario/` | 시나리오 파일을 엔진에서 재생하는 모듈 |
 | `server/` | Pekko HTTP 서버 |
 | `web/` | React 화면 |
 | `oracle/` | 새 족보 평가기의 답을 대조할 TypeScript 평가기 |
@@ -53,6 +54,19 @@ import poker.engine.{Card, HandEvaluator}
 val cards = "As Ks Qs Js Ts 2d 2c".split(" ").toSeq.flatMap(Card.parse)
 val hand = HandEvaluator.evaluate(cards) // hand.value.category == HandCategory.StraightFlush
 ```
+
+### 시나리오 재생
+
+[시나리오 형식](docs/scenario-format.md)의 JSON 파일을 엔진에서 재생해 5절의 기록을 냅니다. 경로는 저장소 맨 위를 기준으로 읽습니다.
+
+```bash
+sbt "scenario/run 시나리오.json"                 # 기록을 화면에 씀 (sbt의 로그가 함께 나옴)
+sbt "scenario/run 시나리오.json 기록.json"       # 기록을 파일로 씀
+```
+
+- 잘못된 파일, 거절된 `action`, 끝나지 않은 핸드 뒤의 핸드는 오류로 끝납니다. `level`, `advance`, `mark`, `attempt`를 쓸 수 있습니다.
+- 서버에서만 쓰는 사건(`disconnect` 등)과 칸(`tab`, `from`, `token`, `turn`의 기본값이 아닌 값), 자리 비움으로 시작하는 자리, 접속한 사람이 없는 상황은 오류로 알립니다.
+- 차례 제한 시간은 아직 없습니다. `advance`는 레벨 시간에만 쓰이고, `turnRemainingSec`은 `null`, `extraTimeSec`은 파일의 값 그대로입니다.
 
 ### 화면
 
