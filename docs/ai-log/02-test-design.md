@@ -33,10 +33,11 @@
 | 기대 결과를 세 가지 방법으로 구해 비교 | 처음 5건 어긋남, 고친 뒤 0건 |
 | 총괄 AI가 계산기를 따로 새로 만들어 케이스 40개를 재생 | 비교한 값 728개가 모두 같음. 계산기들은 저장소에 넣지 않음 |
 | `scripts/check-public.sh` | 0건 |
-| `scripts/scan-secrets.sh`, GitHub Actions | 미확인(커밋한 뒤 확인) |
+| `scripts/scan-secrets.sh` | 비밀값 0건(이 문서들을 커밋한 뒤 커밋 17개를 검사) |
+| GitHub Actions의 작업 4개(Scala, web, oracle, 검사) | 커밋 `e93d50c569da`에서 모두 통과([실행 기록](https://github.com/hyeondxo/poker-web-qa/actions/runs/51659586059)) |
 
 **이 확인의 한계:** 모두 AI가 했으므로 룰북을 똑같이 잘못 읽은 것은 드러나지 않습니다. Leo의 검수로 봅니다.
 
 ## PR
 
-아직 없음
+[#3](https://github.com/hyeondxo/poker-web-qa/pull/3)
