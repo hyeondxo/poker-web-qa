@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "name": "R18-01",
+  "seats": [
+    {"seat": 1, "stack": 3000},
+    {"seat": 2, "stack": 3000},
+    {"seat": 3, "stack": 3000},
+    {"seat": 4, "stack": 3000}
+  ],
+  "button": 4,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["3c", "Qh", "9h", "As", "2d", "8c", "9d", "5s", "9s", "Ts", "2s", "Jd", "4h"],
+      "events": [
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 4, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 4, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 200},
+        {"type": "action", "seat": 3, "action": "raise", "amount": 600},
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 1, "action": "fold"},
+        {"type": "action", "seat": 2, "action": "call"}
+      ]
+    }
+  ]
+}

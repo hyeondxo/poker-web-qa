@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "name": "ON05-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 3,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["2d", "8d", "2s", "2h", "7c", "3c", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "disconnect", "seat": 2},
+        {"type": "advance", "seconds": 14},
+        {"type": "mark", "name": "s14"},
+        {"type": "advance", "seconds": 2},
+        {"type": "mark", "name": "s16"},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "raise", "amount": 300},
+        {"type": "advance", "seconds": 18},
+        {"type": "connect", "seat": 2},
+        {"type": "mark", "name": "back"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 500},
+        {"type": "action", "seat": 3, "action": "fold"},
+        {"type": "action", "seat": 1, "action": "fold"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "formatVersion": 1,
+  "name": "R09-01",
+  "seats": [
+    {"seat": 1, "stack": 3000},
+    {"seat": 2, "stack": 330},
+    {"seat": 3, "stack": 3000},
+    {"seat": 4, "stack": 399}
+  ],
+  "button": 4,
+  "level": 4,
+  "hands": [
+    {
+      "deck": ["Kh", "As", "Ks", "8d", "3c", "Ac", "3d", "7d", "2c", "9h", "Jd", "4s", "Qc"],
+      "events": [
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 130},
+        {"type": "mark", "name": "c"},
+        {"type": "attempt", "id": "x329", "seat": 3, "action": "raise", "amount": 329},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 4, "action": "raise", "amount": 199},
+        {"type": "mark", "name": "a"},
+        {"type": "attempt", "id": "re", "seat": 1, "action": "raise", "amount": 399},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "mark", "name": "c2"},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"}
+      ]
+    }
+  ]
+}

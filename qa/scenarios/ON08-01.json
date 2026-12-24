@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "name": "ON08-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "connect", "seat": 1, "tab": "second"},
+        {"type": "attempt", "id": "old", "seat": 1, "action": "call", "tab": "main"},
+        {"type": "mark", "name": "after"},
+        {"type": "action", "seat": 1, "action": "call", "tab": "second"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "mark", "name": "flop"}
+      ]
+    }
+  ]
+}

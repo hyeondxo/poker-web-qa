@@ -1,0 +1,45 @@
+{
+  "id": "R01-02",
+  "title": "스몰 블라인드와 빅 블라인드가 함께 탈락",
+  "rules": ["R01", "R05", "R12"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [3, 7],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 3,000, 2번 400, 3번 600, 4번 3,000, 5번 3,000",
+    "1번째 핸드의 패: 2번 8♦ 7♣, 3번 10♦ 6♣, 4번 A♠ A♥. 보드 2♣ 9♥ J♦ 4♠ K♣"
+  ],
+  "scenario": "qa/scenarios/R01-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["첫 핸드에서 2번(SB)과 3번(BB)을 함께 탈락시킨다.", "두 번째 핸드에서 5번과 1번이 폴드한다.", "세 번째 핸드를 플랍까지 진행한다."],
+  "expected": {
+    "text": [
+      "두 번째 핸드는 버튼이 빈자리 2번, SB 없음, BB 4번이다. 아무도 스몰 블라인드를 내지 않는다.",
+      "모두 폴드하면 BB 100은 콜되지 않은 금액이라 4번에게 돌아가고, 나눌 팟이 없다.",
+      "세 번째 핸드는 버튼이 빈자리 3번, SB 4번, BB 5번이다. 플랍의 첫 차례는 버튼 왼쪽인 4번이다."
+    ],
+    "check": {
+      "marks": {
+        "h2": {
+          "positions": {"button": 2, "smallBlind": null, "bigBlind": 4},
+          "potTotal": 100,
+          "toAct": 5,
+          "stacks": {"1": 3000, "4": 3900, "5": 3000}
+        },
+        "h3": {"positions": {"button": 3, "smallBlind": 4, "bigBlind": 5}, "toAct": 1},
+        "flop": {"toAct": 4, "street": "flop"}
+      },
+      "hands": [
+        {
+          "number": 2,
+          "refunds": [{"seat": 4, "amount": 100}],
+          "pots": [],
+          "stacks": {"1": 3000, "2": 0, "3": 0, "4": 4000, "5": 3000}
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

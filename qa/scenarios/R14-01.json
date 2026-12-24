@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "name": "R14-01",
+  "seats": [
+    {"seat": 1, "stack": 400},
+    {"seat": 2, "stack": 900},
+    {"seat": 3, "stack": 1500},
+    {"seat": 4, "stack": 3000},
+    {"seat": 5, "stack": 3000}
+  ],
+  "button": 2,
+  "level": 1,
+  "hands": [
+    {
+      "deck": ["Kh", "Td", "2d", "As", "Ks", "7d", "8c", "2h", "Ah", "7c", "2c", "9h", "Jd", "4s", "Kc"],
+      "events": [
+        {"type": "action", "seat": 5, "action": "raise", "amount": 525},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "raise", "amount": 900},
+        {"type": "action", "seat": 3, "action": "raise", "amount": 1500},
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 5, "action": "fold"}
+      ]
+    }
+  ]
+}

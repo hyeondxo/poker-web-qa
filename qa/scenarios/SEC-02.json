@@ -1,0 +1,20 @@
+{
+  "formatVersion": 1,
+  "name": "SEC-02",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "attempt", "id": "a", "seat": 3, "action": "raise", "amount": 300},
+        {"type": "attempt", "id": "b", "seat": 2, "action": "call"},
+        {"type": "mark", "name": "same"},
+        {"type": "action", "seat": 1, "action": "fold"},
+        {"type": "attempt", "id": "c", "seat": 1, "action": "call"},
+        {"type": "mark", "name": "after"}
+      ]
+    }
+  ]
+}

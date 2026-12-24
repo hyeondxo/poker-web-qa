@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "name": "R06-01",
+  "seats": [{"seat": 1, "stack": 2000}, {"seat": 2, "stack": 350}, {"seat": 3, "stack": 2000}],
+  "button": 1,
+  "level": 4,
+  "hands": [
+    {
+      "deck": ["8d", "As", "2d", "7c", "Ah", "2h", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "mark", "name": "short"},
+        {"type": "attempt", "id": "s149", "seat": 2, "action": "bet", "amount": 149},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "mark", "name": "bb"},
+        {"type": "attempt", "id": "b199", "seat": 3, "action": "bet", "amount": 199},
+        {"type": "action", "seat": 3, "action": "bet", "amount": 200},
+        {"type": "action", "seat": 1, "action": "fold"},
+        {"type": "action", "seat": 2, "action": "call"}
+      ]
+    }
+  ]
+}

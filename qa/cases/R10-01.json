@@ -1,0 +1,57 @@
+{
+  "id": "R10-01",
+  "title": "남은 상대가 모두 올인이면 레이즈할 수 없음",
+  "rules": ["R10", "R08", "R13", "R17"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [4, 5, 6],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 3,000, 2번 500, 3번 800",
+    "1번째 핸드의 패: 1번 K♠ K♥, 2번 A♠ A♥, 3번 8♦ 7♣. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/R10-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번이 콜한 뒤 2번이 올인 500, 3번이 올인 800을 한다.", "1번이 1,200과 올인으로 레이즈해 본 뒤 콜한다."],
+  "expected": {
+    "text": [
+      "1번은 더 낼 금액(700)이 폭(400)보다 크지만, 상대가 모두 올인이라 콜이나 폴드만 된다.",
+      "콜하면 더 묻지 않고 세 명의 패와 보드 5장을 연다.",
+      "메인팟 1,500은 2번, 사이드팟 600은 1번이 받는다."
+    ],
+    "check": {
+      "attempts": {
+        "r1200": {"accepted": false, "reason": "ILLEGAL_ACTION"},
+        "shove": {"accepted": false, "reason": "ILLEGAL_ACTION"}
+      },
+      "marks": {
+        "a": {
+          "toAct": 1,
+          "legal": {"fold": true, "check": false, "callTo": 800, "bet": null, "raiseTo": null}
+        },
+        "end": {"handOver": true, "stacks": {"1": 2800, "2": 1500, "3": 0}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [],
+          "pots": [
+            {
+              "amount": 1500,
+              "eligible": [1, 2, 3],
+              "winners": [{"seat": 2, "amount": 1500}]
+            },
+            {
+              "amount": 600,
+              "eligible": [1, 3],
+              "winners": [{"seat": 1, "amount": 600}]
+            }
+          ],
+          "shown": [1, 2, 3]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

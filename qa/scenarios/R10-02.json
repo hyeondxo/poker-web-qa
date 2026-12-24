@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "name": "R10-02",
+  "seats": [{"seat": 1, "stack": 200}, {"seat": 2, "stack": 250}, {"seat": 3, "stack": 3000}],
+  "button": 1,
+  "level": 5,
+  "hands": [
+    {
+      "deck": ["8d", "Ks", "As", "7c", "Kh", "Ah", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "call"}
+      ]
+    }
+  ]
+}

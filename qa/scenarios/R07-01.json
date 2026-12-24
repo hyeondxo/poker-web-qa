@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "name": "R07-01",
+  "seats": [{"seat": 1, "stack": 5000}, {"seat": 2, "stack": 5000}, {"seat": 3, "stack": 5000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "action", "seat": 1, "action": "raise", "amount": 250},
+        {"type": "mark", "name": "a"},
+        {"type": "attempt", "id": "x399", "seat": 2, "action": "raise", "amount": 399},
+        {"type": "action", "seat": 2, "action": "raise", "amount": 400},
+        {"type": "mark", "name": "b"},
+        {"type": "action", "seat": 3, "action": "raise", "amount": 900},
+        {"type": "mark", "name": "c"},
+        {"type": "attempt", "id": "x1399", "seat": 1, "action": "raise", "amount": 1399},
+        {"type": "action", "seat": 1, "action": "raise", "amount": 1400},
+        {"type": "action", "seat": 2, "action": "fold"},
+        {"type": "action", "seat": 3, "action": "fold"}
+      ]
+    }
+  ]
+}

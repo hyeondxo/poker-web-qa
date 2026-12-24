@@ -1,0 +1,33 @@
+{
+  "formatVersion": 1,
+  "name": "ON10-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "leave", "seat": 3},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "mark", "name": "flop"},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 100},
+        {"type": "action", "seat": 1, "action": "fold"}
+      ]
+    },
+    {
+      "deck": [],
+      "events": [
+        {"type": "mark", "name": "h2"},
+        {"type": "action", "seat": 2, "action": "fold"},
+        {"type": "connect", "seat": 3},
+        {"type": "mark", "name": "back"}
+      ]
+    },
+    {
+      "deck": [],
+      "events": [{"type": "mark", "name": "h3"}]
+    }
+  ]
+}

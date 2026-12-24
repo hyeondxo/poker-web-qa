@@ -1,0 +1,34 @@
+{
+  "id": "ON01-01",
+  "title": "추가 시간의 차감과 시간 초과",
+  "rules": ["ON01", "ON02", "ON03"],
+  "priority": "P2",
+  "runsOn": ["server"],
+  "features": [16],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 3번",
+    "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000",
+    "1번째 핸드의 패: 1번 A♠ A♥, 2번 8♦ 7♣. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/ON01-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["3번이 45초 만에 콜한다.", "플랍의 자기 차례에 74초를 보내고, 2초를 더 보낸다.", "턴에서 200의 베팅을 받고 31초를 보낸다."],
+  "expected": {
+    "text": [
+      "45초 만에 콜하면 추가 시간이 45초 남는다.",
+      "플랍에서 74초가 지났을 때는 아직 3번의 차례이고 추가 시간은 1초다.",
+      "2초를 더 보내면 체크로 처리되고 추가 시간은 0초다.",
+      "턴에서는 30초만 주어지고, 넘기면 폴드로 처리된다. 두 번 연속이라 자리 비움이 된다."
+    ],
+    "check": {
+      "marks": {
+        "edge": {"toAct": 3, "turnRemainingSec": 0, "extraTimeSec": {"3": 1}},
+        "checked": {"street": "turn", "toAct": 1, "folded": [], "extraTimeSec": {"3": 0}, "away": []},
+        "folded": {"folded": [3], "away": [3], "toAct": 1, "street": "river"},
+        "end": {"stacks": {"1": 3400, "2": 2700, "3": 2900}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}
