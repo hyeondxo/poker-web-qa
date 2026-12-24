@@ -1,4 +1,4 @@
-// 모듈 두 개: engine(순수 룰 계산), server(HTTP).
+// 모듈 세 개: engine(순수 룰 계산), scenario(시나리오 재생), server(HTTP).
 // 3.9.0 LTS는 sbt 2.1.4가 안에서 쓰는 Scala와 버전이 같아 dependencyLock이 실패한다(sbt/sbt#9184).
 // 그래서 Pekko 2.0도 빌드에 쓰는 3.3 LTS를 쓴다.
 ThisBuild / scalaVersion := "3.3.9"
@@ -11,7 +11,7 @@ val pekkoVersion = "2.0.0"
 val pekkoHttpVersion = "2.0.1"
 
 lazy val root = (project in file("."))
-  .aggregate(engine, server)
+  .aggregate(engine, scenario, server)
   .settings(
     name := "poker-web-qa",
     publish / skip := true
@@ -33,6 +33,18 @@ lazy val engine = (project in file("engine"))
         .distinct
       if (external.nonEmpty) sys.error(s"engine의 외부 실행 의존성: ${external.mkString(", ")}")
     }
+  )
+
+// 시나리오 파일을 읽어 engine에서 재생한다. JSON 라이브러리는 engine에 넣지 않고 여기에 둔다.
+lazy val scenario = (project in file("scenario"))
+  .dependsOn(engine)
+  .settings(
+    name := "poker-scenario",
+    libraryDependencies ++= Seq("com.lihaoyi" %% "ujson" % "4.4.3", munit),
+    Compile / run / fork := true,
+    // 파일 경로는 저장소 맨 위를 기준으로 읽는다.
+    Compile / run / baseDirectory := (ThisBuild / baseDirectory).value,
+    Compile / run / outputStrategy := Some(StdoutOutput)
   )
 
 lazy val server = (project in file("server"))
