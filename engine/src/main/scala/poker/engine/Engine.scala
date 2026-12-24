@@ -8,15 +8,21 @@ object Engine:
   /** 명령을 받아들이면 일어날 이벤트를, 아니면 거절 이유를 돌려준다. 상태는 바꾸지 않는다. */
   def decide(state: GameState, command: Command): Either[Rejection, Vector[Event]] =
     command match
-      case Command.SeatPlayers(stacks)            => seatPlayers(state, stacks)
-      case Command.StartHand(deck, level, button) =>
-        startHand(state, deck, level, button).map(proceed(state, _))
+      case seat: Command.SeatPlayers       => seatPlayers(state, seat)
+      case Command.StartHand(deck, button) =>
+        startHand(state, deck, button).map(proceed(state, _))
+      case Command.Advance(millis)   => advance(state, millis)
       case Command.Act(seat, action) => act(state, seat, action).map(proceed(state, _))
 
   /** 이벤트 하나를 반영한다. `decide`가 만든 순서대로 넣어야 한다. */
   def apply(state: GameState, event: Event): GameState =
     event match
-      case Event.PlayersSeated(stacks) => GameState(stacks, None)
+      case Event.PlayersSeated(stacks, clock) =>
+        GameState(stacks, None, Some(clock), Map.empty)
+
+      case Event.TimeAdvanced(clock) => state.copy(clock = Some(clock))
+
+      case Event.PlayersRanked(ranks) => state.copy(ranks = state.ranks ++ ranks)
 
       case Event.HandStarted(number, level, positions, deck) =>
         val inPlay = state.stacks.filter(_._2 > 0).keySet
@@ -44,7 +50,7 @@ object Engine:
           over = false,
           secrets = Secrets(Map.empty, deck)
         )
-        GameState(state.stacks, Some(hand))
+        state.copy(hand = Some(hand))
 
       case Event.BlindPosted(seat, _, amount) => pay(state, seat, amount)
 
@@ -109,7 +115,7 @@ object Engine:
         committed = hand.committed.updated(seat, hand.committed(seat) - amount)
       )
     }
-    GameState(state.stacks.updated(seat, state.stacks(seat) + amount), returned.hand)
+    returned.copy(stacks = state.stacks.updated(seat, state.stacks(seat) + amount))
 
   /** 팟에서 스택으로 칩을 옮긴다. 합은 바뀌지 않는다. */
   private def award(state: GameState, amount: Int, winners: Vector[Payout]): GameState =
@@ -117,7 +123,10 @@ object Engine:
     val stacks = winners.foldLeft(state.stacks) { (stacks, payout) =>
       stacks.updated(payout.seat, stacks(payout.seat) + payout.amount)
     }
-    GameState(stacks, state.hand.map(hand => hand.copy(awarded = hand.awarded + amount)))
+    state.copy(
+      stacks = stacks,
+      hand = state.hand.map(hand => hand.copy(awarded = hand.awarded + amount))
+    )
 
   /** 저장한 이벤트로 상태를 되살린다. */
   def replay(events: Iterable[Event], from: GameState = GameState.empty): GameState =
@@ -125,7 +134,7 @@ object Engine:
 
   private def updateHand(state: GameState)(change: HandState => HandState): GameState =
     require(state.hand.isDefined, "진행 중인 핸드가 없습니다")
-    GameState(state.stacks, state.hand.map(change))
+    state.copy(hand = state.hand.map(change))
 
   /** 스택에서 핸드로 칩을 옮긴다. 합은 바뀌지 않는다. */
   private def pay(state: GameState, seat: Int, amount: Int): GameState =
@@ -136,12 +145,14 @@ object Engine:
         committed = hand.committed.updated(seat, hand.committed.getOrElse(seat, 0) + amount)
       )
     }
-    GameState(state.stacks.updated(seat, state.stacks(seat) - amount), paid.hand)
+    paid.copy(stacks = state.stacks.updated(seat, state.stacks(seat) - amount))
 
   private def seatPlayers(
       state: GameState,
-      stacks: Map[Int, Int]
+      command: Command.SeatPlayers
   ): Either[Rejection, Vector[Event]] =
+    import command.{level, levelDurationSec as duration, stacks}
+    val remaining = command.levelRemainingSec.getOrElse(duration)
     val valid =
       stacks.keys.forall(seat => seat >= Seats.Min && seat <= Seats.Max) &&
         stacks.values.forall(_ >= 0) &&
@@ -149,12 +160,23 @@ object Engine:
         stacks.values.map(_.toLong).sum <= Int.MaxValue
     if state.stacks.nonEmpty then Left(Rejection.AlreadySeated)
     else if !valid then Left(Rejection.InvalidSeats)
-    else Right(Vector(Event.PlayersSeated(stacks)))
+    else if level < 1 || level > Blinds.levels.size then Left(Rejection.InvalidLevel)
+    else if duration < 1 || remaining < 1 || remaining > duration then Left(Rejection.InvalidTime)
+    else
+      val clock = LevelClock(level, duration * 1000L, remaining * 1000L)
+      Right(Vector(Event.PlayersSeated(stacks, clock)))
+
+  private def advance(state: GameState, millis: Long): Either[Rejection, Vector[Event]] =
+    state.clock.toRight(Rejection.NotSeated).flatMap { clock =>
+      if millis < 0 then Left(Rejection.InvalidTime)
+      // 토너먼트가 끝나면 시계를 멈춘다.
+      else if state.finished then Right(Vector.empty)
+      else Right(Vector(Event.TimeAdvanced(clock.advance(millis))))
+    }
 
   private def startHand(
       state: GameState,
       deck: Vector[Card],
-      level: Int,
       button: Option[Int]
   ): Either[Rejection, Vector[Event]] =
     val players = state.stacks.filter(_._2 > 0).keySet
@@ -166,9 +188,10 @@ object Engine:
     if state.hand.exists(!_.over) then Left(Rejection.HandInProgress)
     else if players.size < 2 then Left(Rejection.NotEnoughPlayers)
     else if deck.size != 52 || deck.distinct.size != 52 then Left(Rejection.InvalidDeck)
-    else if level < 1 then Left(Rejection.InvalidLevel)
     else
       positions.toRight(Rejection.InvalidButton).map { positions =>
+        // R04: 핸드의 레벨은 시작할 때 정한다. 앉기 전에는 사람이 없어 여기에 오지 않는다.
+        val level = state.clock.get.level
         val blinds = Blinds.ofLevel(level)
         def post(seat: Int, kind: BlindKind, amount: Int) =
           Event.BlindPosted(seat, kind, amount.min(state.stacks(seat)))
@@ -223,5 +246,7 @@ object Engine:
             val count = if street == Street.Flop then 3 else 1
             val event = Event.StreetDealt(street, hand.secrets.deck.take(count))
             loop(apply(current, event), all :+ event)
-          else all ++ Showdown.finish(current)
+          else
+            val ending = Showdown.finish(current)
+            all ++ ending ++ Tournament.rank(replay(ending, current))
     loop(replay(events, state), events)

@@ -76,11 +76,23 @@ final case class HandState private[engine] (
   *   자리마다 아직 내지 않은 칩
   * @param hand
   *   진행 중이거나 마지막으로 끝난 핸드
+  * @param clock
+  *   레벨과 남은 시간. 앉기 전에는 없다.
+  * @param ranks
+  *   순위가 정해진 자리(R21, R22)
   */
-final case class GameState private[engine] (stacks: Map[Int, Int], hand: Option[HandState]):
+final case class GameState private[engine] (
+    stacks: Map[Int, Int],
+    hand: Option[HandState],
+    clock: Option[LevelClock],
+    ranks: Map[Int, Int]
+):
+  /** 한 명이 칩을 모두 가졌는지(R21) */
+  def finished: Boolean = ranks.values.exists(_ == 1)
+
   /** 언제나 처음 앉을 때의 합과 같다. */
   def totalChips: Int =
     stacks.values.sum + hand.filterNot(_.over).fold(0)(h => h.committed.values.sum - h.awarded)
 
 object GameState:
-  val empty: GameState = GameState(Map.empty, None)
+  val empty: GameState = GameState(Map.empty, None, None, Map.empty)

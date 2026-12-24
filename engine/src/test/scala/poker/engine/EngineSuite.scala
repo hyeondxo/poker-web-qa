@@ -10,7 +10,7 @@ class EngineSuite extends munit.FunSuite:
     val seat = Command.SeatPlayers(stacks)
     val commands = List(
       seat,
-      Command.StartHand(Deck.standard, 2, Some(1)),
+      Command.StartHand(Deck.standard, Some(1)),
       Command.Act(1, Action.Call),
       Command.Act(2, Action.Call),
       Command.Act(3, Action.Check)
@@ -30,7 +30,7 @@ class EngineSuite extends munit.FunSuite:
       Left(Rejection.NotYourTurn)
     )
     assertEquals(
-      Engine.decide(state, Command.StartHand(Deck.standard, 2, None)),
+      Engine.decide(state, Command.StartHand(Deck.standard, None)),
       Left(Rejection.HandInProgress)
     )
 
@@ -41,10 +41,10 @@ class EngineSuite extends munit.FunSuite:
       Left(Rejection.InvalidSeats)
     )
     assertEquals(
-      Engine.decide(seated, Command.StartHand(Deck.standard.take(9), 2, Some(1))),
+      Engine.decide(seated, Command.StartHand(Deck.standard.take(9), Some(1))),
       Left(Rejection.InvalidDeck)
     )
     assertEquals(
-      Engine.decide(seated, Command.StartHand(Deck.standard, 2, Some(5))),
+      Engine.decide(seated, Command.StartHand(Deck.standard, Some(5))),
       Left(Rejection.InvalidButton)
     )
