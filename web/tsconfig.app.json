@@ -1,0 +1,9 @@
+{
+  // 브라우저에서 도는 코드. Node 전용 값을 쓰면 타입 검사가 실패한다.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"]
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/test-setup.ts"]
+}

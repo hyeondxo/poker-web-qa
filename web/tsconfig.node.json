@@ -1,0 +1,8 @@
+{
+  // Node에서 도는 설정 파일과 테스트
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"]
+  },
+  "include": ["vite.config.ts", "src/**/*.test.ts", "src/**/*.test.tsx", "src/test-setup.ts"]
+}
