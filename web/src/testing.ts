@@ -104,6 +104,7 @@ export function playingState(hand: Partial<Hand> = {}): GameState {
       board: [],
       pot: 150,
       pots: [],
+      replay: null,
       toAct: 1,
       over: false,
       legal: {
@@ -143,6 +144,7 @@ export function allInState(): GameState {
       toAct: null,
       over: true,
       legal: null,
+      replay: { stepMs: 700, cuts: [5, 6, 7, 8] },
       events: [
         ...hand.events,
         { type: 'action', seat: 1, action: 'raise', amount: 3000, paid: 2950 },
