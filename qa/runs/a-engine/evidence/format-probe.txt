@@ -1,0 +1,64 @@
+같은 입력을 두 번 재생한 답이 같음: True
+[ 같음] 기본 → 재생 
+[ 같음] 사건이 없음, 핸드 중간에서 끝남 → 재생 
+[ 같음] 덱 0장 → 재생 ["3c", "3d", "3h"]
+[ 같음] 버전 2 → 오류 읽기: 파일: formatVersion 칸은 1 이상 1 이하여야 합니다
+[ 같음] 버전 없음 → 오류 읽기: 파일: formatVersion 칸이 없습니다
+[ 같음] 이름 없음 → 오류 읽기: 파일: name 칸이 없습니다
+[ 같음] 이름 0자 → 오류 읽기: name은 1~50자입니다
+[ 같음] 이름 50자 → 재생 
+[ 같음] 이름 51자 → 오류 읽기: name은 1~50자입니다
+[ 같음] 한 자리 → 오류 읽기: seats는 2~9개입니다
+[ 같음] 자리 번호 겹침 → 오류 읽기: 자리 번호가 겹칩니다
+[ 같음] 자리 0 → 오류 읽기: seats[0]: seat 칸은 1 이상 9 이하여야 합니다
+[ 같음] 자리 10 → 오류 읽기: seats[0]: seat 칸은 1 이상 9 이하여야 합니다
+[ 같음] 칩 있는 사람이 한 명 → 오류 읽기: 칩이 있는 자리가 2개 이상이어야 합니다
+[ 같음] 음수 칩 → 오류 읽기: seats[1]: stack 칸은 0 이상 2147483647 이하여야 합니다
+[ 같음] 소수 칩 → 오류 읽기: seats[0]: stack 칸은 정수 값이어야 합니다
+[ 같음] 빈자리 버튼 → 오류 읽기: button은 칩이 있는 자리여야 합니다
+[ 같음] 칩이 0인 버튼 → 오류 읽기: button은 칩이 있는 자리여야 합니다
+[ 같음] 레벨 0 → 오류 읽기: 파일: level 칸은 1 이상 11 이하여야 합니다
+[ 같음] 레벨 12 → 오류 읽기: 파일: level 칸은 1 이상 11 이하여야 합니다
+[ 같음] 레벨 11 → 재생 
+[ 같음] 레벨 시간 0 → 오류 읽기: 파일: levelDurationSec 칸은 1 이상 2147483647 이하여야 합니다
+[ 같음] 남은 시간이 레벨 시간보다 큼 → 오류 읽기: 파일: levelRemainingSec 칸은 1 이상 60 이하여야 합니다
+[ 같음] 남은 시간 0 → 오류 읽기: 파일: levelRemainingSec 칸은 1 이상 180 이하여야 합니다
+[ 같음] 남은 시간의 기본값은 레벨 시간 → 재생 {"number": 2, "remainingSec": 77}
+[ 같음] 핸드 0개 → 오류 읽기: hands는 1개 이상입니다
+[ 같음] 카드 겹침 → 오류 읽기: hands[0]: 덱에 같은 카드가 있습니다
+[ 같음] 없는 카드 → 오류 읽기: hands[0].deck[0]: 카드가 아닙니다
+[ 같음] 10s로 적은 카드 → 오류 읽기: hands[0].deck[0]: 카드가 아닙니다
+[ 같음] 끝나지 않은 핸드 다음에 핸드 → 오류 재생: hands[1]: 앞 핸드가 끝나지 않았습니다
+[ 같음] 거절된 action → 오류 재생: hands[0].events[0]: 거절됨 (NOT_YOUR_TURN)
+[ 같음] 금액 없는 raise → 오류 읽기: hands[0].events[0]: amount 칸이 없습니다
+[ 같음] action의 금액 0 → 오류 읽기: hands[0].events[0]: amount는 1 이상입니다
+[ 같음] attempt id 겹침 → 오류 읽기: attempt의 id가 겹칩니다
+[ 같음] attempt id 없음 → 오류 읽기: hands[0].events[0]: id 칸이 없습니다
+[ 같음] advance 0초 → 오류 읽기: hands[0].events[0]: seconds 칸은 1 이상 2147483647 이하여야 합니다
+[ 같음] 모르는 사건 → 오류 읽기: hands[0].events[0]: 모르는 type wait
+[ 같음] 모르는 행동 → 오류 읽기: hands[0].events[0]: 모르는 action allin
+[정해지지 않음] 금액이 붙은 call → 오류 읽기: hands[0].events[0]: amount는 bet과 raise에만 씁니다
+[정해지지 않음] mark 이름 겹침 → 오류 읽기: mark의 이름은 겹치지 않아야 하고 end 는 쓸 수 없습니다
+[정해지지 않음] mark 이름 end → 오류 읽기: mark의 이름은 겹치지 않아야 하고 end 는 쓸 수 없습니다
+[ 같음] 차례가 아닌 자리 → 재생 {"a": {"accepted": false, "reason": "NOT_YOUR_TURN"}}
+[정해지지 않음] 빈자리의 attempt → 재생 {"a": {"accepted": false, "reason": "NOT_YOUR_TURN"}}
+[ 같음] 탈락한 자리의 attempt → 재생 {"a": {"accepted": false, "reason": "NOT_YOUR_TURN"}}
+[ 같음] 핸드가 끝난 뒤의 attempt → 재생 {"a": {"accepted": false, "reason": "NOT_YOUR_TURN"}, "b": {"accepted": false, "reason": "NOT_YOUR_TURN"}}
+[ 같음] 할 수 없고 칩도 넘는 금액 → 재생 {"a": {"accepted": false, "reason": "ILLEGAL_ACTION"}}
+[ 같음] 칩을 넘고 아주 큰 금액 → 재생 {"a": {"accepted": false, "reason": "INSUFFICIENT_CHIPS"}, "b": {"accepted": false, "reason": "INSUFFICIENT_CHIPS"}, "c": {"accepted": false, "reason": "INSUFFICIENT_CHIPS"}}
+[다름] 0과 음수 금액 → 오류 읽기: hands[0].events[2]: amount는 -2147483648 이상입니다
+[ 같음] 차례가 아니고 음수 금액 → 재생 {"a": {"accepted": false, "reason": "NOT_YOUR_TURN"}}
+[ 같음] 봇 → 재생 [1]
+[ 같음] 사람이 탈락하고 봇만 남음 → 재생 ["running", {"2": 3}, [2]]
+[ 같음] 한 명만 접속 → 재생 [1]
+[ 같음] 탈락한 자리는 접속하고 한 명은 끊김 → 재생 [1, 3]
+[ 같음] 추가 시간 → 재생 {"1": 7, "2": 60}
+[ 같음] 추가 시간 61 → 오류 읽기: seats[0]: extraTimeSec 칸은 0 이상 60 이하여야 합니다
+[정해지지 않음] away: true → 오류 읽기: seats[0]: 자리 비움(away)은 엔진에서 재생할 수 없습니다
+[ 같음] away: false → 재생 
+[ 같음] 레벨 두 번 지남 → 재생 {"number": 5, "remainingSec": 10}
+[ 같음] 레벨이 정확히 끝나는 초 → 재생 {"number": 3, "remainingSec": 60}
+[정해지지 않음] 마지막 레벨이 지남 → 재생 {"number": 11, "remainingSec": 40}
+[정해지지 않음] 큰 칩 10억씩 세 명 올인 → 오류 재생: seats: 거절됨 (InvalidSeats)
+[정해지지 않음] 토너먼트가 끝난 뒤의 핸드 → 오류 재생: hands[1]: 거절됨 (NotEnoughPlayers)
+형식 문서와 다른 것 1 / 62
