@@ -2,7 +2,7 @@
 const texts: Partial<Record<string, string>> = {
   BAD_REQUEST: '요청의 형식이 잘못됐습니다.',
   INVALID_LEVEL: '레벨 시간은 1·3·5분 가운데 고릅니다.',
-  INVALID_NICKNAME: '닉네임은 1~10자입니다.',
+  INVALID_NICKNAME: '닉네임은 보이는 글자가 있는 1~10자입니다.',
   INVALID_TOKEN: '이 자리의 링크가 올바르지 않습니다.',
   NOT_HOST: '방장만 할 수 있습니다.',
   ROOM_NOT_FOUND: '없는 방입니다.',

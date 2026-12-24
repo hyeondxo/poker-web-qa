@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react';
 import { createRoom, joinRoom, type Ticket } from './api';
+import { clipNickname, limitNickname } from './nickname';
 import { navigate } from './route';
 
 type Tab = 'new' | 'quick' | 'join';
@@ -70,12 +71,18 @@ export function Home({ code: invited }: { code: string | null }) {
           <input
             data-testid="nickname-input"
             value={nickname}
-            maxLength={10}
             required
             autoComplete="nickname"
             placeholder="1~10자"
             onChange={(e) => {
-              setNickname(e.target.value);
+              const next = e.target.value;
+              // 한글처럼 조합하는 중에 자르면 글자가 깨지므로 조합이 끝난 뒤에 자른다.
+              const composing = (e.nativeEvent as InputEvent).isComposing;
+              setNickname((previous) => (composing ? next : limitNickname(previous, next)));
+            }}
+            onCompositionEnd={(e) => {
+              const next = e.currentTarget.value;
+              setNickname(clipNickname(next));
             }}
           />
         </label>

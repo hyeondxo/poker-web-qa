@@ -56,6 +56,41 @@ class RoomHttpSuite extends munit.FunSuite:
         assertEquals(server.post(join, s"""{"nickname":"$name"}""")._1, 200, name)
       assertEquals(error(server.post(join, """{"nickname":"사"}""")), "ROOM_FULL")
 
+  test("보이는 글자가 없는 닉네임은 거절하고 묶은 이모지는 받으며 코드 포인트로 센다"):
+    TestServer.using: server =>
+      def create(name: String) =
+        server.post("/api/rooms", ujson.write(ujson.Obj("nickname" -> name)))
+      // 폭 없는 빈칸, 줄 바꿈 없는 빈칸, 전각 빈칸, 묶는 글자, 방향 표시, 한글 채움 글자, 점자 빈칸, 변형 선택자
+      for name <- List(
+          "\u200b",
+          "\u200b\u200b",
+          "\u00a0",
+          "\u3000",
+          "\u200d",
+          "\u2060\u200e",
+          "\u3164",
+          "\u2800",
+          "\ufe0f",
+          " \u00a0\u200b "
+        )
+      do
+        val (status, body) = create(name)
+        assertEquals(status, 400, name.map(_.toInt.toHexString).mkString(" "))
+        assertEquals(body("error").str, "INVALID_NICKNAME")
+      // 사람 셋을 U+200D로 묶은 이모지(코드 포인트 5개)
+      val family = "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
+      assertEquals(create(family)._1, 200)
+      assertEquals(create("\ud83d\ude00" * 10)._1, 200)
+      assertEquals(create("\ud83d\ude00" * 11)._1, 400)
+      assertEquals(create(family * 2)._1, 200)
+      assertEquals(create(family * 2 + "a")._1, 400)
+      // 앞뒤의 줄 바꿈 없는 빈칸도 빈칸으로 뺀다.
+      val host = create("\u00a0Aa\u00a0")._2
+      assertEquals(
+        error(server.post(s"/api/rooms/${host("code").str}/join", """{"nickname":"aa"}""")),
+        "DUPLICATE_NICKNAME"
+      )
+
   test("시작 전에 방장이 나가면 다음 자리의 사람이 방장이 된다"):
     TestServer.using: server =>
       val host = server.post("/api/rooms", """{"nickname":"가"}""")._2

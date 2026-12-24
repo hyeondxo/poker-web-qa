@@ -114,18 +114,38 @@ object Room:
     else Right(Vector(RoomEvent.Created(levelMinutes * 60)))
 
   def join(room: Room, nickname: String, tokenHash: String): Decision =
-    val name = nickname.strip()
-    val length = name.codePointCount(0, name.length)
+    // 글자 수는 코드 포인트로 센다. 화면(`web/src/nickname.ts`)도 같다.
+    val points = nickname.codePoints().toArray.dropWhile(isBlank).reverse.dropWhile(isBlank).reverse
+    val name = String(points, 0, points.length)
     for
       _ <- open(room)
       _ <- Either.cond(
-        length >= 1 && length <= NicknameMax && !name.exists(_.isControl),
+        points.length <= NicknameMax && points.exists(isVisible) && !name.exists(_.isControl),
         (),
         RoomError.InvalidNickname
       )
       _ <- Either.cond(!taken(room, name), (), RoomError.DuplicateNickname)
       seat <- freeSeat(room)
     yield Vector(RoomEvent.Seated(seat, Player(name, Some(tokenHash))))
+
+  /** 앞뒤에서 빼는 빈칸. 줄을 바꾸지 않는 빈칸(U+00A0 등)도 넣는다. */
+  private def isBlank(point: Int): Boolean =
+    Character.isWhitespace(point) || Character.isSpaceChar(point) || point == 0xfeff
+
+  /** 혼자 있어도 화면에 보이는 글자인지. 빈칸, 제어·서식 글자(U+200B, U+200D 등), 앞 글자에 붙는 표시, 글자로 분류되지만 비어 보이는 것은 아니다. */
+  private def isVisible(point: Int): Boolean =
+    val hiddenType = Character.getType(point).toByte match
+      case Character.CONTROL | Character.FORMAT | Character.SURROGATE | Character.NON_SPACING_MARK |
+          Character.ENCLOSING_MARK | Character.COMBINING_SPACING_MARK =>
+        true
+      case _ => false
+    !isBlank(point) && !hiddenType && !looksBlank(point)
+
+  /** 한글 채움 글자, 점자 빈칸, 악보의 빈 음표, 아직 정해지지 않았고 보이지 않기로 한 자리 */
+  private def looksBlank(point: Int): Boolean =
+    point == 0x115f || point == 0x1160 || point == 0x3164 || point == 0xffa0 || point == 0x2800 ||
+      point == 0x1d159 || point == 0x2065 || (point >= 0xfff0 && point <= 0xfff8) ||
+      (point >= 0xe0000 && point <= 0xe0fff)
 
   def addBot(room: Room, by: Int): Decision =
     for
