@@ -9,7 +9,13 @@ enum BlindKind:
   * 카드는 모두에게 보여 주는 것이다.
   */
 enum Event:
-  case PlayersSeated(stacks: Map[Int, Int])
+  case PlayersSeated(stacks: Map[Int, Int], clock: LevelClock)
+
+  /** @param clock 흐른 뒤의 레벨과 남은 시간 */
+  case TimeAdvanced(clock: LevelClock)
+
+  /** 이번 핸드로 순위가 정해진 자리(R21, R22) */
+  case PlayersRanked(ranks: Map[Int, Int])
   case HandStarted(number: Int, level: Int, positions: Positions, deck: Vector[Card])
   case BlindPosted(seat: Int, kind: BlindKind, amount: Int)
   case HoleCardsDealt(seat: Int, cards: Vector[Card])

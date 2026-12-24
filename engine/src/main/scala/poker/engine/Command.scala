@@ -27,19 +27,33 @@ final case class LegalActions(
 
 /** 엔진에 시키는 일. 덱의 순서처럼 밖에서 정하는 값은 여기에 담아 넘긴다. */
 enum Command:
-  /** 자리마다의 시작 칩. 0은 이미 탈락한 자리다. */
-  case SeatPlayers(stacks: Map[Int, Int])
+  /** 자리마다의 시작 칩. 0은 이미 탈락한 자리다.
+    *
+    * @param level
+    *   시작 레벨(1~11)
+    * @param levelDurationSec
+    *   레벨 하나의 시간(초)
+    * @param levelRemainingSec
+    *   시작 레벨의 남은 시간(초). 없으면 `levelDurationSec`
+    */
+  case SeatPlayers(
+      stacks: Map[Int, Int],
+      level: Int = 1,
+      levelDurationSec: Int = 180,
+      levelRemainingSec: Option[Int] = None
+  )
 
   /** 다음 핸드를 나눈다.
     *
     * @param deck
     *   섞은 52장
-    * @param level
-    *   블라인드 레벨(1부터)
     * @param button
     *   첫 핸드에만 넣는다. 둘째 핸드부터는 룰로 정한다.
     */
-  case StartHand(deck: Vector[Card], level: Int, button: Option[Int])
+  case StartHand(deck: Vector[Card], button: Option[Int])
+
+  /** 시간이 흐른다. 레벨은 다음 핸드부터 바뀐 블라인드를 쓴다(R04). */
+  case Advance(millis: Long)
 
   case Act(seat: Int, action: Action)
 
@@ -49,4 +63,4 @@ enum Rejection:
   case NotYourTurn, IllegalAction, InsufficientChips, BelowMinimum
   // 진행 명령의 거절
   case AlreadySeated, InvalidSeats, HandInProgress, NotEnoughPlayers, InvalidDeck, InvalidLevel,
-    InvalidButton
+    InvalidButton, NotSeated, InvalidTime

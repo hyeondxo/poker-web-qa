@@ -14,8 +14,8 @@ object Fixtures:
   def startHand(stacks: Map[Int, Int], button: Int = 1, level: Int = 2): GameState =
     run(
       GameState.empty,
-      Command.SeatPlayers(stacks),
-      Command.StartHand(Deck.standard, level, Some(button))
+      Command.SeatPlayers(stacks, level),
+      Command.StartHand(Deck.standard, Some(button))
     )
 
   /** 적은 카드를 앞에 놓고 남은 카드를 기본 순서로 이은 덱 */
@@ -27,8 +27,8 @@ object Fixtures:
   def deal(stacks: Map[Int, Int], cards: String, button: Int = 1): GameState =
     run(
       GameState.empty,
-      Command.SeatPlayers(stacks),
-      Command.StartHand(deck(cards), 2, Some(button))
+      Command.SeatPlayers(stacks, level = 2),
+      Command.StartHand(deck(cards), Some(button))
     )
 
   def hand(state: GameState): HandState = state.hand.get
