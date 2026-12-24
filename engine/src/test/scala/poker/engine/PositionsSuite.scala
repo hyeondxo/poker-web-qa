@@ -43,7 +43,8 @@ class PositionsSuite extends munit.FunSuite:
     val state = startHand(Map(1 -> 1000, 2 -> 30))
     assertEquals(Betting.toAct(state), None)
     assertEquals(hand(state).board.size, 5)
-    assertEquals(hand(state).committed, Map(1 -> 50, 2 -> 30))
+    // SB는 낸 50 가운데 20을 돌려받아 팟은 60이다.
+    assertEquals(hand(state).committed, Map(1 -> 30, 2 -> 30))
 
   test("R05 프리플랍은 BB의 왼쪽부터이고 레이즈가 없으면 BB도 행동한 뒤 플랍을 연다"):
     val state = startHand(Map(1 -> 1000, 2 -> 1000, 3 -> 1000, 4 -> 1000))
