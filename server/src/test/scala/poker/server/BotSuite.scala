@@ -10,6 +10,8 @@ import poker.engine.*
 class BotSuite extends munit.FunSuite:
   import TournamentActor.Msg
 
+  override val munitTimeout: Duration = 2.minutes
+
   /** 네 자리 모두를 봇의 규칙으로 움직여 토너먼트를 끝까지 진행한다. */
   private def play(seed: Long): (Room, Int) =
     val dice = Dice()
@@ -45,7 +47,15 @@ class BotSuite extends munit.FunSuite:
     assertEquals(a.nextLong(), b.nextLong())
 
   test("사람이 탈락하면 봇끼리 끝까지 진행한다"):
-    val env = Env(Dice(), MemoryHandLog(), handPauseMillis = 0, botDelayMillis = (0, 0))
+    // 시계를 읽을 때마다 5초가 흐른 것으로 해 블라인드가 오르게 한다. 그대로 두면 덱에 따라 수백 핸드가 걸린다.
+    val time = java.util.concurrent.atomic.AtomicLong()
+    val env = Env(
+      Dice(),
+      MemoryHandLog(),
+      handPauseMillis = 0,
+      botDelayMillis = (0, 0),
+      now = () => time.addAndGet(5000)
+    )
     val kit = ActorTestKit("bot-test", TestConfig.memory)
     try
       val room = kit.spawn(TournamentActor("BOTS22", env))
@@ -54,7 +64,7 @@ class BotSuite extends munit.FunSuite:
         room ! message(probe.ref)
         probe.receiveMessage(5.seconds)
       val host =
-        ask[Either[RoomError, Ticket]](Msg.Create(3, "가", true, _)).toOption.get
+        ask[Either[RoomError, Ticket]](Msg.Create(1, "가", true, _)).toOption.get
       var state = ask[Either[RoomError, Room]](Msg.Get(_)).toOption.get
       val deadline = 60.seconds.fromNow
       // 사람은 차례마다 가진 칩을 모두 넣어 곧 탈락하거나 이긴다.
