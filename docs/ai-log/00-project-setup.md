@@ -60,8 +60,8 @@
 | `scripts/scan-secrets.sh` | 비밀값 0건 |
 | `scripts/tests/scan-secrets.test.sh` | 5개 통과 |
 | CI의 Scala, web, oracle 명령을 Linux 컨테이너(arm64)에서 실행 | 통과 |
-| GitHub Actions에서 실제로 도는지 | 미확인(PR을 올린 뒤 확인) |
+| GitHub Actions의 작업 4개(Scala, web, oracle, 검사) | 커밋 `249ebcb1010b`에서 모두 통과([실행 기록](https://github.com/hyeondxo/poker-web-qa/actions/runs/51638271449)) |
 
 ## PR
 
-아직 없음
+[#1](https://github.com/hyeondxo/poker-web-qa/pull/1)
