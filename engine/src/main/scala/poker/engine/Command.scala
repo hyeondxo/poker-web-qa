@@ -1,8 +1,29 @@
 package poker.engine
 
-/** 차례인 사람의 행동 */
+/** 차례인 사람의 행동. 올인은 따로 없고, 남은 칩을 모두 넣는 금액이 올인이다.
+  *
+  * `amount`는 그 라운드에 낸 총액이다.
+  */
 enum Action:
   case Fold, Check, Call
+  case Bet(amount: Int)
+  case Raise(amount: Int)
+
+/** 베팅이나 레이즈로 낼 수 있는 총액의 범위. 올인만 되면 둘이 같다. */
+final case class AmountRange(min: Int, max: Int)
+
+/** 차례인 사람이 할 수 있는 행동. 할 수 없는 것은 `false`나 `None`이다.
+  *
+  * @param callTo
+  *   콜한 뒤 그 라운드에 낸 총액
+  */
+final case class LegalActions(
+    fold: Boolean,
+    check: Boolean,
+    callTo: Option[Int],
+    bet: Option[AmountRange],
+    raiseTo: Option[AmountRange]
+)
 
 /** 엔진에 시키는 일. 덱의 순서처럼 밖에서 정하는 값은 여기에 담아 넘긴다. */
 enum Command:

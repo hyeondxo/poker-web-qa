@@ -24,3 +24,26 @@ object Betting:
         // R10: 칩이 남은 사람이 한 명이면 더 낼 금액이 있을 때만 묻는다.
         .find(seat => toCall(state, seat) > 0 || (!hand.acted(seat) && canAct.size >= 2))
     }
+
+  /** 차례인 사람이 할 수 있는 행동. 차례가 아닌 자리는 `None`이다. */
+  def legalActions(state: GameState, seat: Int): Option[LegalActions] =
+    state.hand.filter(_ => toAct(state).contains(seat)).map { hand =>
+      val call = toCall(state, seat)
+      val own = hand.streetBet(seat)
+      val allIn = own + state.stacks(seat)
+      // 레이즈할 수 있는지는 R10, R08, R07 순서로 본다.
+      val opponentsAllIn = hand.contenders.filterNot(_ == seat).forall(state.stacks(_) == 0)
+      val shortForActed = hand.acted(seat) && call < hand.fullRaiseSize
+      val mayPutMore = !opponentsAllIn && !shortForActed && allIn > hand.currentBet
+      // 최소보다 칩이 적으면 올인만 된다(R06, R07).
+      def range(minimum: Int) = AmountRange(minimum.min(allIn), allIn)
+      LegalActions(
+        fold = call > 0, // R11
+        check = call == 0,
+        callTo = Option.when(call > 0)(own + call),
+        bet = Option.when(mayPutMore && hand.currentBet == 0)(range(hand.blinds.big)),
+        raiseTo = Option.when(mayPutMore && hand.currentBet > 0)(
+          range(hand.currentBet + hand.fullRaiseSize)
+        )
+      )
+    }
