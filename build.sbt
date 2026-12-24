@@ -9,6 +9,7 @@ ThisBuild / scalacOptions ++= Seq("-deprecation", "-feature", "-unchecked", "-We
 val munit = "org.scalameta" %% "munit" % "1.3.7" % Test
 val pekkoVersion = "2.0.0"
 val pekkoHttpVersion = "2.0.1"
+val pekkoCassandraVersion = "2.0.0"
 
 lazy val root = (project in file("."))
   .aggregate(engine, scenario, server)
@@ -56,7 +57,11 @@ lazy val server = (project in file("server"))
       "org.apache.pekko" %% "pekko-stream" % pekkoVersion,
       "org.apache.pekko" %% "pekko-http" % pekkoHttpVersion,
       "com.lihaoyi" %% "ujson" % "4.4.3",
+      "org.apache.pekko" %% "pekko-persistence-typed" % pekkoVersion,
+      "org.apache.pekko" %% "pekko-persistence-cassandra" % pekkoCassandraVersion,
       "ch.qos.logback" % "logback-classic" % "1.6.10" % Runtime,
+      "org.apache.pekko" %% "pekko-actor-testkit-typed" % pekkoVersion % Test,
+      "org.apache.pekko" %% "pekko-persistence-testkit" % pekkoVersion % Test,
       munit
     ),
     Compile / run / fork := true

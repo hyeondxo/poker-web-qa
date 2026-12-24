@@ -1,0 +1,236 @@
+package poker.server
+
+import scala.concurrent.{ExecutionContext, Future}
+
+import org.apache.pekko.Done
+import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.stream.connectors.cassandra.CassandraSessionSettings
+import org.apache.pekko.stream.connectors.cassandra.scaladsl.CassandraSessionRegistry
+
+import poker.engine.*
+
+/** 끝난 핸드 한 줄 */
+final case class HandSummary(
+    hand: Int,
+    level: Int,
+    button: Int,
+    smallBlind: Option[Int],
+    bigBlind: Int,
+    board: Vector[String],
+    startingStacks: Map[Int, Int],
+    stacks: Map[Int, Int],
+    bots: Vector[Int],
+    winners: Map[Int, Int],
+    refunds: Map[Int, Int]
+)
+
+/** 행동 한 줄. `amount`는 그 라운드에 낸 총액이다. */
+final case class HandAction(
+    seq: Int,
+    seat: Int,
+    bot: Boolean,
+    street: String,
+    action: String,
+    amount: Int,
+    paid: Int
+)
+
+final case class HandRecord(summary: HandSummary, actions: Vector[HandAction])
+
+object HandRecord:
+  /** 마지막으로 끝난 핸드의 기록. 진행 중이거나 핸드가 없으면 `None`이다. 덱과 손패는 담지 않는다. */
+  def of(room: Room): Option[HandRecord] =
+    room.game.hand.filter(_.over).map { hand =>
+      val bots = room.seats.collect { case (seat, player) if player.bot => seat }.toSet
+      var street = Street.Preflop
+      var bets = Map.empty[Int, Int]
+      var winners = Map.empty[Int, Int]
+      var refunds = Map.empty[Int, Int]
+      var actions = Vector.empty[HandAction]
+      room.handEvents.foreach {
+        case Event.BlindPosted(seat, _, amount) => bets = bets.updated(seat, amount)
+        case Event.StreetDealt(next, _)         =>
+          street = next
+          bets = Map.empty
+        case Event.PlayerActed(seat, act, paid) =>
+          val total = bets.getOrElse(seat, 0) + paid
+          bets = bets.updated(seat, total)
+          actions :+= HandAction(
+            actions.size + 1,
+            seat,
+            bots(seat),
+            street.toString.toLowerCase(java.util.Locale.ROOT),
+            Codec.action(act)("action").str,
+            total,
+            paid
+          )
+        case Event.BetReturned(seat, amount) =>
+          refunds = refunds.updated(seat, refunds.getOrElse(seat, 0) + amount)
+        case Event.PotAwarded(_, _, _, paid) =>
+          paid.foreach(w =>
+            winners = winners.updated(w.seat, winners.getOrElse(w.seat, 0) + w.amount)
+          )
+        case _ => ()
+      }
+      HandRecord(
+        HandSummary(
+          hand.number,
+          hand.level,
+          hand.positions.button,
+          hand.positions.smallBlind,
+          hand.positions.bigBlind,
+          hand.board.map(_.toString),
+          hand.startingStacks,
+          room.game.stacks,
+          bots.toVector.sorted,
+          winners,
+          refunds
+        ),
+        actions
+      )
+    }
+
+  def summaryJson(s: HandSummary): ujson.Obj =
+    def seats(values: Map[Int, Int]) =
+      val json = ujson.Obj()
+      values.toVector.sortBy(_._1).foreach((k, v) => json(k.toString) = v)
+      json
+    ujson.Obj(
+      "hand" -> s.hand,
+      "level" -> s.level,
+      "button" -> s.button,
+      "smallBlind" -> s.smallBlind.fold[ujson.Value](ujson.Null)(ujson.Num(_)),
+      "bigBlind" -> s.bigBlind,
+      "board" -> ujson.Arr.from(s.board.map(ujson.Str(_))),
+      "startingStacks" -> seats(s.startingStacks),
+      "stacks" -> seats(s.stacks),
+      "bots" -> ujson.Arr.from(s.bots.map(ujson.Num(_))),
+      "winners" -> seats(s.winners),
+      "refunds" -> seats(s.refunds)
+    )
+
+  def actionJson(a: HandAction): ujson.Obj =
+    ujson.Obj(
+      "seq" -> a.seq,
+      "seat" -> a.seat,
+      "bot" -> a.bot,
+      "street" -> a.street,
+      "action" -> a.action,
+      "amount" -> a.amount,
+      "paid" -> a.paid
+    )
+
+/** 분석용 표. 같은 핸드를 두 번 써도 결과가 같다. */
+trait HandLog:
+  def write(code: String, record: HandRecord): Future[Done]
+
+  /** 토너먼트의 핸드 목록(번호 순) */
+  def hands(code: String): Future[Vector[ujson.Value]]
+
+  /** 핸드의 행동 목록(순서대로) */
+  def actions(code: String, hand: Int): Future[Vector[ujson.Value]]
+
+/** 시험용 */
+final class MemoryHandLog extends HandLog:
+  private var records = Map.empty[(String, Int), HandRecord]
+
+  def write(code: String, record: HandRecord): Future[Done] = synchronized {
+    records = records.updated((code, record.summary.hand), record)
+    Future.successful(Done)
+  }
+
+  def hands(code: String): Future[Vector[ujson.Value]] = synchronized {
+    val found = records.toVector.filter(_._1._1 == code).sortBy(_._1._2)
+    Future.successful(found.map((_, r) => HandRecord.summaryJson(r.summary)))
+  }
+
+  def actions(code: String, hand: Int): Future[Vector[ujson.Value]] = synchronized {
+    val found = records.get((code, hand)).fold(Vector.empty)(_.actions)
+    Future.successful(found.map(HandRecord.actionJson))
+  }
+
+/** `poker.hand_summary`와 `poker.hand_actions`. 표의 열쇠가 같으면 덮어쓰므로 두 번 써도 같다. */
+final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
+  private given ExecutionContext = system.executionContext
+
+  // 저장 플러그인의 세션과 나눠 쓰지 않는다. 먼저 만든 쪽의 설정이 남아 플러그인의 키 공간 생성이 건너뛰어진다.
+  private val session = CassandraSessionRegistry(system.classicSystem)
+    .sessionFor(CassandraSessionSettings())
+
+  private lazy val ready: Future[Done] =
+    for
+      _ <- session.executeDDL(
+        "CREATE KEYSPACE IF NOT EXISTS poker WITH replication = " +
+          "{'class': 'SimpleStrategy', 'replication_factor': 1}"
+      )
+      _ <- session.executeDDL(
+        "CREATE TABLE IF NOT EXISTS poker.hand_summary " +
+          "(tournament text, hand int, summary text, PRIMARY KEY (tournament, hand))"
+      )
+      _ <- session.executeDDL(
+        "CREATE TABLE IF NOT EXISTS poker.hand_actions (tournament text, hand int, seq int, " +
+          "seat int, bot boolean, street text, action text, amount int, paid int, " +
+          "PRIMARY KEY ((tournament, hand), seq))"
+      )
+    yield Done
+
+  def write(code: String, record: HandRecord): Future[Done] =
+    val hand = Integer.valueOf(record.summary.hand)
+    ready.flatMap { _ =>
+      val summary = session.executeWrite(
+        "INSERT INTO poker.hand_summary (tournament, hand, summary) VALUES (?, ?, ?)",
+        code,
+        hand,
+        ujson.write(HandRecord.summaryJson(record.summary))
+      )
+      record.actions.foldLeft(summary) { (done, a) =>
+        done.flatMap(_ =>
+          session.executeWrite(
+            "INSERT INTO poker.hand_actions (tournament, hand, seq, seat, bot, street, action, " +
+              "amount, paid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            code,
+            hand,
+            Integer.valueOf(a.seq),
+            Integer.valueOf(a.seat),
+            java.lang.Boolean.valueOf(a.bot),
+            a.street,
+            a.action,
+            Integer.valueOf(a.amount),
+            Integer.valueOf(a.paid)
+          )
+        )
+      }
+    }
+
+  def hands(code: String): Future[Vector[ujson.Value]] =
+    ready
+      .flatMap(_ =>
+        session.selectAll("SELECT summary FROM poker.hand_summary WHERE tournament = ?", code)
+      )
+      .map(_.map(row => ujson.read(row.getString("summary"))).toVector)
+
+  def actions(code: String, hand: Int): Future[Vector[ujson.Value]] =
+    ready
+      .flatMap(_ =>
+        session.selectAll(
+          "SELECT seq, seat, bot, street, action, amount, paid FROM poker.hand_actions " +
+            "WHERE tournament = ? AND hand = ?",
+          code,
+          Integer.valueOf(hand)
+        )
+      )
+      .map(
+        _.map(row =>
+          HandRecord.actionJson(
+            HandAction(
+              row.getInt("seq"),
+              row.getInt("seat"),
+              row.getBoolean("bot"),
+              row.getString("street"),
+              row.getString("action"),
+              row.getInt("amount"),
+              row.getInt("paid")
+            )
+          )
+        ).toVector
+      )

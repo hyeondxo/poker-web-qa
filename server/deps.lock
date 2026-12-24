@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "buildClock": "72f508af1125afa848a4dd67dc26b2e078253ab7f5dc77de7b341dbbf24b2392",
+  "buildClock": "a0bf746242282ffe3620acb999342bb2e132b3a3335476a55e093d04c21bb324",
   "configurations": [{
     "name": "compile",
     "dependencies": [{
@@ -60,6 +60,30 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-typed_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-typed_3/2.0.0/pekko-persistence-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-cassandra_3/2.0.0/pekko-persistence-cassandra_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -160,6 +184,102 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-remote_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-remote_3/2.0.0/pekko-remote_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence_3/2.0.0/pekko-persistence_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-query_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-query_3/2.0.0/pekko-persistence-query_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-connectors-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-connectors-cassandra_3/2.0.0/pekko-connectors-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster-tools_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster-tools_3/2.0.0/pekko-cluster-tools_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-core",
+      "version": "4.19.4",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-core/4.19.4/java-driver-core-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-handler",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "com.typesafe",
       "name": "config",
       "version": "1.4.9",
@@ -204,6 +324,367 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-pki_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-pki_3/2.0.0/pekko-pki_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.agrona",
+      "name": "agrona",
+      "version": "2.7.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/agrona/agrona/2.7.0/agrona-2.7.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-core",
+      "version": "2.22.3",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.22.3",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster_3/2.0.0/pekko-cluster_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-coordination_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-coordination_3/2.0.0/pekko-coordination_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.datastax.oss",
+      "name": "native-protocol",
+      "version": "1.5.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/datastax/oss/native-protocol/1.5.2/native-protocol-1.5.2.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-guava-shaded",
+      "version": "4.19.4",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-guava-shaded/4.19.4/java-driver-guava-shaded-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-posix",
+      "version": "3.1.15",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-posix/3.1.15/jnr-posix-3.1.15.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.dropwizard.metrics",
+      "name": "metrics-core",
+      "version": "4.1.18",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/dropwizard/metrics/metrics-core/4.1.18/metrics-core-4.1.18.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.hdrhistogram",
+      "name": "HdrHistogram",
+      "version": "2.1.12",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-common",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-codec-base",
+      "version": "4.2.21.Final",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.hierynomus",
+      "name": "asn-one",
+      "version": "0.6.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.22",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-ffi",
+      "version": "2.2.11",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-ffi/2.2.11/jnr-ffi-2.2.11.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-constants",
+      "version": "0.10.3",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-constants/0.10.3/jnr-constants-0.10.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9-native.jar",
+        "classifier": "native",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.2/asm-commons-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-analysis/9.2/asm-analysis-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.2/asm-tree-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-a64asm",
+      "version": "1.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-x86asm",
+      "version": "1.0.2",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -279,6 +760,30 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-typed_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-typed_3/2.0.0/pekko-persistence-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-cassandra_3/2.0.0/pekko-persistence-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "org.scala-lang",
       "name": "scala-library",
       "version": "2.13.18",
@@ -375,6 +880,102 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-remote_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-remote_3/2.0.0/pekko-remote_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence_3/2.0.0/pekko-persistence_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-query_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-query_3/2.0.0/pekko-persistence-query_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-connectors-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-connectors-cassandra_3/2.0.0/pekko-connectors-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster-tools_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster-tools_3/2.0.0/pekko-cluster-tools_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-core",
+      "version": "4.19.4",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-core/4.19.4/java-driver-core-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-handler",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "com.typesafe",
       "name": "config",
       "version": "1.4.9",
@@ -419,6 +1020,367 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-pki_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-pki_3/2.0.0/pekko-pki_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.agrona",
+      "name": "agrona",
+      "version": "2.7.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/agrona/agrona/2.7.0/agrona-2.7.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-core",
+      "version": "2.22.3",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.22.3",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster_3/2.0.0/pekko-cluster_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-coordination_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-coordination_3/2.0.0/pekko-coordination_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.datastax.oss",
+      "name": "native-protocol",
+      "version": "1.5.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/datastax/oss/native-protocol/1.5.2/native-protocol-1.5.2.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-guava-shaded",
+      "version": "4.19.4",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-guava-shaded/4.19.4/java-driver-guava-shaded-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-posix",
+      "version": "3.1.15",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-posix/3.1.15/jnr-posix-3.1.15.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.dropwizard.metrics",
+      "name": "metrics-core",
+      "version": "4.1.18",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/dropwizard/metrics/metrics-core/4.1.18/metrics-core-4.1.18.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.hdrhistogram",
+      "name": "HdrHistogram",
+      "version": "2.1.12",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-common",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-codec-base",
+      "version": "4.2.21.Final",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.hierynomus",
+      "name": "asn-one",
+      "version": "0.6.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.22",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-ffi",
+      "version": "2.2.11",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-ffi/2.2.11/jnr-ffi-2.2.11.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-constants",
+      "version": "0.10.3",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-constants/0.10.3/jnr-constants-0.10.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9-native.jar",
+        "classifier": "native",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.2/asm-commons-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-analysis/9.2/asm-analysis-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.2/asm-tree-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-a64asm",
+      "version": "1.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-x86asm",
+      "version": "1.0.2",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -549,6 +1511,30 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-typed_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-typed_3/2.0.0/pekko-persistence-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-cassandra_3/2.0.0/pekko-persistence-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -657,6 +1643,102 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-remote_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-remote_3/2.0.0/pekko-remote_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence_3/2.0.0/pekko-persistence_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-query_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-query_3/2.0.0/pekko-persistence-query_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-connectors-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-connectors-cassandra_3/2.0.0/pekko-connectors-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster-tools_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster-tools_3/2.0.0/pekko-cluster-tools_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-core",
+      "version": "4.19.4",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-core/4.19.4/java-driver-core-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-handler",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -713,6 +1795,367 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-pki_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-pki_3/2.0.0/pekko-pki_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.agrona",
+      "name": "agrona",
+      "version": "2.7.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/agrona/agrona/2.7.0/agrona-2.7.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-core",
+      "version": "2.22.3",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.22.3",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster_3/2.0.0/pekko-cluster_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-coordination_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-coordination_3/2.0.0/pekko-coordination_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.datastax.oss",
+      "name": "native-protocol",
+      "version": "1.5.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/datastax/oss/native-protocol/1.5.2/native-protocol-1.5.2.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-guava-shaded",
+      "version": "4.19.4",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-guava-shaded/4.19.4/java-driver-guava-shaded-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-posix",
+      "version": "3.1.15",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-posix/3.1.15/jnr-posix-3.1.15.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.dropwizard.metrics",
+      "name": "metrics-core",
+      "version": "4.1.18",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/dropwizard/metrics/metrics-core/4.1.18/metrics-core-4.1.18.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.hdrhistogram",
+      "name": "HdrHistogram",
+      "version": "2.1.12",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-common",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-codec-base",
+      "version": "4.2.21.Final",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.hierynomus",
+      "name": "asn-one",
+      "version": "0.6.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.22",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-ffi",
+      "version": "2.2.11",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-ffi/2.2.11/jnr-ffi-2.2.11.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-constants",
+      "version": "0.10.3",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-constants/0.10.3/jnr-constants-0.10.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9-native.jar",
+        "classifier": "native",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.2/asm-commons-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-analysis/9.2/asm-analysis-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.2/asm-tree-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-a64asm",
+      "version": "1.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-x86asm",
+      "version": "1.0.2",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -788,6 +2231,30 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-typed_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-typed_3/2.0.0/pekko-persistence-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-cassandra_3/2.0.0/pekko-persistence-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -896,6 +2363,102 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-remote_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-remote_3/2.0.0/pekko-remote_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence_3/2.0.0/pekko-persistence_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-query_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-query_3/2.0.0/pekko-persistence-query_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-connectors-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-connectors-cassandra_3/2.0.0/pekko-connectors-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster-tools_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster-tools_3/2.0.0/pekko-cluster-tools_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-core",
+      "version": "4.19.4",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-core/4.19.4/java-driver-core-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-handler",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -952,6 +2515,367 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-pki_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-pki_3/2.0.0/pekko-pki_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.agrona",
+      "name": "agrona",
+      "version": "2.7.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/agrona/agrona/2.7.0/agrona-2.7.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-core",
+      "version": "2.22.3",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.22.3",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster_3/2.0.0/pekko-cluster_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-coordination_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-coordination_3/2.0.0/pekko-coordination_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.datastax.oss",
+      "name": "native-protocol",
+      "version": "1.5.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/datastax/oss/native-protocol/1.5.2/native-protocol-1.5.2.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-guava-shaded",
+      "version": "4.19.4",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-guava-shaded/4.19.4/java-driver-guava-shaded-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-posix",
+      "version": "3.1.15",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-posix/3.1.15/jnr-posix-3.1.15.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.dropwizard.metrics",
+      "name": "metrics-core",
+      "version": "4.1.18",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/dropwizard/metrics/metrics-core/4.1.18/metrics-core-4.1.18.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.hdrhistogram",
+      "name": "HdrHistogram",
+      "version": "2.1.12",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-common",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-codec-base",
+      "version": "4.2.21.Final",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.hierynomus",
+      "name": "asn-one",
+      "version": "0.6.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.22",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-ffi",
+      "version": "2.2.11",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-ffi/2.2.11/jnr-ffi-2.2.11.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-constants",
+      "version": "0.10.3",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-constants/0.10.3/jnr-constants-0.10.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9-native.jar",
+        "classifier": "native",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.2/asm-commons-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-analysis/9.2/asm-analysis-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.2/asm-tree-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-a64asm",
+      "version": "1.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-x86asm",
+      "version": "1.0.2",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -1803,6 +3727,30 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-typed_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-typed_3/2.0.0/pekko-persistence-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-cassandra_3/2.0.0/pekko-persistence-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -1811,6 +3759,30 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-classic/1.6.10/logback-classic-1.6.10.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-actor-testkit-typed_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-actor-testkit-typed_3/2.0.0/pekko-actor-testkit-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-testkit_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-testkit_3/2.0.0/pekko-persistence-testkit_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -1923,6 +3895,102 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-remote_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-remote_3/2.0.0/pekko-remote_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence_3/2.0.0/pekko-persistence_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-query_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-query_3/2.0.0/pekko-persistence-query_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-connectors-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-connectors-cassandra_3/2.0.0/pekko-connectors-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster-tools_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster-tools_3/2.0.0/pekko-cluster-tools_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-core",
+      "version": "4.19.4",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-core/4.19.4/java-driver-core-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-handler",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -1931,6 +3999,18 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-core/1.6.10/logback-core-1.6.10.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-testkit_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-testkit_3/2.0.0/pekko-testkit_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -2031,6 +4111,210 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-pki_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-pki_3/2.0.0/pekko-pki_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.agrona",
+      "name": "agrona",
+      "version": "2.7.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/agrona/agrona/2.7.0/agrona-2.7.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-core",
+      "version": "2.22.3",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.22.3",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster_3/2.0.0/pekko-cluster_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-coordination_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-coordination_3/2.0.0/pekko-coordination_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.datastax.oss",
+      "name": "native-protocol",
+      "version": "1.5.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/datastax/oss/native-protocol/1.5.2/native-protocol-1.5.2.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-guava-shaded",
+      "version": "4.19.4",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-guava-shaded/4.19.4/java-driver-guava-shaded-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-posix",
+      "version": "3.1.15",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-posix/3.1.15/jnr-posix-3.1.15.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.dropwizard.metrics",
+      "name": "metrics-core",
+      "version": "4.1.18",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/dropwizard/metrics/metrics-core/4.1.18/metrics-core-4.1.18.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.hdrhistogram",
+      "name": "HdrHistogram",
+      "version": "2.1.12",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-common",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-codec-base",
+      "version": "4.2.21.Final",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "org.scala-sbt",
       "name": "test-interface",
       "version": "1.0",
@@ -2051,6 +4335,163 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.hierynomus",
+      "name": "asn-one",
+      "version": "0.6.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.22",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-ffi",
+      "version": "2.2.11",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-ffi/2.2.11/jnr-ffi-2.2.11.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-constants",
+      "version": "0.10.3",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-constants/0.10.3/jnr-constants-0.10.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9-native.jar",
+        "classifier": "native",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.2/asm-commons-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-analysis/9.2/asm-analysis-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.2/asm-tree-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-a64asm",
+      "version": "1.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-x86asm",
+      "version": "1.0.2",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -2126,6 +4567,30 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-typed_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-typed_3/2.0.0/pekko-persistence-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-cassandra_3/2.0.0/pekko-persistence-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -2134,6 +4599,30 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-classic/1.6.10/logback-classic-1.6.10.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-actor-testkit-typed_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-actor-testkit-typed_3/2.0.0/pekko-actor-testkit-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-testkit_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-testkit_3/2.0.0/pekko-persistence-testkit_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -2246,6 +4735,102 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-remote_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-remote_3/2.0.0/pekko-remote_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence_3/2.0.0/pekko-persistence_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-persistence-query_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-persistence-query_3/2.0.0/pekko-persistence-query_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-connectors-cassandra_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-connectors-cassandra_3/2.0.0/pekko-connectors-cassandra_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster-tools_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster-tools_3/2.0.0/pekko-cluster-tools_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-core",
+      "version": "4.19.4",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-core/4.19.4/java-driver-core-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-handler",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-handler/4.2.21.Final/netty-handler-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -2254,6 +4839,18 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-core/1.6.10/logback-core-1.6.10.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-testkit_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-testkit_3/2.0.0/pekko-testkit_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -2354,6 +4951,210 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-pki_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-pki_3/2.0.0/pekko-pki_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.agrona",
+      "name": "agrona",
+      "version": "2.7.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/agrona/agrona/2.7.0/agrona-2.7.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-core",
+      "version": "2.22.3",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-core/2.22.3/jackson-core-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-databind",
+      "version": "2.22.3",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.22.3/jackson-databind-2.22.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-cluster_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-cluster_3/2.0.0/pekko-cluster_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-coordination_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-coordination_3/2.0.0/pekko-coordination_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.datastax.oss",
+      "name": "native-protocol",
+      "version": "1.5.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/datastax/oss/native-protocol/1.5.2/native-protocol-1.5.2.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.apache.cassandra",
+      "name": "java-driver-guava-shaded",
+      "version": "4.19.4",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/cassandra/java-driver-guava-shaded/4.19.4/java-driver-guava-shaded-4.19.4.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-posix",
+      "version": "3.1.15",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-posix/3.1.15/jnr-posix-3.1.15.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.dropwizard.metrics",
+      "name": "metrics-core",
+      "version": "4.1.18",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/dropwizard/metrics/metrics-core/4.1.18/metrics-core-4.1.18.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "org.hdrhistogram",
+      "name": "HdrHistogram",
+      "version": "2.1.12",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar",
+        "extension": "jar",
+        "tpe": "bundle"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-common",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-common/4.2.21.Final/netty-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-resolver",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-resolver/4.2.21.Final/netty-resolver-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-buffer",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-buffer/4.2.21.Final/netty-buffer-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport/4.2.21.Final/netty-transport-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-transport-native-unix-common",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-transport-native-unix-common/4.2.21.Final/netty-transport-native-unix-common-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "io.netty",
+      "name": "netty-codec-base",
+      "version": "4.2.21.Final",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/io/netty/netty-codec-base/4.2.21.Final/netty-codec-base-4.2.21.Final.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "org.scala-sbt",
       "name": "test-interface",
       "version": "1.0",
@@ -2374,6 +5175,163 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.hierynomus",
+      "name": "asn-one",
+      "version": "0.6.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.fasterxml.jackson.core",
+      "name": "jackson-annotations",
+      "version": "2.22",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-ffi",
+      "version": "2.2.11",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-ffi/2.2.11/jnr-ffi-2.2.11.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-constants",
+      "version": "0.10.3",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-constants/0.10.3/jnr-constants-0.10.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jffi",
+      "version": "1.3.9",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jffi/1.3.9/jffi-1.3.9-native.jar",
+        "classifier": "native",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm",
+      "version": "9.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm/9.2/asm-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-commons",
+      "version": "9.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-commons/9.2/asm-commons-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-analysis",
+      "version": "9.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-analysis/9.2/asm-analysis-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-tree",
+      "version": "9.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-tree/9.2/asm-tree-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.ow2.asm",
+      "name": "asm-util",
+      "version": "9.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/ow2/asm/asm-util/9.2/asm-util-9.2.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-a64asm",
+      "version": "1.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-a64asm/1.0.0/jnr-a64asm-1.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.github.jnr",
+      "name": "jnr-x86asm",
+      "version": "1.0.2",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/github/jnr/jnr-x86asm/1.0.2/jnr-x86asm-1.0.2.jar",
         "extension": "jar",
         "tpe": "jar"
       }]

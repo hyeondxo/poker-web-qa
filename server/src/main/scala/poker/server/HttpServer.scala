@@ -27,6 +27,16 @@ object HttpServer:
     concat(
       pathEndOrSingleSlash(post(body(create(rooms, _)))),
       path(Segment)(code => get(onSuccess(rooms.get(code))(reply(_)(roomJson(code, _))))),
+      path(Segment / "hands")(code =>
+        get(onSuccess(rooms.hands(code))(list => ok(ujson.Obj("hands" -> ujson.Arr.from(list)))))
+      ),
+      path(Segment / "hands" / IntNumber / "actions")((code, hand) =>
+        get(
+          onSuccess(rooms.actions(code, hand))(list =>
+            ok(ujson.Obj("actions" -> ujson.Arr.from(list)))
+          )
+        )
+      ),
       path(Segment / "join"): code =>
         post(body(json => field(json, "nickname")(_.strOpt)(join(rooms, code, _)))),
       path(Segment / "commands"): code =>
@@ -72,7 +82,7 @@ object HttpServer:
 
   private def reply[A](result: Either[RoomError, A])(json: A => ujson.Value): Route =
     result match
-      case Right(value) => respond(StatusCodes.OK, json(value))
+      case Right(value) => ok(json(value))
       case Left(reason) =>
         val status = reason match
           case RoomError.RoomNotFound                             => StatusCodes.NotFound
@@ -81,6 +91,8 @@ object HttpServer:
           case RoomError.InvalidLevel | RoomError.InvalidNickname => StatusCodes.BadRequest
           case _                                                  => StatusCodes.Conflict
         error(status, reason.code)
+
+  private def ok(json: ujson.Value): Route = respond(StatusCodes.OK, json)
 
   private def error(status: StatusCode, code: String): Route =
     respond(status, ujson.Obj("error" -> code))
