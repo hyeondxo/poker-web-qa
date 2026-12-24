@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPresenter, type Shown } from './replay';
 import type { GameState, ServerMessage } from './types';
 
 export interface Rejection {
@@ -23,7 +24,7 @@ export interface Room {
  * 방이나 토큰이 바뀌면 이 훅을 쓰는 컴포넌트를 새로 만들어야 한다(key).
  */
 export function useRoom(code: string, token: string): Room {
-  const [snapshot, setSnapshot] = useState<{ state: GameState; receivedAt: number } | null>(null);
+  const [snapshot, setSnapshot] = useState<Shown | null>(null);
   const [connected, setConnected] = useState(false);
   const [fatal, setFatal] = useState<string | null>(null);
   const [rejection, setRejection] = useState<Rejection | null>(null);
@@ -34,6 +35,7 @@ export function useRoom(code: string, token: string): Room {
     let retry: ReturnType<typeof setTimeout> | undefined;
     let delay = 500;
     let rejections = 0;
+    const presenter = createPresenter(setSnapshot);
 
     const connect = () => {
       const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
@@ -47,7 +49,7 @@ export function useRoom(code: string, token: string): Room {
         if (message.type === 'state') {
           delay = 500;
           setConnected(true);
-          setSnapshot({ state: message, receivedAt: Date.now() });
+          presenter.push({ state: message, receivedAt: Date.now() });
         } else if (message.type === 'rejected') {
           rejections += 1;
           setRejection({ reason: message.reason, id: rejections });
@@ -68,6 +70,7 @@ export function useRoom(code: string, token: string): Room {
     return () => {
       stopped = true;
       clearTimeout(retry);
+      presenter.dispose();
       socket.current?.close();
     };
   }, [code, token]);
