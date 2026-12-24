@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "buildClock": "d0a418351b871769ae5474df5cec2ccab554e6aa41900a5f72fca653bcf0bc6f",
+  "buildClock": "72f508af1125afa848a4dd67dc26b2e078253ab7f5dc77de7b341dbbf24b2392",
   "configurations": [{
     "name": "compile",
     "dependencies": [{
@@ -48,6 +48,18 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-http_3/2.0.1/pekko-http_3-2.0.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "ujson_3",
+      "version": "4.4.3",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -136,6 +148,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "upickle-core_3",
+      "version": "4.4.3",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "com.typesafe",
       "name": "config",
       "version": "1.4.9",
@@ -170,6 +194,18 @@
         "url": "https://repo1.maven.org/maven2/org/parboiled/parboiled_3/2.5.1/parboiled_3-2.5.1.jar",
         "extension": "jar",
         "tpe": "bundle"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "geny_3",
+      "version": "1.1.1",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
       }]
     }, {
       "organization": "poker",
@@ -231,6 +267,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "ujson_3",
+      "version": "4.4.3",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "org.scala-lang",
       "name": "scala-library",
       "version": "2.13.18",
@@ -315,6 +363,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "upickle-core_3",
+      "version": "4.4.3",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "com.typesafe",
       "name": "config",
       "version": "1.4.9",
@@ -349,6 +409,18 @@
         "url": "https://repo1.maven.org/maven2/org/parboiled/parboiled_3/2.5.1/parboiled_3-2.5.1.jar",
         "extension": "jar",
         "tpe": "bundle"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "geny_3",
+      "version": "1.1.1",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
       }]
     }, {
       "organization": "poker",
@@ -465,6 +537,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "ujson_3",
+      "version": "4.4.3",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -561,6 +645,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "upickle-core_3",
+      "version": "4.4.3",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -607,6 +703,18 @@
         "url": "https://repo1.maven.org/maven2/org/parboiled/parboiled_3/2.5.1/parboiled_3-2.5.1.jar",
         "extension": "jar",
         "tpe": "bundle"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "geny_3",
+      "version": "1.1.1",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
       }]
     }, {
       "organization": "poker",
@@ -668,6 +776,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "ujson_3",
+      "version": "4.4.3",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -764,6 +884,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "upickle-core_3",
+      "version": "4.4.3",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -810,6 +942,18 @@
         "url": "https://repo1.maven.org/maven2/org/parboiled/parboiled_3/2.5.1/parboiled_3-2.5.1.jar",
         "extension": "jar",
         "tpe": "bundle"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "geny_3",
+      "version": "1.1.1",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
       }]
     }, {
       "organization": "poker",
@@ -1647,6 +1791,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "ujson_3",
+      "version": "4.4.3",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -1755,6 +1911,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "upickle-core_3",
+      "version": "4.4.3",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -1849,6 +2017,18 @@
         "url": "https://repo1.maven.org/maven2/org/parboiled/parboiled_3/2.5.1/parboiled_3-2.5.1.jar",
         "extension": "jar",
         "tpe": "bundle"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "geny_3",
+      "version": "1.1.1",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
       }]
     }, {
       "organization": "org.scala-sbt",
@@ -1934,6 +2114,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "ujson_3",
+      "version": "4.4.3",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-classic",
       "version": "1.6.10",
@@ -2042,6 +2234,18 @@
         "tpe": "jar"
       }]
     }, {
+      "organization": "com.lihaoyi",
+      "name": "upickle-core_3",
+      "version": "4.4.3",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
       "organization": "ch.qos.logback",
       "name": "logback-core",
       "version": "1.6.10",
@@ -2136,6 +2340,18 @@
         "url": "https://repo1.maven.org/maven2/org/parboiled/parboiled_3/2.5.1/parboiled_3-2.5.1.jar",
         "extension": "jar",
         "tpe": "bundle"
+      }]
+    }, {
+      "organization": "com.lihaoyi",
+      "name": "geny_3",
+      "version": "1.1.1",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar",
+        "extension": "jar",
+        "tpe": "jar"
       }]
     }, {
       "organization": "org.scala-sbt",
