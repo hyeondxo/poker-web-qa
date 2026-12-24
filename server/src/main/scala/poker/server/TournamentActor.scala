@@ -215,7 +215,7 @@ object TournamentActor:
 
     private def scheduleNext(room: Room): Unit =
       if room.betweenHands && !timers.isTimerActive(Msg.NextHand) then
-        val pause = if humansOut(room) then 0 else env.handPauseMillis
+        val pause = if room.humanDealt then env.handPauseMillis else 0
         timers.startSingleTimer(Msg.NextHand, Msg.NextHand, pause.millis)
 
     private def scheduleBot(room: Room): Unit =

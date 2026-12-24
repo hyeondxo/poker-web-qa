@@ -22,8 +22,13 @@ class BotSuite extends munit.FunSuite:
     for _ <- 1 to 3 do room = run(room, Room.addBot(room, 1))
     room = run(room, Room.start(room, 1, seed, 1, dice.deck()))
     var actions = 0
+    var bustPauses = 0
     while !room.game.finished && actions < 20000 do
-      if room.betweenHands then room = Room.nextHand(room, dice.deck()).foldLeft(room)(_.apply(_))
+      if room.betweenHands then
+        // 사람(1번)이 카드를 받은 핸드는 그 핸드에서 탈락해도 볼 시간을 둔다. 그 뒤의 핸드는 두지 않는다.
+        assertEquals(room.humanDealt, room.game.hand.get.players.contains(1))
+        if room.humanDealt && room.game.ranks.contains(1) then bustPauses += 1
+        room = Room.nextHand(room, dice.deck()).foldLeft(room)(_.apply(_))
       else
         val seat = Betting.toAct(room.game).get
         val random = Bot.random(seed, room.handNumber, room.turnNumber, seat)
@@ -31,6 +36,7 @@ class BotSuite extends munit.FunSuite:
         room = run(room, Room.act(room, seat, room.handNumber, room.turnNumber, action))
         actions += 1
       assertEquals(room.game.totalChips, 4 * Room.StartingStack)
+    assert(bustPauses <= 1, bustPauses)
     (room, actions)
 
   test("봇의 행동은 거절되지 않고, 블라인드가 오르지 않아도 토너먼트가 끝난다"):
