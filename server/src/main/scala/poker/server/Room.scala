@@ -69,6 +69,10 @@ final case class Room(
   /** 다음 핸드를 나눌 때인지 */
   def betweenHands: Boolean = started && game.hand.exists(_.over) && !game.finished
 
+  /** 진행 중이거나 마지막으로 끝난 핸드에 사람이 카드를 받았는지. 마지막 사람이 탈락한 핸드도 참이라 그 결과는 볼 시간을 둔다. */
+  def humanDealt: Boolean =
+    game.hand.exists(_.players.exists(seats.get(_).exists(!_.bot)))
+
   def seatOf(tokenHash: String): Option[Int] =
     seats.collectFirst { case (seat, player) if player.tokenHash.contains(tokenHash) => seat }
 
