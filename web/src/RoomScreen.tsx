@@ -1,6 +1,7 @@
 import { useRoom } from './connection';
 import { Lobby } from './Lobby';
 import { errorText } from './messages';
+import { Table } from './Table';
 
 export function RoomScreen({ code, token }: { code: string; token: string }) {
   const room = useRoom(code, token);
@@ -28,9 +29,7 @@ export function RoomScreen({ code, token }: { code: string; token: string }) {
       )}
       {state &&
         (state.started ? (
-          <main className="panel">
-            <p data-testid="game-started">게임이 시작됐습니다. 테이블 화면은 아직 없습니다.</p>
-          </main>
+          <Table state={state} receivedAt={room.receivedAt} />
         ) : (
           <Lobby state={state} token={token} />
         ))}

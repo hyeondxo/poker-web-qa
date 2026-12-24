@@ -34,4 +34,23 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `invite-qr`, `invite-url`, `copy-invite`, `copy-result` | 초대 QR 코드, 직접 복사할 주소, 복사 버튼, 복사 결과 |
 | `start-button`, `leave-button` | 시작(방장), 나가기(시작 전) |
 | `offline`, `fatal-error` | 서버에 다시 접속하는 중, 이 링크를 쓸 수 없음 |
-| `game-started` | 게임이 시작됨(테이블 화면이 생기기 전의 임시 글) |
+
+테이블:
+
+| 이름 | 뜻 |
+|---|---|
+| `table` | 테이블 화면. `data-hand`는 핸드 번호, `data-turn`은 차례 번호 |
+| `hand-number`, `previous-hand-number` | 왼쪽 위의 현재·이전 핸드 번호 |
+| `blinds`, `next-blinds`, `level-time`, `players-left` | 오른쪽 위의 블라인드, 다음 블라인드, 레벨의 남은 시간(`분:초`), 남은 인원 |
+| `board`, `board-card-<0~4>` | 보드. 카드의 `data-card`는 `As`, `Td` 같은 값 |
+| `pot`, `side-pots`, `pot-<0부터>` | 팟 합계(이번 라운드에 낸 칩 포함, 핸드가 끝나면 0), 올인이 있을 때 나뉜 팟 |
+| `seat-<자리>` | 자리. 차례면 `data-acting="true"` |
+| `seat-name-<자리>`, `seat-stack-<자리>` | 닉네임(내 자리는 뒤에 `(나)`), 스택 |
+| `seat-cards-<자리>` | 손패 두 장. 안의 카드마다 `data-card`(뒷면은 없음). 폴드했거나 받지 않았으면 요소가 없음 |
+| `seat-status-<자리>` | `폴드`, `올인`, 탈락한 자리의 `N위` 또는 `탈락` |
+| `seat-bet-<자리>` | 이번 라운드에 낸 금액. 0이면 요소가 없음 |
+| `seat-won-<자리>` | 끝난 핸드에서 받은 금액(`+금액`) |
+| `dealer-button` | 딜러 버튼. `data-seat`는 자리 번호 |
+| `finished`, `new-tournament` | 토너먼트가 끝남(우승자), 첫 화면으로 |
+
+금액은 `1,800`처럼 쉼표를 넣어 씁니다. 올인 뒤의 남은 보드와 분배는 0.7초 간격으로 차례대로 보여 주고, 그동안 온 상태는 그 뒤에 보여 줍니다.
