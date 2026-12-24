@@ -1,0 +1,20 @@
+# 빌드 산출물
+target/
+dist/
+coverage/
+*.tsbuildinfo
+.bsp/
+.metals/
+.bloop/
+
+# 의존성
+node_modules/
+
+# 로컬 도구와 기록
+.omc/
+logs/
+.claude/
+.DS_Store
+
+# 비밀값
+.env*
