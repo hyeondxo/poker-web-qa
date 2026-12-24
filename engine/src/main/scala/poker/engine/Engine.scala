@@ -37,6 +37,10 @@ object Engine:
           currentBet = blinds.big,
           fullRaiseSize = blinds.big,
           lastActor = positions.bigBlind,
+          lastAggressor = None,
+          shown = Vector.empty,
+          mucked = Vector.empty,
+          awarded = 0,
           over = false,
           secrets = Secrets(Map.empty, deck)
         )
@@ -55,7 +59,11 @@ object Engine:
           val total = hand.streetBet(seat)
           // 금액을 올렸으면 폭을 본다. 모자란 올인은 가장 큰 폭을 바꾸지 않는다(R07).
           val increment = (total - hand.currentBet).max(0)
+          val aggressive = action match
+            case Action.Bet(_) | Action.Raise(_) => true
+            case _                               => false
           hand.copy(
+            lastAggressor = if aggressive then Some(seat) else hand.lastAggressor,
             currentBet = hand.currentBet.max(total),
             fullRaiseSize = hand.fullRaiseSize.max(increment),
             folded = if action == Action.Fold then hand.folded + seat else hand.folded,
@@ -74,9 +82,42 @@ object Engine:
             currentBet = 0,
             fullRaiseSize = hand.blinds.big,
             lastActor = hand.positions.button,
+            lastAggressor = None,
             secrets = hand.secrets.copy(deck = hand.secrets.deck.drop(cards.size))
           )
         }
+
+      case Event.BetReturned(seat, amount) => applyRefund(state, seat, amount)
+
+      case Event.AllInRevealed(hands) =>
+        updateHand(state)(hand => hand.copy(shown = hands.map(_._1)))
+
+      case Event.CardsShown(seat, _) =>
+        updateHand(state)(hand => hand.copy(shown = hand.shown :+ seat))
+
+      case Event.CardsMucked(seat) =>
+        updateHand(state)(hand => hand.copy(mucked = hand.mucked :+ seat))
+
+      case Event.PotAwarded(_, amount, _, winners) => award(state, amount, winners)
+
+      case Event.HandEnded => updateHand(state)(_.copy(over = true))
+
+  private def applyRefund(state: GameState, seat: Int, amount: Int): GameState =
+    val returned = updateHand(state) { hand =>
+      hand.copy(
+        streetBets = hand.streetBets.updated(seat, (hand.streetBet(seat) - amount).max(0)),
+        committed = hand.committed.updated(seat, hand.committed(seat) - amount)
+      )
+    }
+    GameState(state.stacks.updated(seat, state.stacks(seat) + amount), returned.hand)
+
+  /** 팟에서 스택으로 칩을 옮긴다. 합은 바뀌지 않는다. */
+  private def award(state: GameState, amount: Int, winners: Vector[Payout]): GameState =
+    require(winners.map(_.amount).sum == amount, "나눠 주는 금액이 팟과 다릅니다")
+    val stacks = winners.foldLeft(state.stacks) { (stacks, payout) =>
+      stacks.updated(payout.seat, stacks(payout.seat) + payout.amount)
+    }
+    GameState(stacks, state.hand.map(hand => hand.copy(awarded = hand.awarded + amount)))
 
   /** 저장한 이벤트로 상태를 되살린다. */
   def replay(events: Iterable[Event], from: GameState = GameState.empty): GameState =
@@ -169,21 +210,18 @@ object Engine:
       paid.map(chips => Vector(Event.PlayerActed(seat, action, chips)))
     }
 
-  /** 베팅이 끝났으면 다음 보드를 연다. 물을 사람이 없으면 리버까지 이어서 연다(R10). */
+  /** 베팅 라운드가 끝났으면 다음 보드를 열고, 더 베팅할 것이 없으면 핸드를 마무리한다. */
   private def proceed(state: GameState, events: Vector[Event]): Vector[Event] =
     @tailrec
     def loop(current: GameState, all: Vector[Event]): Vector[Event] =
-      nextStreet(current) match
-        case Some(event) => loop(apply(current, event), all :+ event)
-        case None        => all
+      current.hand.filter(hand => !hand.over && Betting.toAct(current).isEmpty) match
+        case None       => all
+        case Some(hand) =>
+          val withChips = hand.contenders.count(current.stacks(_) > 0)
+          if withChips >= 2 && hand.street != Street.River then
+            val street = Street.fromOrdinal(hand.street.ordinal + 1)
+            val count = if street == Street.Flop then 3 else 1
+            val event = Event.StreetDealt(street, hand.secrets.deck.take(count))
+            loop(apply(current, event), all :+ event)
+          else all ++ Showdown.finish(current)
     loop(replay(events, state), events)
-
-  private def nextStreet(state: GameState): Option[Event] =
-    state.hand
-      .filter(hand => !hand.over && hand.contenders.size >= 2)
-      .filter(hand => hand.street != Street.River && Betting.toAct(state).isEmpty)
-      .map { hand =>
-        val street = Street.fromOrdinal(hand.street.ordinal + 1)
-        val count = if street == Street.Flop then 3 else 1
-        Event.StreetDealt(street, hand.secrets.deck.take(count))
-      }

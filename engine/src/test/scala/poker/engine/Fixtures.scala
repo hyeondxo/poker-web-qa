@@ -18,4 +18,17 @@ object Fixtures:
       Command.StartHand(Deck.standard, level, Some(button))
     )
 
+  /** 적은 카드를 앞에 놓고 남은 카드를 기본 순서로 이은 덱 */
+  def deck(cards: String): Vector[Card] =
+    val top = cards.split(" ").toVector.map(Card.parse(_).get)
+    top ++ Deck.standard.filterNot(top.contains)
+
+  /** `cards`를 덱의 앞에 놓고 첫 핸드를 나눈다. */
+  def deal(stacks: Map[Int, Int], cards: String, button: Int = 1): GameState =
+    run(
+      GameState.empty,
+      Command.SeatPlayers(stacks),
+      Command.StartHand(deck(cards), 2, Some(button))
+    )
+
   def hand(state: GameState): HandState = state.hand.get

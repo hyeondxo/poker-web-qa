@@ -31,6 +31,14 @@ final case class Secrets private[engine] (holeCards: Map[Int, Vector[Card]], dec
   *   이번 라운드에서 가장 큰 완전한 베팅이나 레이즈의 폭(R07)
   * @param lastActor
   *   이 자리의 왼쪽부터 차례를 찾는다.
+  * @param lastAggressor
+  *   이번 라운드에서 마지막으로 베팅하거나 레이즈한 자리
+  * @param shown
+  *   패를 공개한 자리(공개한 순서)
+  * @param mucked
+  *   쇼다운까지 갔지만 패를 버린 자리
+  * @param awarded
+  *   팟에서 이미 나눠 준 금액
   * @param over
   *   핸드가 끝났는지
   */
@@ -50,6 +58,10 @@ final case class HandState private[engine] (
     currentBet: Int,
     fullRaiseSize: Int,
     lastActor: Int,
+    lastAggressor: Option[Int],
+    shown: Vector[Int],
+    mucked: Vector[Int],
+    awarded: Int,
     over: Boolean,
     secrets: Secrets
 ):
@@ -67,7 +79,8 @@ final case class HandState private[engine] (
   */
 final case class GameState private[engine] (stacks: Map[Int, Int], hand: Option[HandState]):
   /** 언제나 처음 앉을 때의 합과 같다. */
-  def totalChips: Int = stacks.values.sum + hand.filterNot(_.over).fold(0)(_.committed.values.sum)
+  def totalChips: Int =
+    stacks.values.sum + hand.filterNot(_.over).fold(0)(h => h.committed.values.sum - h.awarded)
 
 object GameState:
   val empty: GameState = GameState(Map.empty, None)
