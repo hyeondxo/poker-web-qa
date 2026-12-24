@@ -41,11 +41,12 @@
 | 3~9명이 무작위로 탈락하는 토너먼트 2만 번에서 버튼 이동을 확인 | 같은 사람이 빅 블라인드를 연속으로 내지 않음 |
 | 고친 확정본과 `docs/rulebook.md`를 `cmp`로 비교 | 같음 |
 | `scripts/check-public.sh` | 0건 |
-| `scripts/scan-secrets.sh` | 비밀값 0건(커밋 12개). 커밋된 이력만 보므로 이번에 바뀐 글은 아직 들어 있지 않음 |
+| `scripts/scan-secrets.sh` | 비밀값 0건(룰북을 커밋한 뒤 커밋 14개를 검사) |
+| GitHub Actions의 작업 4개(Scala, web, oracle, 검사) | 커밋 `18cc852ff0ca`에서 모두 통과([실행 기록](https://github.com/hyeondxo/poker-web-qa/actions/runs/51645276564)) |
 | 룰북과 TDA 원문의 독립 대조(AI) | 룰 34개를 대조. 나온 것은 모두 고침 |
 | 고친 예시의 숫자를 다시 검산 | 일치 |
 | 무작위 5만 번에서 나눈 팟과 반환액의 합을 낸 칩과 비교 | 같음 |
 
 ## PR
 
-아직 없음
+[#2](https://github.com/hyeondxo/poker-web-qa/pull/2)
