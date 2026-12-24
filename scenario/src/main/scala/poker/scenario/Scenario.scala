@@ -176,7 +176,7 @@ object Scenario:
           _ <- fields.only("type", "seat", "action", "amount", "tab")
           seat <- fields.int("seat", 1, 9)
           _ <- serverOnly(fields, "tab", _.strOpt.contains("main"))
-          action <- action(fields, minimum = 1)
+          action <- action(fields, minimum = Some(1))
         yield Step.Act(seat, action)
       case "attempt" =>
         for
@@ -187,7 +187,7 @@ object Scenario:
           _ <- serverOnly(fields, "from", _.numOpt.contains(seat.toDouble))
           _ <- serverOnly(fields, "token", _ => false)
           _ <- serverOnly(fields, "turn", _.strOpt.contains("current"))
-          action <- action(fields, minimum = Int.MinValue)
+          action <- action(fields, minimum = None)
         yield Step.Attempt(id, seat, action)
       case "advance" =>
         for
@@ -211,12 +211,14 @@ object Scenario:
   ): Read[Unit] =
     require(fields.get(name).forall(isDefault), s"${fields.where}: $name 칸은 서버에서만 씁니다")
 
-  /** `minimum`은 amount의 가장 작은 값. attempt는 음수도 받고, Int를 넘는 값은 끝 값으로 줄인다. */
-  private def action(fields: Fields, minimum: Int): Read[Action] =
+  /** `minimum`은 amount의 가장 작은 값이고 없으면 음수도 받는다(attempt). Int를 넘는 값은 끝 값으로 줄인다. */
+  private def action(fields: Fields, minimum: Option[Int]): Read[Action] =
     def amount: Read[Int] =
       fields.whole("amount").flatMap { n =>
         // Double에서 Int로 바꾸면 범위를 넘는 값은 끝 값이 된다.
-        if n >= minimum then Right(n.toInt) else fields.fail(s"amount는 $minimum 이상입니다")
+        minimum.filter(n < _) match
+          case Some(min) => fields.fail(s"amount는 $min 이상입니다")
+          case None      => Right(n.toInt)
       }
     def without(action: Action): Read[Action] =
       if fields.get("amount").isDefined then fields.fail("amount는 bet과 raise에만 씁니다")

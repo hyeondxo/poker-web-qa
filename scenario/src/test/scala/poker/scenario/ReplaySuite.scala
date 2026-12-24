@@ -66,3 +66,18 @@ class ReplaySuite extends munit.FunSuite:
     assert(replay(headsUp(check)).left.exists(_.contains("NOT_YOUR_TURN")))
     assert(replay(headsUp(call, """, { "deck": [], "events": [] }""")).isLeft)
     assert(replay(headsUp("""{ "type": "leave", "seat": 1 }""")).isLeft)
+
+  test("Issue 12: attempt의 32비트를 넘는 음수 금액은 끝 값으로 줄여 거절로 기록한다"):
+    for
+      action <- Seq("raise", "bet")
+      amount <- Seq("-2147483649", "-2147483648", "-1e19", "-1e400", "2147483648", "1e400")
+    do
+      val event =
+        s"""{ "type": "attempt", "id": "a", "seat": 1, "action": "$action", "amount": $amount }"""
+      val record = replay(headsUp(event))
+      assert(record.isRight, s"$action $amount: $record")
+      assertEquals(record.toOption.get("attempts")("a")("accepted").bool, false, s"$action $amount")
+
+  test("Issue 12: 받아들여져야 하는 action의 큰 음수 금액은 여전히 오류다"):
+    val event = """{ "type": "action", "seat": 1, "action": "raise", "amount": -2147483649 }"""
+    assert(replay(headsUp(event)).left.exists(_.contains("amount는 1 이상")))
