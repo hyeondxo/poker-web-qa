@@ -1,2 +1,104 @@
 # poker-web-qa
-Init Commit!
+
+홀덤 웹 게임을 처음부터 끝까지 만들고, AI를 활용한 QA의 전 과정을 공개 기록으로 남기는 개인 프로젝트입니다. **게임은 검증할 대상이고, 결과물의 중심은 QA 과정입니다.**
+
+이 저장소의 글에 나오는 Leo는 저장소의 주인이고, 룰과 테스트 결과를 최종 판단하는 사람입니다.
+
+- 게임: 사람과 봇이 함께하는 2~6인 싱글 테이블 토너먼트
+- 기술: Scala와 Pekko(서버), React와 TypeScript(화면), Cassandra(저장, 예정)
+- 설계: [docs/design.md](docs/design.md), [화면 시안](docs/design/ui-draft.png)
+
+## 지금 상태
+
+**준비 단계입니다. 게임은 아직 없습니다.** 서버는 상태 확인 주소(`GET /health`)만 있고, 화면은 제목만 있습니다. 다음 순서는 룰북, 테스트 케이스 설계, 게임 구현입니다.
+
+## 폴더
+
+| 폴더 | 내용 |
+|---|---|
+| `engine/` | 룰만 계산하는 순수 Scala 모듈(아직 빈 뼈대) |
+| `server/` | Pekko HTTP 서버 |
+| `web/` | React 화면 |
+| `oracle/` | 새 족보 평가기의 답을 대조할 TypeScript 평가기 |
+| `qa/` | 테스트 케이스, 시나리오, 자동 테스트, 실행 기록 |
+| `docs/` | 설계서, 화면 시안, [AI 작업 기록](docs/ai-log/README.md) |
+| `scripts/` | 공개 전 검사와 그 테스트, 비밀값 검사 |
+
+## 실행과 테스트
+
+필요한 것: Java 21, sbt, Node 26, pnpm 10
+
+### 서버와 엔진
+
+```bash
+sbt scalafmtCheckAll test    # 형식 검사와 테스트
+sbt testFull                 # 저장된 결과를 쓰지 않고 모든 테스트를 다시 실행
+sbt engine/checkRuntimeDependencies    # engine에 외부 실행 라이브러리가 없는지 검사
+sbt server/run               # http://localhost:8080/health, 포트는 POKER_PORT로 변경
+```
+
+`.sbtopts`의 `--server`는 sbt 2가 뒤에 프로세스를 남기지 않고, 명령 여러 개를 띄어 써도 되게 합니다.
+
+라이브러리를 바꾸면 `sbt dependencyLock`으로 잠금 파일(`deps.lock`)을 다시 만듭니다.
+
+### 화면
+
+```bash
+cd web
+pnpm install --frozen-lockfile
+pnpm dev                     # 개발 서버
+pnpm lint && pnpm typecheck && pnpm test && pnpm build
+```
+
+### 족보 대조용 평가기
+
+```bash
+cd oracle
+pnpm install --frozen-lockfile
+pnpm test
+```
+
+## 공개 전 검사
+
+저장소가 처음부터 공개이므로, push하기 전에 공개하면 안 되는 말이 있는지 검사합니다.
+
+```bash
+git fetch --prune                     # 먼저 원격의 상태를 맞춤
+scripts/check-public.sh               # 파일과 지금 브랜치의 이름, 아직 올리지 않은 커밋을 검사
+scripts/scan-secrets.sh               # gitleaks로 전체 이력의 비밀값 검사(Docker 필요)
+
+scripts/tests/check-public.test.sh    # 검사 스크립트의 테스트
+scripts/tests/scan-secrets.test.sh    # 비밀값 검사 스크립트의 테스트(Docker 필요)
+```
+
+- 금지어 목록은 저장소에 없습니다. 환경 변수 `PUBLIC_DENYLIST`가 가리키는 파일을 쓰고, 없으면 `~/.config/poker-web-qa/denylist.txt`를 씁니다. UTF-8로 한 줄에 확장 정규식 하나를 적습니다.
+- 목록이 없거나 비었거나 정규식이 잘못됐으면 통과가 아니라 실패입니다.
+- 이미 올린 커밋인지는 로컬에 저장된 원격 브랜치로 판단합니다. 이 정보가 낡으면 커밋을 건너뛸 수 있으므로 **먼저 `git fetch --prune`을 합니다.**
+- 기본 실행은 **지금 브랜치만** 봅니다. 다른 브랜치나 태그를 올릴 때는 그 ref를 넘겨받는 pre-push 훅이 검사합니다.
+- 걸리면 파일과 줄 번호만 보여 주고, 걸린 말은 보여 주지 않습니다.
+- **CI에는 목록이 없어서 이 검사를 돌리지 않습니다.** CI는 gitleaks로 전체 이력에 비밀값이 있는지만 검사하고, 두 스크립트의 테스트를 돌립니다.
+
+push할 때마다 자동으로 돌게 하려면 저장소에서 한 번 켭니다. 켜지 않았으면 push 직전에 직접 실행합니다.
+
+```bash
+git config core.hooksPath .githooks
+```
+
+## Leo와 AI의 몫
+
+| Leo | AI |
+|---|---|
+| 룰의 답을 확정 | 원문을 찾고 빠진 상황을 질문 |
+| 테스트 케이스 검수: 채택·수정·삭제·추가 | 룰북으로 초안 작성 |
+| 주요 케이스 10개 직접 실행 | 나머지 실행과 증거 수집 |
+| 탐색 테스트, iPhone 확인 | 관찰 기록 정리 |
+| 전체 결과를 검수해 최종 판정, 결함의 심각도 확정 | 재현, 원인 분석, 수정, 회귀 실행 |
+| 출시 가능 여부 판단 | 보고서 초안 |
+
+앞으로의 계획까지 포함한 역할 분담입니다. 실제로 한 일은 [AI 작업 기록](docs/ai-log/README.md)에 남깁니다.
+
+## 출처와 고지
+
+- `oracle/`은 2026년 4월에 만든 코드를 깃 이력 없이 가져온 것입니다.
+- ACR Poker의 화면 구성을 참고했고, 그 회사와 관련이 없습니다. 로고, 이름, 그림은 쓰지 않습니다.
+- 실제 돈을 쓰지 않습니다. 결제, 환전, 상금이 없습니다.
