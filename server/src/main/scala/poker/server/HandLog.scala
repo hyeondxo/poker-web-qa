@@ -43,18 +43,12 @@ object HandRecord:
     room.game.hand.filter(_.over).map { hand =>
       val bots = room.seats.collect { case (seat, player) if player.bot => seat }.toSet
       var street = Street.Preflop
-      var bets = Map.empty[Int, Int]
       var winners = Map.empty[Int, Int]
       var refunds = Map.empty[Int, Int]
       var actions = Vector.empty[HandAction]
-      room.handEvents.foreach {
-        case Event.BlindPosted(seat, _, amount) => bets = bets.updated(seat, amount)
-        case Event.StreetDealt(next, _)         =>
-          street = next
-          bets = Map.empty
-        case Event.PlayerActed(seat, act, paid) =>
-          val total = bets.getOrElse(seat, 0) + paid
-          bets = bets.updated(seat, total)
+      roundTotals(room.handEvents).foreach {
+        case (Event.StreetDealt(next, _), _)             => street = next
+        case (Event.PlayerActed(seat, act, paid), total) =>
           actions :+= HandAction(
             actions.size + 1,
             seat,
@@ -64,9 +58,9 @@ object HandRecord:
             total,
             paid
           )
-        case Event.BetReturned(seat, amount) =>
+        case (Event.BetReturned(seat, amount), _) =>
           refunds = refunds.updated(seat, refunds.getOrElse(seat, 0) + amount)
-        case Event.PotAwarded(_, _, _, paid) =>
+        case (Event.PotAwarded(_, _, _, paid), _) =>
           paid.foreach(w =>
             winners = winners.updated(w.seat, winners.getOrElse(w.seat, 0) + w.amount)
           )
@@ -88,6 +82,24 @@ object HandRecord:
         ),
         actions
       )
+    }
+
+  /** 사건마다 그 자리가 이번 라운드에 낸 총액을 붙인다. 블라인드와 행동이 아니면 0이다. 행동 뒤의 총액이라 폴드와 체크에도 값이 있다. */
+  def roundTotals(events: Vector[Event]): Vector[(Event, Int)] =
+    var bets = Map.empty[Int, Int]
+    events.map { event =>
+      val total = event match
+        case Event.BlindPosted(seat, _, amount) =>
+          bets = bets.updated(seat, amount)
+          amount
+        case Event.PlayerActed(seat, _, paid) =>
+          bets = bets.updated(seat, bets.getOrElse(seat, 0) + paid)
+          bets(seat)
+        case _: Event.StreetDealt =>
+          bets = Map.empty
+          0
+        case _ => 0
+      event -> total
     }
 
   def summaryJson(s: HandSummary): ujson.Obj =

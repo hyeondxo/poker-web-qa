@@ -113,3 +113,16 @@ test('글자를 조합하는 동안에는 자르지 않고 끝나면 자른다',
   fireEvent.compositionEnd(input);
   expect(input.value).toBe('가'.repeat(10));
 });
+
+test('저장 결과를 알 수 없으면 거절이 아니라 모른다고 알린다', async () => {
+  vi.stubGlobal('fetch', respond(500, { error: 'RESULT_UNKNOWN' }));
+  render(<App />);
+
+  fireEvent.change(screen.getByTestId('nickname-input'), { target: { value: '하나' } });
+  fireEvent.click(screen.getByTestId('home-submit'));
+
+  const error = await screen.findByTestId('home-error');
+  expect(error.textContent).toBe(
+    '서버가 처리 결과를 확인하지 못했습니다. 처리됐을 수도 있으니 잠시 뒤에 확인해 주세요.',
+  );
+});

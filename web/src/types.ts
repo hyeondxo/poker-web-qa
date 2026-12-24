@@ -26,7 +26,7 @@ export interface Seat {
 
 export type HandEvent =
   | { type: 'blind'; seat: number; blind: string; amount: number }
-  | { type: 'action'; seat: number; action: string; amount?: number; paid: number }
+  | { type: 'action'; seat: number; action: string; amount: number; paid: number }
   | { type: 'street'; street: string; cards: string[] }
   | { type: 'refund'; seat: number; amount: number }
   | { type: 'reveal'; hands: { seat: number; cards: string[] }[] }
