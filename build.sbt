@@ -1,0 +1,50 @@
+// 모듈 두 개: engine(순수 룰 계산), server(HTTP).
+// 3.9.0 LTS는 sbt 2.1.4가 안에서 쓰는 Scala와 버전이 같아 dependencyLock이 실패한다(sbt/sbt#9184).
+// 그래서 Pekko 2.0도 빌드에 쓰는 3.3 LTS를 쓴다.
+ThisBuild / scalaVersion := "3.3.9"
+ThisBuild / organization := "poker"
+ThisBuild / version := "0.1.0-SNAPSHOT"
+ThisBuild / scalacOptions ++= Seq("-deprecation", "-feature", "-unchecked", "-Werror")
+
+val munit = "org.scalameta" %% "munit" % "1.3.7" % Test
+val pekkoVersion = "2.0.0"
+val pekkoHttpVersion = "2.0.1"
+
+lazy val root = (project in file("."))
+  .aggregate(engine, server)
+  .settings(
+    name := "poker-web-qa",
+    publish / skip := true
+  )
+
+val checkRuntimeDependencies =
+  taskKey[Unit]("실행 의존성이 Scala 표준 라이브러리뿐인지 확인한다")
+
+// 외부 실행 라이브러리에 의존하지 않는다. 테스트 라이브러리만 허용한다.
+lazy val engine = (project in file("engine"))
+  .settings(
+    name := "poker-engine",
+    libraryDependencies += munit,
+    checkRuntimeDependencies := Def.uncached {
+      val external = update.value.configurations
+        .filter(c => Set("compile", "runtime").contains(c.configuration.name))
+        .flatMap(_.modules.map(_.module))
+        .filterNot(_.organization == "org.scala-lang")
+        .distinct
+      if (external.nonEmpty) sys.error(s"engine의 외부 실행 의존성: ${external.mkString(", ")}")
+    }
+  )
+
+lazy val server = (project in file("server"))
+  .dependsOn(engine)
+  .settings(
+    name := "poker-server",
+    libraryDependencies ++= Seq(
+      "org.apache.pekko" %% "pekko-actor-typed" % pekkoVersion,
+      "org.apache.pekko" %% "pekko-stream" % pekkoVersion,
+      "org.apache.pekko" %% "pekko-http" % pekkoHttpVersion,
+      "ch.qos.logback" % "logback-classic" % "1.6.10" % Runtime,
+      munit
+    ),
+    Compile / run / fork := true
+  )
