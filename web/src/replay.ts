@@ -47,7 +47,12 @@ export function upTo(state: GameState, length: number): GameState {
     ...state,
     seats,
     finished: false,
-    ranks: {},
+    // 이 핸드의 탈락 순위는 분배를 보여 주기 전에는 감춘다. 앞 핸드에 탈락한 자리의 순위는 남긴다.
+    ranks: Object.fromEntries(
+      Object.entries(state.ranks).filter(
+        ([number]) => !state.seats.some((s) => String(s.seat) === number && s.inHand),
+      ),
+    ),
     hand: {
       ...hand,
       events: seen,

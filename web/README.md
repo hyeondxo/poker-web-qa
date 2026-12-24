@@ -47,10 +47,26 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `seat-<자리>` | 자리. 차례면 `data-acting="true"` |
 | `seat-name-<자리>`, `seat-stack-<자리>` | 닉네임(내 자리는 뒤에 `(나)`), 스택 |
 | `seat-cards-<자리>` | 손패 두 장. 안의 카드마다 `data-card`(뒷면은 없음). 폴드했거나 받지 않았으면 요소가 없음 |
-| `seat-status-<자리>` | `폴드`, `올인`, 탈락한 자리의 `N위` 또는 `탈락` |
+| `seat-status-<자리>` | `폴드`, `올인`, 탈락한 자리의 `N위` 또는 `탈락`. 해당 없으면 요소가 없음 |
 | `seat-bet-<자리>` | 이번 라운드에 낸 금액. 0이면 요소가 없음 |
 | `seat-won-<자리>` | 끝난 핸드에서 받은 금액(`+금액`) |
 | `dealer-button` | 딜러 버튼. `data-seat`는 자리 번호 |
 | `finished`, `new-tournament` | 토너먼트가 끝남(우승자), 첫 화면으로 |
 
 금액은 `1,800`처럼 쉼표를 넣어 씁니다. 올인 뒤의 남은 보드와 분배는 0.7초 간격으로 차례대로 보여 주고, 그동안 온 상태는 그 뒤에 보여 줍니다.
+
+행동 버튼과 금액 고르기(버튼은 내 차례에만 있음):
+
+| 이름 | 뜻 |
+|---|---|
+| `action-bar` | 행동 영역 |
+| `action-fold`(F1) | 폴드. 체크할 수 있으면 없음 |
+| `action-check`, `action-call`(F2) | 체크, 콜. 콜에 적힌 금액은 더 낼 칩 |
+| `action-bet`, `action-raise`(F3) | 벳, 레이즈. 적힌 금액은 이번 라운드의 총액. 올릴 수 없으면 없음 |
+| `preset-min`, `preset-half`, `preset-three-quarter`, `preset-pot`, `preset-all-in` | 최소, 1/2, 3/4, 팟, 올인. 금액만 바꾸고 보내지는 않음 |
+| `amount-input` | 금액(쉼표 없음). `data-min`, `data-max`는 서버가 준 범위. 범위를 벗어난 채 포커스를 옮기면 가까운 끝 값이 됨 |
+| `amount-slider`, `amount-minus`, `amount-plus` | 슬라이더, 빅 블라인드만큼 줄이기와 늘리기 |
+| `amount-hint` | 넣은 금액이 범위를 벗어남(벳·레이즈 버튼이 꺼짐) |
+| `rejection` | 서버가 행동을 거절함. `data-reason`은 거절 코드 |
+
+행동을 보낸 뒤에는 새 상태나 거절이 올 때까지 버튼이 꺼집니다.

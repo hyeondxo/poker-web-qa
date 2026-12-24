@@ -35,7 +35,10 @@ export function useRoom(code: string, token: string): Room {
     let retry: ReturnType<typeof setTimeout> | undefined;
     let delay = 500;
     let rejections = 0;
-    const presenter = createPresenter(setSnapshot);
+    const presenter = createPresenter((shown) => {
+      setSnapshot(shown);
+      setRejection(null);
+    });
 
     const connect = () => {
       const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws';

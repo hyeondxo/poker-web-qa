@@ -4,8 +4,10 @@ import { seatPositions } from './seats';
 import { Table } from './Table';
 import { playingState } from './testing';
 
+const send = () => {};
+
 test('내 카드는 앞면, 남의 카드는 뒷면이고 블라인드와 팟이 보인다', () => {
-  render(<Table state={playingState()} receivedAt={Date.now()} />);
+  render(<Table state={playingState()} receivedAt={Date.now()} rejection={null} send={send} />);
 
   const cards = (seat: number) =>
     [...screen.getByTestId(`seat-cards-${String(seat)}`).children].map((c) =>
@@ -25,7 +27,7 @@ test('내 카드는 앞면, 남의 카드는 뒷면이고 블라인드와 팟이
 test('폴드한 자리는 카드를 지우고 폴드라고 적는다', () => {
   const state = playingState();
   state.seats = state.seats.map((s) => (s.seat === 2 ? { ...s, folded: true } : s));
-  render(<Table state={state} receivedAt={Date.now()} />);
+  render(<Table state={state} receivedAt={Date.now()} rejection={null} send={send} />);
 
   expect(screen.queryByTestId('seat-cards-2')).toBeNull();
   expect(screen.getByTestId('seat-status-2').textContent).toBe('폴드');

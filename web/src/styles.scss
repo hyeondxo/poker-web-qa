@@ -160,7 +160,8 @@ button.primary {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: min(100%, 1080px, 150vh);
+  // 낮은 화면에서도 행동 버튼까지 한 화면에 들어오게 높이에 맞춰 줄인다.
+  width: min(100%, 1080px, max(640px, (100vh - 270px) * 1.7));
   min-height: 100vh;
   margin: 0 auto;
   padding: 8px;
@@ -308,6 +309,7 @@ button.primary {
 
 .finished {
   position: absolute;
+  bottom: 3%;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -335,7 +337,7 @@ button.primary {
 
   .hole {
     position: absolute;
-    top: 6px;
+    top: -4px;
 
     .card {
       width: 40px;
@@ -375,8 +377,6 @@ button.primary {
   }
 
   .status {
-    position: absolute;
-    bottom: 100%;
     width: 100%;
     background: #000c;
     font-size: 0.75rem;
@@ -404,7 +404,7 @@ button.primary {
 
   .dealer {
     top: calc(50% + var(--in-y) * 24px - 11px);
-    left: calc(50% + var(--in-x) * 74px - 11px);
+    left: calc(50% + var(--side) * 76px - 11px);
     width: 22px;
     height: 22px;
     border-radius: 50%;
@@ -448,7 +448,9 @@ button.primary {
 // 좁은 화면: 세로로 긴 테이블과 작은 자리. 휴대폰 전용 배치는 기능 21이다.
 @media (width <= 700px) {
   .table-screen {
+    width: 100%;
     min-height: 100dvh;
+    overflow-x: clip;
     padding: 4px;
     font-size: 0.8rem;
   }
@@ -496,6 +498,11 @@ button.primary {
 
   .board {
     gap: 2px;
+
+    .card {
+      width: 32px;
+      height: 46px;
+    }
   }
 
   .seat {
@@ -512,12 +519,79 @@ button.primary {
     }
 
     .dealer {
-      left: calc(50% + var(--in-x) * 50px - 11px);
+      left: calc(50% + var(--side) * 54px - 11px);
     }
 
     .chip-bet {
       top: calc(50% + var(--in-y) * 62px - 10px);
       left: calc(50% + var(--in-x) * 40px);
     }
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-end;
+  gap: 6px;
+  width: min(100%, 440px);
+  // 내 차례가 아닐 때도 자리를 남겨 테이블이 움직이지 않게 한다.
+  min-height: 170px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.sizing {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.presets,
+.buttons {
+  display: flex;
+  gap: 6px;
+
+  button {
+    flex: 1;
+  }
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input[type='range'] {
+    flex: 1;
+    padding: 0;
+    accent-color: $gold;
+  }
+
+  input[type='text'] {
+    width: 5.5em;
+    color: #5fe07e;
+    font-weight: 700;
+    text-align: right;
+  }
+}
+
+.buttons button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 58px;
+  font-weight: 700;
+
+  kbd {
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    color: #9a9da4;
+    font-size: 0.65rem;
   }
 }

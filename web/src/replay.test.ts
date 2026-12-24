@@ -1,6 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { createPresenter, cuts, STEP_MILLIS, upTo, type Shown } from './replay';
 import { allInState, playingState } from './testing';
+import type { Seat } from './types';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -38,4 +39,15 @@ test('보여 주는 동안 온 다음 상태는 끝난 뒤에 보여 준다', ()
   vi.advanceTimersByTime(STEP_MILLIS * 4);
   expect(shown.at(-2)?.state.seats[0]?.stack).toBe(6000);
   expect(shown.at(-1)?.state).toBe(next);
+});
+
+test('나눠 보여 주는 동안 앞 핸드의 탈락 순위는 남고 이번 핸드의 순위는 감춘다', () => {
+  const state = allInState();
+  state.seats = [
+    ...state.seats,
+    { ...(playingState().seats[1] as Seat), seat: 3, stack: 0, inHand: false, cards: null },
+  ];
+  state.ranks = { '2': 2, '3': 3 };
+
+  expect(upTo(state, 5).ranks).toEqual({ '3': 3 });
 });

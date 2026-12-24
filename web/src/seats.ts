@@ -18,6 +18,8 @@ export function seatPositions(seats: Seat[], you: number): { seat: Seat; style: 
       // 칩과 버튼이 놓일 테이블 가운데 쪽
       '--in-x': (-x).toFixed(3),
       '--in-y': (-y).toFixed(3),
+      // 딜러 버튼은 카드를 가리지 않게 자리의 옆(가운데 쪽, 위아래 자리는 왼쪽)에 둔다.
+      '--side': Math.abs(x) < 0.2 || x > 0 ? '-1' : '1',
     } as CSSProperties;
     return { seat, style };
   });

@@ -16,7 +16,8 @@ interface Props {
 /** 자리 하나: 아바타, 카드, 이름표, 그 앞의 칩 */
 export function SeatBox({ seat, style, me, acting, button, rank, won }: Props) {
   const id = String(seat.seat);
-  const out = seat.stack === 0 && !seat.inHand;
+  // 순위가 정해졌으면 마지막 핸드에 카드를 받았어도 탈락한 자리다.
+  const out = seat.stack === 0 && (!seat.inHand || rank !== undefined);
   const allIn = seat.stack === 0 && seat.inHand && !seat.folded;
   const status = out
     ? rank === undefined

@@ -29,7 +29,12 @@ export function RoomScreen({ code, token }: { code: string; token: string }) {
       )}
       {state &&
         (state.started ? (
-          <Table state={state} receivedAt={room.receivedAt} />
+          <Table
+            state={state}
+            receivedAt={room.receivedAt}
+            rejection={room.rejection}
+            send={room.send}
+          />
         ) : (
           <Lobby state={state} token={token} />
         ))}

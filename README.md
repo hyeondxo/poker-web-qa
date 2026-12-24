@@ -10,7 +10,7 @@
 
 ## 지금 상태
 
-**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진까지 끝났고 서버와 화면을 만드는 중입니다. 아직 브라우저로 게임을 할 수 없습니다.** 서버는 방, 시작, 행동 저장과 복구, 실시간 전달(WebSocket), 봇까지 됩니다([server/README.md](server/README.md)). 화면은 첫 화면, 대기실, 테이블까지 있고 행동 버튼은 아직 없습니다([web/README.md](web/README.md)). 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
+**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진, 첫 번째 서버와 화면까지 만들었습니다. 브라우저에서 토너먼트 한 판을 할 수 있습니다(아래 "게임 켜기").** 서버는 방, 행동 저장과 복구, 실시간 전달(WebSocket), 봇까지 됩니다([server/README.md](server/README.md)). 화면은 첫 화면, 대기실, 테이블, 행동 버튼까지 있습니다([web/README.md](web/README.md)). 제한 시간, 끊김 표시, 결과 화면, 휴대폰 전용 배치, Docker 실행은 아직 없습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
 엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위, 시나리오 재생. 차례 제한 시간(ON01~ON03)은 아직 없습니다.
 
@@ -30,6 +30,23 @@
 ## 실행과 테스트
 
 필요한 것: Java 21, sbt, Node 26, pnpm 10, Docker(서버를 켤 때 Cassandra)
+
+### 게임 켜기
+
+저장소 맨 위에서 터미널 두 개를 씁니다.
+
+```bash
+# 1. 저장소(Cassandra)와 서버
+docker compose up -d --wait
+sbt server/run
+
+# 2. 화면
+cd web
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+브라우저에서 http://localhost:5173 을 열고 "바로 시작"을 고르면 봇 3명과 곧바로 시작합니다. 끌 때는 두 터미널에서 Ctrl+C를 누르고 `docker compose down`을 실행합니다. 서버 터미널에서 Ctrl+C가 듣지 않으면 `lsof -ti tcp:8080 -sTCP:LISTEN | xargs kill`로 끕니다.
 
 ### 서버와 엔진
 
