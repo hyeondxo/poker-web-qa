@@ -57,6 +57,7 @@ lazy val server = (project in file("server"))
       "org.apache.pekko" %% "pekko-stream" % pekkoVersion,
       "org.apache.pekko" %% "pekko-http" % pekkoHttpVersion,
       "com.lihaoyi" %% "ujson" % "4.4.3",
+      "org.apache.pekko" %% "pekko-stream-typed" % pekkoVersion,
       "org.apache.pekko" %% "pekko-persistence-typed" % pekkoVersion,
       "org.apache.pekko" %% "pekko-persistence-cassandra" % pekkoCassandraVersion,
       "ch.qos.logback" % "logback-classic" % "1.6.10" % Runtime,

@@ -62,6 +62,13 @@ final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice, handLog: Han
   ): Future[Either[RoomError, Unit]] =
     existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _)))
 
+  def subscribe(
+      code: String,
+      token: String,
+      screen: ActorRef[String]
+  ): Future[Either[RoomError, Int]] =
+    existing(code)(c => ask(c, Msg.Subscribe(token, screen, _)))
+
   /** 핸드 목록. 없는 방이면 빈 목록이다. */
   def hands(code: String): Future[Vector[ujson.Value]] =
     handLog.hands(code.toUpperCase(java.util.Locale.ROOT))

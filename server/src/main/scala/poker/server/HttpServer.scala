@@ -12,9 +12,10 @@ import org.apache.pekko.http.scaladsl.server.Route
 
 object HttpServer:
 
-  def route(rooms: RoomService): Route =
+  def route(rooms: RoomService)(using ActorSystem[?]): Route =
     concat(
       path("health")(get(complete("OK"))),
+      path("ws" / "rooms" / Segment)(code => GameSocket.route(rooms, code)),
       pathPrefix("api" / "rooms")(api(rooms))
     )
 
