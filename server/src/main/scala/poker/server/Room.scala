@@ -1,0 +1,164 @@
+package poker.server
+
+import scala.collection.immutable.SortedMap
+
+import poker.engine.*
+
+/** 자리에 앉은 사람이나 봇. 사람의 자리 토큰은 해시만 둔다. */
+final case class Player(nickname: String, tokenHash: Option[String]):
+  def bot: Boolean = tokenHash.isEmpty
+
+/** 방에서 일어난 일. 차례대로 [[Room.apply]]에 넣으면 방이 되살아난다. */
+enum RoomEvent:
+  case Created(levelDurationSec: Int)
+  case Seated(seat: Int, player: Player)
+
+  /** 시작 전에 자리를 비움 */
+  case Unseated(seat: Int)
+
+  /** @param botSeed 봇의 난수 시드 */
+  case Started(botSeed: Long)
+
+  /** 엔진의 이벤트. 덱과 손패가 들어 있으므로 밖에 그대로 보내지 않는다. */
+  case Game(event: Event)
+
+/** 방의 거절 이유. 이름이 곧 밖에 보내는 코드의 바탕이다. */
+enum RoomError(val code: String):
+  case RoomNotFound extends RoomError("ROOM_NOT_FOUND")
+  case RoomExists extends RoomError("ROOM_EXISTS")
+  case InvalidLevel extends RoomError("INVALID_LEVEL")
+  case InvalidNickname extends RoomError("INVALID_NICKNAME")
+  case DuplicateNickname extends RoomError("DUPLICATE_NICKNAME")
+  case RoomFull extends RoomError("ROOM_FULL")
+  case AlreadyStarted extends RoomError("ALREADY_STARTED")
+  case NotEnoughPlayers extends RoomError("NOT_ENOUGH_PLAYERS")
+  case NotHost extends RoomError("NOT_HOST")
+  case NotBot extends RoomError("NOT_BOT")
+  case InvalidToken extends RoomError("INVALID_TOKEN")
+
+/** 방 하나의 상태
+  *
+  * @param levelDurationSec
+  *   레벨 하나의 시간. 0이면 아직 만들지 않은 방이다.
+  * @param botSeed
+  *   시작했으면 값이 있다.
+  */
+final case class Room(
+    levelDurationSec: Int,
+    seats: SortedMap[Int, Player],
+    host: Option[Int],
+    botSeed: Option[Long],
+    game: GameState
+):
+  def created: Boolean = levelDurationSec > 0
+  def started: Boolean = botSeed.isDefined
+
+  def seatOf(tokenHash: String): Option[Int] =
+    seats.collectFirst { case (seat, player) if player.tokenHash.contains(tokenHash) => seat }
+
+  def apply(event: RoomEvent): Room =
+    event match
+      case RoomEvent.Created(duration)    => copy(levelDurationSec = duration)
+      case RoomEvent.Seated(seat, player) =>
+        val newHost = host.orElse(Option.when(!player.bot)(seat))
+        copy(seats = seats.updated(seat, player), host = newHost)
+      case RoomEvent.Unseated(seat) =>
+        val left = seats.removed(seat)
+        // 방장이 나가면 다음 자리의 사람이 방장이 된다.
+        val humans = left.filterNot(_._2.bot).keys
+        val newHost =
+          if host.contains(seat) then Seats.clockwiseFrom(seat, humans).headOption else host
+        copy(seats = left, host = newHost)
+      case RoomEvent.Started(seed)  => copy(botSeed = Some(seed))
+      case RoomEvent.Game(happened) => copy(game = Engine.apply(game, happened))
+
+object Room:
+  val MaxSeats = 6
+  val StartingStack = 3000
+  val NicknameMax = 10
+  val LevelMinutes: Set[Int] = Set(1, 3, 5)
+  val DefaultLevelMinutes = 3
+
+  val empty: Room = Room(0, SortedMap.empty, None, None, GameState.empty)
+
+  type Decision = Either[RoomError, Vector[RoomEvent]]
+
+  def create(room: Room, levelMinutes: Int): Decision =
+    if room.created then Left(RoomError.RoomExists)
+    else if !LevelMinutes(levelMinutes) then Left(RoomError.InvalidLevel)
+    else Right(Vector(RoomEvent.Created(levelMinutes * 60)))
+
+  def join(room: Room, nickname: String, tokenHash: String): Decision =
+    val name = nickname.strip()
+    val length = name.codePointCount(0, name.length)
+    for
+      _ <- open(room)
+      _ <- Either.cond(
+        length >= 1 && length <= NicknameMax && !name.exists(_.isControl),
+        (),
+        RoomError.InvalidNickname
+      )
+      _ <- Either.cond(!taken(room, name), (), RoomError.DuplicateNickname)
+      seat <- freeSeat(room)
+    yield Vector(RoomEvent.Seated(seat, Player(name, Some(tokenHash))))
+
+  def addBot(room: Room, by: Int): Decision =
+    for
+      _ <- open(room)
+      _ <- hostOnly(room, by)
+      seat <- freeSeat(room)
+    yield
+      val name = Iterator.from(1).map(n => s"봇$n").find(!taken(room, _)).get
+      Vector(RoomEvent.Seated(seat, Player(name, None)))
+
+  def removeBot(room: Room, by: Int, seat: Int): Decision =
+    for
+      _ <- open(room)
+      _ <- hostOnly(room, by)
+      _ <- Either.cond(room.seats.get(seat).exists(_.bot), (), RoomError.NotBot)
+    yield Vector(RoomEvent.Unseated(seat))
+
+  /** 시작 전에 나감. 시작 뒤에 나가는 것(ON10)은 아직 없다. */
+  def leave(room: Room, by: Int): Decision =
+    open(room).map(_ => Vector(RoomEvent.Unseated(by)))
+
+  /** @param button
+    *   앉은 자리 가운데 하나를 고르는 값. 서버의 난수를 넣는다.
+    * @param deck
+    *   섞은 52장
+    */
+  def start(room: Room, by: Int, botSeed: Long, button: Int, deck: Vector[Card]): Decision =
+    for
+      _ <- open(room)
+      _ <- hostOnly(room, by)
+      _ <- Either.cond(room.seats.size >= 2, (), RoomError.NotEnoughPlayers)
+    yield
+      val stacks = room.seats.keys.map(_ -> StartingStack).toMap
+      val seated =
+        decideGame(
+          room.game,
+          Command.SeatPlayers(stacks, levelDurationSec = room.levelDurationSec)
+        )
+      val afterSeating = Engine.replay(seated, room.game)
+      val dealt = decideGame(afterSeating, Command.StartHand(deck, Some(button)))
+      RoomEvent.Started(botSeed) +: (seated ++ dealt).map(RoomEvent.Game(_))
+
+  /** 서버가 만든 명령은 거절될 수 없다. 거절되면 서버의 잘못이다. */
+  private def decideGame(state: GameState, command: Command): Vector[Event] =
+    Engine
+      .decide(state, command)
+      .fold(reason => sys.error(s"엔진이 서버의 명령을 거절함: $reason"), identity)
+
+  private def open(room: Room): Either[RoomError, Unit] =
+    if !room.created then Left(RoomError.RoomNotFound)
+    else if room.started then Left(RoomError.AlreadyStarted)
+    else Right(())
+
+  private def hostOnly(room: Room, by: Int): Either[RoomError, Unit] =
+    Either.cond(room.host.contains(by), (), RoomError.NotHost)
+
+  private def taken(room: Room, name: String): Boolean =
+    room.seats.values.exists(_.nickname.equalsIgnoreCase(name))
+
+  private def freeSeat(room: Room): Either[RoomError, Int] =
+    (1 to MaxSeats).find(!room.seats.contains(_)).toRight(RoomError.RoomFull)

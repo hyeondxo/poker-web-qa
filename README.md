@@ -10,7 +10,7 @@
 
 ## 지금 상태
 
-**[룰북](docs/rulebook.md)과 테스트 설계([QA Plan](docs/qa-plan.md))까지 끝났고, 게임 엔진을 구현하는 중입니다. 아직 게임은 할 수 없습니다.** 서버는 상태 확인 주소(`GET /health`)만 있고, 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
+**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진까지 끝났고 서버와 화면을 만드는 중입니다. 아직 브라우저로 게임을 할 수 없습니다.** 서버는 방을 만들고 시작하는 데까지 됩니다([server/README.md](server/README.md)). 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
 엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위, 시나리오 재생. 차례 제한 시간(ON01~ON03)은 아직 없습니다.
 
@@ -20,7 +20,7 @@
 |---|---|
 | `engine/` | 룰만 계산하는 순수 Scala 모듈 |
 | `scenario/` | 시나리오 파일을 엔진에서 재생하는 모듈 |
-| `server/` | Pekko HTTP 서버 |
+| `server/` | Pekko HTTP 서버([설명](server/README.md)) |
 | `web/` | React 화면 |
 | `oracle/` | 새 족보 평가기의 답을 대조할 TypeScript 평가기 |
 | `qa/` | 테스트 케이스, 시나리오, 자동 테스트, 실행 기록 |
@@ -37,7 +37,7 @@
 sbt scalafmtCheckAll test    # 형식 검사와 테스트
 sbt testFull                 # 저장된 결과를 쓰지 않고 모든 테스트를 다시 실행
 sbt engine/checkRuntimeDependencies    # engine에 외부 실행 라이브러리가 없는지 검사
-sbt server/run               # http://localhost:8080/health, 포트는 POKER_PORT로 변경
+sbt server/run               # http://localhost:8080, 포트는 POKER_PORT로 변경
 ```
 
 `.sbtopts`의 `--server`는 sbt 2가 뒤에 프로세스를 남기지 않고, 명령 여러 개를 띄어 써도 되게 합니다.
