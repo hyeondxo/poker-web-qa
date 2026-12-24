@@ -1,14 +1,16 @@
 package poker.server
 
+import java.util.concurrent.{CompletionException, TimeoutException}
 import scala.concurrent.Future
 import scala.util.Try
 
+import com.datastax.oss.driver.api.core.DriverException
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.Http.ServerBinding
 import org.apache.pekko.http.scaladsl.model.*
 import org.apache.pekko.http.scaladsl.server.Directives.*
-import org.apache.pekko.http.scaladsl.server.Route
+import org.apache.pekko.http.scaladsl.server.{ExceptionHandler, Route}
 
 object HttpServer:
 
@@ -16,8 +18,23 @@ object HttpServer:
     concat(
       path("health")(get(complete("OK"))),
       path("ws" / "rooms" / Segment)(code => GameSocket.route(rooms, code)),
-      pathPrefix("api" / "rooms")(api(rooms))
+      pathPrefix("api" / "rooms")(handleExceptions(unknownResult)(api(rooms)))
     )
+
+  /** 방이나 저장소가 제때 답하지 않으면 처리했는지 알 수 없다. 거절이 아니므로 따로 정한 코드로 답한다. */
+  private def unknownResult(using system: ActorSystem[?]): ExceptionHandler =
+    ExceptionHandler {
+      case failure if noAnswer(failure) =>
+        system.log.error("처리 결과를 알 수 없습니다", failure)
+        error(StatusCodes.InternalServerError, "RESULT_UNKNOWN")
+    }
+
+  /** 방에 묻는 시간이 넘었거나 저장소가 실패한 것인지. 핸드 기록의 조회는 드라이버의 실패를 감싸서 준다. */
+  private def noAnswer(failure: Throwable): Boolean =
+    failure match
+      case _: TimeoutException | _: DriverException => true
+      case wrapped: CompletionException             => noAnswer(wrapped.getCause)
+      case _                                        => false
 
   def start(host: String, port: Int, rooms: RoomService)(using
       system: ActorSystem[?]

@@ -146,7 +146,7 @@ export function allInState(): GameState {
       events: [
         ...hand.events,
         { type: 'action', seat: 1, action: 'raise', amount: 3000, paid: 2950 },
-        { type: 'action', seat: 2, action: 'call', paid: 2900 },
+        { type: 'action', seat: 2, action: 'call', amount: 3000, paid: 2900 },
         {
           type: 'reveal',
           hands: [

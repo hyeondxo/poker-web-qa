@@ -89,7 +89,7 @@ object SeatView:
       "over" -> hand.over,
       // 할 수 있는 행동은 차례인 사람에게만 준다.
       "legal" -> optional(Betting.legalActions(game, viewer))(legal),
-      "events" -> ujson.Arr.from(room.handEvents.flatMap(publicEvent))
+      "events" -> ujson.Arr.from(HandRecord.roundTotals(room.handEvents).flatMap(publicEvent))
     )
 
   private def legal(value: LegalActions): ujson.Obj =
@@ -104,7 +104,7 @@ object SeatView:
     )
 
   /** 핸드에서 일어난 일 가운데 모두가 볼 수 있는 것. 덱(`HandStarted`)과 손패(`HoleCardsDealt`)는 버린다. */
-  private def publicEvent(event: Event): Option[ujson.Obj] =
+  private def publicEvent(event: Event, total: Int): Option[ujson.Obj] =
     def of(kind: String, fields: (String, ujson.Value)*) =
       val json = ujson.Obj("type" -> ujson.Str(kind))
       fields.foreach((name, value) => json(name) = value)
@@ -121,6 +121,7 @@ object SeatView:
         val json = Codec.action(action)
         json("type") = "action"
         json("seat") = seat
+        json("amount") = total
         json("paid") = paid
         Some(json)
       case Event.StreetDealt(street, cards) =>

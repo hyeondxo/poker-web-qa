@@ -6,7 +6,7 @@ export interface Ticket {
   token: string;
 }
 
-/** 실패하면 화면에 보일 글을 담은 Error를 던진다. 저장 결과를 모를 때의 500은 JSON이 아니다. */
+/** 실패하면 화면에 보일 글을 담은 Error를 던진다. */
 async function post<T>(path: string, body: unknown): Promise<T> {
   let response: Response;
   let json: unknown;

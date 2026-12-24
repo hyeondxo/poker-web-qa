@@ -91,6 +91,15 @@ class RoomHttpSuite extends munit.FunSuite:
         "DUPLICATE_NICKNAME"
       )
 
+  test("방이 답하지 않으면 결과를 알 수 없다는 코드를 JSON으로 답한다"):
+    TestServer.silent: server =>
+      val (status, body) = server.post("/api/rooms", """{"nickname":"a"}""")
+      assertEquals((status, body("error").str), (500, "RESULT_UNKNOWN"))
+      val (got, text) = server.get("/api/rooms/ABC234")
+      assertEquals((got, ujson.read(text)("error").str), (500, "RESULT_UNKNOWN"))
+      for path <- List("/api/rooms/ABC234/hands", "/api/rooms/ABC234/hands/1/actions") do
+        assertEquals(server.get(path), (500, """{"error":"RESULT_UNKNOWN"}"""), path)
+
   test("시작 전에 방장이 나가면 다음 자리의 사람이 방장이 된다"):
     TestServer.using: server =>
       val host = server.post("/api/rooms", """{"nickname":"가"}""")._2

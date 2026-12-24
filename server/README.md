@@ -42,6 +42,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `NOT_HOST` | 403 | 방장이 아님 |
 | `ROOM_NOT_FOUND` | 404 | 없는 방 |
 | `DUPLICATE_NICKNAME`, `ROOM_FULL`, `ALREADY_STARTED`, `NOT_ENOUGH_PLAYERS`, `NOT_BOT` | 409 | 지금 할 수 없음 |
+| `RESULT_UNKNOWN` | 500 | 방이나 저장소가 제때 답하지 않아 처리했는지 알 수 없음. 거절이 아니며, 저장소가 돌아온 뒤에 처리될 수 있음. 조회에서는 지금 읽지 못했다는 뜻 |
 
 ## 저장과 복구
 
@@ -97,7 +98,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 `hand`: `number`, `turn`, `level`, `smallBlind`, `bigBlind`, `button`, `smallBlindSeat`(없으면 `null`), `bigBlindSeat`, `street`, `board`, `pot`(이 핸드에 나온 칩, 끝났으면 0), `pots`(올인이 있을 때만. `amount`, `eligible`), `toAct`, `over`, `legal`, `events`.
 
 - `legal`은 내 차례일 때만 `{"fold", "check", "callTo", "bet": {"min","max"} | null, "raiseTo": {...} | null}`이고 아니면 `null`입니다. 금액은 모두 그 라운드의 총액입니다.
-- `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.
+- `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`. `amount`는 핸드 기록 API처럼 그 행동 뒤에 그 라운드에 낸 총액이라 콜은 맞춘 총액, 폴드와 체크는 이미 낸 금액(없으면 0)), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.
 - 올인 뒤의 공개, 남은 보드, 분배는 한 번의 `state`에 함께 옵니다. 화면은 `events`로 차례대로 보여 줍니다.
 - 덱, 남의 손패(공개 전이나 버린 패), 토큰은 어떤 메시지에도 없습니다. 보이는 정보를 고르는 곳은 `SeatView` 하나입니다.
 

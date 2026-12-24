@@ -2,11 +2,15 @@ package poker.server
 
 import java.net.URI
 import java.net.http.{HttpClient, HttpRequest, HttpResponse}
+import java.util.concurrent.CompletionException
 
-import scala.concurrent.Await
+import scala.concurrent.{Await, Future}
 import scala.concurrent.duration.*
 
-import org.apache.pekko.actor.typed.ActorSystem
+import com.datastax.oss.driver.api.core.DriverTimeoutException
+import org.apache.pekko.Done
+import org.apache.pekko.actor.typed.{ActorSystem, Behavior}
+import org.apache.pekko.actor.typed.scaladsl.Behaviors
 
 /** 시험용 서버 하나를 띄우고 HTTP로 부른다. */
 final class TestServer(val port: Int):
@@ -28,18 +32,36 @@ final class TestServer(val port: Int):
     (response.statusCode, response.body)
 
 object TestServer:
+  /** 방이 아무 답도 하지 않는 서버. 저장소가 멈춰 결과를 알 수 없는 상황이다. */
+  def silent(body: TestServer => Unit): Unit =
+    start(_ => Behaviors.ignore[Rooms.Deliver], BrokenHandLog)(body)
+
   def using(body: TestServer => Unit): Unit =
-    val env = Env(Dice(), MemoryHandLog(), handPauseMillis = 0, botDelayMillis = (0, 0))
+    start(env => Rooms(code => TournamentActor(code, env)), MemoryHandLog())(body)
+
+  private def start(rooms: Env => Behavior[Rooms.Deliver], handLog: HandLog)(
+      body: TestServer => Unit
+  ): Unit =
+    val env = Env(Dice(), handLog, handPauseMillis = 0, botDelayMillis = (0, 0))
     given system: ActorSystem[Rooms.Deliver] = ActorSystem(
-      Rooms(code => TournamentActor(code, env)),
+      rooms(env),
       "server-test",
       TestConfig.memory
     )
     try
-      val rooms = RoomService(system, env.dice, env.handLog)
-      val binding = Await.result(HttpServer.start("127.0.0.1", 0, rooms), 10.seconds)
+      val service = RoomService(system, env.dice, env.handLog)
+      val binding = Await.result(HttpServer.start("127.0.0.1", 0, service), 10.seconds)
       try body(TestServer(binding.localAddress.getPort))
       finally Await.result(binding.terminate(3.seconds), 10.seconds): Unit
     finally
       system.terminate()
       Await.result(system.whenTerminated, 10.seconds)
+
+/** 읽지도 쓰지도 못하는 핸드 기록. 저장소가 멈췄을 때 드라이버가 내는 것과 같은 모양으로 실패한다. */
+object BrokenHandLog extends HandLog:
+  private def failed[A]: Future[A] =
+    Future.failed(CompletionException(DriverTimeoutException("Query timed out")))
+
+  def write(code: String, record: HandRecord): Future[Done] = failed
+  def hands(code: String): Future[Vector[ujson.Value]] = failed
+  def actions(code: String, hand: Int): Future[Vector[ujson.Value]] = failed
