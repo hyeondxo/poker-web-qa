@@ -11,15 +11,21 @@ import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.util.Timeout
 
 /** 서버를 켠다. 저장에는 Cassandra가 필요하다(`docker compose up -d`). 포트는 `POKER_PORT`(기본 8080), 핸드 사이의 시간은
-  * `POKER_HAND_PAUSE_MS`(기본 4000)로 바꾼다. 켜지 못하면 종료 코드 1로 끝난다.
+  * `POKER_HAND_PAUSE_MS`(기본 4000), 봇의 지연은 `POKER_BOT_DELAY_MS`(기본 1000-2000)로 바꾼다. 켜지 못하면 종료 코드 1로
+  * 끝난다.
   */
 @main def runServer(): Unit =
   val port = sys.env.get("POKER_PORT").fold(8080)(_.toInt)
   val pause = sys.env.get("POKER_HAND_PAUSE_MS").fold(4000L)(_.toLong)
+  // "0"이면 바로, "1000-2000"이면 그 사이에서 고른다.
+  val botDelay = sys.env.get("POKER_BOT_DELAY_MS").fold((1000L, 2000L)) { text =>
+    val parts = text.split('-').map(_.toLong)
+    (parts.head, parts.last)
+  }
   val dice = Dice()
 
   val guardian: Behavior[Rooms.Deliver] = Behaviors.setup: context =>
-    val env = Env(dice, CassandraHandLog(context.system), pause)
+    val env = Env(dice, CassandraHandLog(context.system), pause, botDelay)
     val rooms = context.spawn(Rooms(code => TournamentActor(code, env)), "rooms")
     val service = RoomService(rooms, dice, env.handLog)(using context.system)
     val warmup = context.spawn(Warmup(), "warmup")
