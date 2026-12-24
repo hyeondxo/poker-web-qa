@@ -96,7 +96,7 @@ object TournamentActor:
       )
         .snapshotWhen((_, event, _) => event == RoomEvent.Game(poker.engine.Event.HandEnded))
         .onPersistFailure(
-          SupervisorStrategy.restartWithBackoff(200.millis, 5.seconds, 0.1)
+          SupervisorStrategy.restartWithBackoff(200.millis, 2.seconds, 0.1)
         )
         .receiveSignal { case (room, RecoveryCompleted) =>
           since = env.now()
