@@ -1,7 +1,14 @@
 package poker.server
 
-import org.apache.pekko.actor.typed.{ActorRef, Behavior}
-import org.apache.pekko.actor.typed.scaladsl.Behaviors
+import scala.concurrent.duration.*
+import scala.util.{Failure, Success}
+
+import org.apache.pekko.actor.typed.{ActorRef, Behavior, SupervisorStrategy}
+import org.apache.pekko.actor.typed.scaladsl.{ActorContext, Behaviors, TimerScheduler}
+import org.apache.pekko.persistence.typed.{PersistenceId, RecoveryCompleted}
+import org.apache.pekko.persistence.typed.scaladsl.{Effect, EventSourcedBehavior}
+
+import poker.engine.Action
 
 /** 방에 시키는 일. 사람이 보낸 명령은 자리 토큰의 해시로 누구인지 정한다. */
 enum LobbyCommand:
@@ -13,6 +20,20 @@ enum LobbyCommand:
 /** 새 자리와 그 자리의 토큰. 토큰은 이때 한 번만 밖에 나간다. */
 final case class Ticket(code: String, seat: Int, token: String)
 
+/** 서버가 정하는 값들
+  *
+  * @param handPauseMillis
+  *   핸드가 끝난 뒤 결과를 볼 시간
+  * @param now
+  *   지금 시각(밀리초). 레벨 시간은 이것으로만 잰다.
+  */
+final case class Env(
+    dice: Dice,
+    handLog: HandLog,
+    handPauseMillis: Long = 4000,
+    now: () => Long = () => System.nanoTime() / 1_000_000
+)
+
 object TournamentActor:
   enum Msg:
     case Create(
@@ -23,63 +44,161 @@ object TournamentActor:
     )
     case Join(nickname: String, replyTo: ActorRef[Either[RoomError, Ticket]])
     case Lobby(token: String, command: LobbyCommand, replyTo: ActorRef[Either[RoomError, Unit]])
+    case Act(
+        token: String,
+        hand: Int,
+        turn: Int,
+        action: Action,
+        replyTo: ActorRef[Either[RoomError, Unit]]
+    )
     case Get(replyTo: ActorRef[Either[RoomError, Room]])
+    case NextHand
+    case Logged(failure: Option[Throwable])
 
-  /** 토너먼트 하나를 액터 하나가 맡는다. */
-  def apply(code: String, dice: Dice): Behavior[Msg] = running(code, dice, Room.empty)
+  private type Result = Effect[RoomEvent, Room]
 
-  private def running(code: String, dice: Dice, room: Room): Behavior[Msg] =
-    Behaviors.receiveMessage:
-      case Msg.Create(levelMinutes, nickname, quick, replyTo) =>
-        val token = dice.token()
-        val made =
-          for
-            created <- Room.create(room, levelMinutes)
-            withRoom = created.foldLeft(room)(_.apply(_))
-            joined <- Room.join(withRoom, nickname, hashToken(token))
-            withHost = joined.foldLeft(withRoom)(_.apply(_))
-            started <- if quick then quickStart(withHost, dice) else Right(withHost)
-          yield started
-        replyTo ! made.map(next => Ticket(code, next.seatOf(hashToken(token)).get, token))
-        made.fold(_ => Behaviors.same, running(code, dice, _))
+  /** 토너먼트 하나를 액터 하나가 맡는다. 이벤트를 저장한 뒤에만 상태가 바뀐다. 저장이 실패해 결과를 알 수 없으면 답하지 않고 멈췄다가 저장된 기록으로 되살린다. */
+  def apply(code: String, env: Env): Behavior[Msg] =
+    Behaviors.setup: context =>
+      Behaviors.withTimers: timers =>
+        Handler(code, env, context, timers).behavior
 
-      case Msg.Join(nickname, replyTo) =>
-        val token = dice.token()
-        val joined = Room.join(room, nickname, hashToken(token))
-        val next = joined.map(_.foldLeft(room)(_.apply(_)))
-        replyTo ! next.map(r => Ticket(code, r.seatOf(hashToken(token)).get, token))
-        next.fold(_ => Behaviors.same, running(code, dice, _))
+  private final class Handler(
+      code: String,
+      env: Env,
+      context: ActorContext[Msg],
+      timers: TimerScheduler[Msg]
+  ):
+    /** 시간을 마지막으로 넣은 때. 되살린 뒤에는 되살린 때부터 잰다. */
+    private var since = env.now()
 
-      case Msg.Lobby(token, command, replyTo) =>
-        val decided =
-          if !room.created then Left(RoomError.RoomNotFound)
+    def behavior: Behavior[Msg] =
+      EventSourcedBehavior[Msg, RoomEvent, Room](
+        PersistenceId("tournament", code),
+        Room.empty,
+        handle,
+        _.apply(_)
+      )
+        .snapshotWhen((_, event, _) => event == RoomEvent.Game(poker.engine.Event.HandEnded))
+        .onPersistFailure(
+          SupervisorStrategy.restartWithBackoff(200.millis, 5.seconds, 0.1)
+        )
+        .receiveSignal { case (room, RecoveryCompleted) =>
+          since = env.now()
+          // 마지막 핸드를 표에 쓰기 전에 꺼졌을 수 있어 다시 쓴다.
+          writeHand(room)
+          scheduleNext(room)
+        }
+
+    private def handle(room: Room, message: Msg): Result =
+      message match
+        case Msg.Create(levelMinutes, nickname, quick, replyTo) =>
+          val token = env.dice.token()
+          val made =
+            for
+              created <- Room.create(room, levelMinutes)
+              withRoom = created.foldLeft(room)(_.apply(_))
+              joined <- Room.join(withRoom, nickname, hashToken(token))
+              withHost = joined.foldLeft(withRoom)(_.apply(_))
+              filled <- if quick then quickStart(withHost) else Right(Vector.empty)
+            yield created ++ joined ++ filled
+          made match
+            case Left(error)   => Effect.reply(replyTo)(Left(error))
+            case Right(events) =>
+              save(events).thenReply(replyTo)(next =>
+                Right(Ticket(code, next.seatOf(hashToken(token)).get, token))
+              )
+
+        case Msg.Join(nickname, replyTo) =>
+          val token = env.dice.token()
+          Room.join(room, nickname, hashToken(token)) match
+            case Left(error)   => Effect.reply(replyTo)(Left(error))
+            case Right(events) =>
+              save(events).thenReply(replyTo)(next =>
+                Right(Ticket(code, next.seatOf(hashToken(token)).get, token))
+              )
+
+        case Msg.Lobby(token, command, replyTo) =>
+          seatOf(room, token).flatMap(lobby(room, _, command)) match
+            case Left(error)   => Effect.reply(replyTo)(Left(error))
+            case Right(events) => save(events).thenReply(replyTo)(_ => Right(()))
+
+        case Msg.Act(token, hand, turn, action, replyTo) =>
+          seatOf(room, token).flatMap { seat =>
+            Room.act(room, seat, hand, turn, action)
+          } match
+            case Left(error)   => Effect.reply(replyTo)(Left(error))
+            case Right(events) =>
+              val time = elapsed(room)
+              save(time ++ events).thenReply(replyTo)(_ => Right(()))
+
+        case Msg.Get(replyTo) =>
+          Effect.reply(replyTo)(Either.cond(room.created, room, RoomError.RoomNotFound))
+
+        case Msg.NextHand =>
+          if !room.betweenHands then Effect.none
           else
-            room
-              .seatOf(hashToken(token))
-              .toRight(RoomError.InvalidToken)
-              .flatMap(decide(room, _, command, dice))
-        replyTo ! decided.map(_ => ())
-        decided.fold(_ => Behaviors.same, ev => running(code, dice, ev.foldLeft(room)(_.apply(_))))
+            val time = elapsed(room)
+            val timed = time.foldLeft(room)(_.apply(_))
+            save(time ++ Room.nextHand(timed, env.dice.deck()))
 
-      case Msg.Get(replyTo) =>
-        replyTo ! Either.cond(room.created, room, RoomError.RoomNotFound)
-        Behaviors.same
+        case Msg.Logged(failure) =>
+          failure.foreach(context.log.error("핸드 기록을 쓰지 못했습니다", _))
+          Effect.none
 
-  private def decide(room: Room, seat: Int, command: LobbyCommand, dice: Dice): Room.Decision =
-    command match
-      case LobbyCommand.AddBot           => Room.addBot(room, seat)
-      case LobbyCommand.RemoveBot(other) => Room.removeBot(room, seat, other)
-      case LobbyCommand.Leave            => Room.leave(room, seat)
-      case LobbyCommand.Start            => start(room, seat, dice)
+    private def save(events: Vector[RoomEvent]) =
+      Effect
+        .persist[RoomEvent, Room](events)
+        .thenRun { (next: Room) =>
+          if events.exists(isTiming) then since = env.now()
+          if events.contains(RoomEvent.Game(poker.engine.Event.HandEnded)) then writeHand(next)
+          scheduleNext(next)
+        }
 
-  private def start(room: Room, seat: Int, dice: Dice): Room.Decision =
-    val button = if room.seats.isEmpty then 1 else dice.pick(room.seats.keys.toVector)
-    Room.start(room, seat, dice.seed(), button, dice.deck())
+    private def isTiming(event: RoomEvent): Boolean =
+      event match
+        case RoomEvent.Started(_)                               => true
+        case RoomEvent.Game(_: poker.engine.Event.TimeAdvanced) => true
+        case _                                                  => false
 
-  /** "혼자 바로 시작": 사람 1명과 봇 3명 */
-  private def quickStart(room: Room, dice: Dice): Either[RoomError, Room] =
-    val host = room.host.get
-    val filled = (1 to 3).foldLeft[Either[RoomError, Room]](Right(room)) { (current, _) =>
-      current.flatMap(r => Room.addBot(r, host).map(_.foldLeft(r)(_.apply(_))))
-    }
-    filled.flatMap(r => start(r, host, dice).map(_.foldLeft(r)(_.apply(_))))
+    private def elapsed(room: Room): Vector[RoomEvent] =
+      Room.advance(room, (env.now() - since).max(0))
+
+    private def scheduleNext(room: Room): Unit =
+      if room.betweenHands && !timers.isTimerActive(Msg.NextHand) then
+        timers.startSingleTimer(Msg.NextHand, Msg.NextHand, env.handPauseMillis.millis)
+
+    private def writeHand(room: Room): Unit =
+      HandRecord.of(room).foreach { record =>
+        context.pipeToSelf(env.handLog.write(code, record)) {
+          case Success(_)     => Msg.Logged(None)
+          case Failure(error) => Msg.Logged(Some(error))
+        }
+      }
+
+    private def seatOf(room: Room, token: String): Either[RoomError, Int] =
+      if !room.created then Left(RoomError.RoomNotFound)
+      else room.seatOf(hashToken(token)).toRight(RoomError.InvalidToken)
+
+    private def lobby(room: Room, seat: Int, command: LobbyCommand): Room.Decision =
+      command match
+        case LobbyCommand.AddBot           => Room.addBot(room, seat)
+        case LobbyCommand.RemoveBot(other) => Room.removeBot(room, seat, other)
+        case LobbyCommand.Leave            => Room.leave(room, seat)
+        case LobbyCommand.Start            => start(room, seat)
+
+    private def start(room: Room, seat: Int): Room.Decision =
+      val button = if room.seats.isEmpty then 1 else env.dice.pick(room.seats.keys.toVector)
+      Room.start(room, seat, env.dice.seed(), button, env.dice.deck())
+
+    /** "혼자 바로 시작": 사람 1명과 봇 3명 */
+    private def quickStart(room: Room): Either[RoomError, Vector[RoomEvent]] =
+      val host = room.host.get
+      val filled = (1 to 3).foldLeft[Either[RoomError, (Room, Vector[RoomEvent])]](
+        Right(room -> Vector.empty)
+      ) { (current, _) =>
+        current.flatMap { (r, done) =>
+          Room.addBot(r, host).map(es => es.foldLeft(r)(_.apply(_)) -> (done ++ es))
+        }
+      }
+      filled.flatMap((r, done) => start(r, host).map(done ++ _))

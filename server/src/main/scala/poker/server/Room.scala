@@ -35,6 +35,11 @@ enum RoomError(val code: String):
   case NotHost extends RoomError("NOT_HOST")
   case NotBot extends RoomError("NOT_BOT")
   case InvalidToken extends RoomError("INVALID_TOKEN")
+  case TooLate extends RoomError("TOO_LATE")
+  case NotYourTurn extends RoomError("NOT_YOUR_TURN")
+  case IllegalAction extends RoomError("ILLEGAL_ACTION")
+  case InsufficientChips extends RoomError("INSUFFICIENT_CHIPS")
+  case BelowMinimum extends RoomError("BELOW_MINIMUM")
 
 /** 방 하나의 상태
   *
@@ -42,16 +47,27 @@ enum RoomError(val code: String):
   *   레벨 하나의 시간. 0이면 아직 만들지 않은 방이다.
   * @param botSeed
   *   시작했으면 값이 있다.
+  * @param handEvents
+  *   진행 중이거나 마지막으로 끝난 핸드의 엔진 이벤트. 덱과 손패가 들어 있다.
   */
 final case class Room(
     levelDurationSec: Int,
     seats: SortedMap[Int, Player],
     host: Option[Int],
     botSeed: Option[Long],
-    game: GameState
+    game: GameState,
+    handEvents: Vector[Event]
 ):
   def created: Boolean = levelDurationSec > 0
   def started: Boolean = botSeed.isDefined
+
+  def handNumber: Int = game.hand.fold(0)(_.number)
+
+  /** 지금 차례의 번호. 그 핸드에서 받아들인 행동의 수에 1을 더한다. */
+  def turnNumber: Int = handEvents.count(_.isInstanceOf[Event.PlayerActed]) + 1
+
+  /** 다음 핸드를 나눌 때인지 */
+  def betweenHands: Boolean = started && game.hand.exists(_.over) && !game.finished
 
   def seatOf(tokenHash: String): Option[Int] =
     seats.collectFirst { case (seat, player) if player.tokenHash.contains(tokenHash) => seat }
@@ -70,7 +86,12 @@ final case class Room(
           if host.contains(seat) then Seats.clockwiseFrom(seat, humans).headOption else host
         copy(seats = left, host = newHost)
       case RoomEvent.Started(seed)  => copy(botSeed = Some(seed))
-      case RoomEvent.Game(happened) => copy(game = Engine.apply(game, happened))
+      case RoomEvent.Game(happened) =>
+        val kept = happened match
+          case _: Event.HandStarted  => Vector(happened)
+          case _: Event.TimeAdvanced => handEvents
+          case _ => if handEvents.isEmpty then handEvents else handEvents :+ happened
+        copy(game = Engine.apply(game, happened), handEvents = kept)
 
 object Room:
   val MaxSeats = 6
@@ -79,7 +100,7 @@ object Room:
   val LevelMinutes: Set[Int] = Set(1, 3, 5)
   val DefaultLevelMinutes = 3
 
-  val empty: Room = Room(0, SortedMap.empty, None, None, GameState.empty)
+  val empty: Room = Room(0, SortedMap.empty, None, None, GameState.empty, Vector.empty)
 
   type Decision = Either[RoomError, Vector[RoomEvent]]
 
@@ -142,6 +163,32 @@ object Room:
       val afterSeating = Engine.replay(seated, room.game)
       val dealt = decideGame(afterSeating, Command.StartHand(deck, Some(button)))
       RoomEvent.Started(botSeed) +: (seated ++ dealt).map(RoomEvent.Game(_))
+
+  /** 사람의 행동(ON09). 번호가 지난 것이면 늦은 것이고, 같은 차례에는 처음 받은 유효한 행동만 받아들인다. */
+  def act(room: Room, seat: Int, hand: Int, turn: Int, action: Action): Decision =
+    val past = hand < room.handNumber || (hand == room.handNumber && turn < room.turnNumber)
+    if past then Left(RoomError.TooLate)
+    else if !room.game.hand.exists(h => !h.over) || !Betting.toAct(room.game).contains(seat) then
+      Left(RoomError.NotYourTurn)
+    else if hand != room.handNumber || turn != room.turnNumber then Left(RoomError.IllegalAction)
+    else
+      Engine
+        .decide(room.game, Command.Act(seat, action))
+        .map(_.map(RoomEvent.Game(_)))
+        .left
+        .map {
+          case Rejection.NotYourTurn       => RoomError.NotYourTurn
+          case Rejection.InsufficientChips => RoomError.InsufficientChips
+          case Rejection.BelowMinimum      => RoomError.BelowMinimum
+          case _                           => RoomError.IllegalAction
+        }
+
+  /** 흐른 시간을 넣는다. 핸드의 레벨은 다음 핸드를 시작할 때 읽는다(R04). */
+  def advance(room: Room, millis: Long): Vector[RoomEvent] =
+    decideGame(room.game, Command.Advance(millis)).map(RoomEvent.Game(_))
+
+  def nextHand(room: Room, deck: Vector[Card]): Vector[RoomEvent] =
+    decideGame(room.game, Command.StartHand(deck, None)).map(RoomEvent.Game(_))
 
   /** 서버가 만든 명령은 거절될 수 없다. 거절되면 서버의 잘못이다. */
   private def decideGame(state: GameState, command: Command): Vector[Event] =

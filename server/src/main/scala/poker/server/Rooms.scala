@@ -8,6 +8,8 @@ import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.actor.typed.scaladsl.AskPattern.*
 import org.apache.pekko.util.Timeout
 
+import poker.engine.Action
+
 /** 방 코드마다 액터 하나를 두고 그리로 보낸다. */
 object Rooms:
   final case class Deliver(code: String, message: TournamentActor.Msg)
@@ -24,7 +26,9 @@ object Rooms:
         Behaviors.same
 
 /** 바깥(HTTP, WebSocket)에서 방에 묻는 곳 */
-final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice)(using system: ActorSystem[?]):
+final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice, handLog: HandLog)(using
+    system: ActorSystem[?]
+):
   import TournamentActor.Msg
 
   private given Timeout = Timeout(5.seconds)
@@ -48,6 +52,22 @@ final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice)(using system
 
   def lobby(code: String, token: String, command: LobbyCommand): Future[Either[RoomError, Unit]] =
     existing(code)(c => ask(c, Msg.Lobby(token, command, _)))
+
+  def act(
+      code: String,
+      token: String,
+      hand: Int,
+      turn: Int,
+      action: Action
+  ): Future[Either[RoomError, Unit]] =
+    existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _)))
+
+  /** 핸드 목록. 없는 방이면 빈 목록이다. */
+  def hands(code: String): Future[Vector[ujson.Value]] =
+    handLog.hands(code.toUpperCase(java.util.Locale.ROOT))
+
+  def actions(code: String, hand: Int): Future[Vector[ujson.Value]] =
+    handLog.actions(code.toUpperCase(java.util.Locale.ROOT), hand)
 
   def get(code: String): Future[Either[RoomError, Room]] =
     existing(code)(c => ask(c, Msg.Get(_)))

@@ -11,7 +11,7 @@ enum Street:
   * @param deck
   *   아직 나오지 않은 카드
   */
-final case class Secrets private[engine] (holeCards: Map[Int, Vector[Card]], deck: Vector[Card])
+final case class Secrets(holeCards: Map[Int, Vector[Card]], deck: Vector[Card])
 
 /** 핸드 하나의 상태
   *
@@ -42,7 +42,7 @@ final case class Secrets private[engine] (holeCards: Map[Int, Vector[Card]], dec
   * @param over
   *   핸드가 끝났는지
   */
-final case class HandState private[engine] (
+final case class HandState(
     number: Int,
     level: Int,
     blinds: Blinds,
@@ -81,7 +81,7 @@ final case class HandState private[engine] (
   * @param ranks
   *   순위가 정해진 자리(R21, R22)
   */
-final case class GameState private[engine] (
+final case class GameState(
     stacks: Map[Int, Int],
     hand: Option[HandState],
     clock: Option[LevelClock],

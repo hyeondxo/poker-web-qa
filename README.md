@@ -5,12 +5,12 @@
 이 저장소의 글에 나오는 Leo는 저장소의 주인이고, 룰과 테스트 결과를 최종 판단하는 사람입니다.
 
 - 게임: 사람과 봇이 함께하는 2~6인 싱글 테이블 토너먼트
-- 기술: Scala와 Pekko(서버), React와 TypeScript(화면), Cassandra(저장, 예정)
+- 기술: Scala와 Pekko(서버), React와 TypeScript(화면), Cassandra(저장)
 - 설계: [docs/design.md](docs/design.md), [화면 시안](docs/design/ui-draft.png)
 
 ## 지금 상태
 
-**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진까지 끝났고 서버와 화면을 만드는 중입니다. 아직 브라우저로 게임을 할 수 없습니다.** 서버는 방을 만들고 시작하는 데까지 됩니다([server/README.md](server/README.md)). 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
+**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진까지 끝났고 서버와 화면을 만드는 중입니다. 아직 브라우저로 게임을 할 수 없습니다.** 서버는 방, 시작, 행동 저장과 복구까지 됩니다([server/README.md](server/README.md)). 행동을 보내는 길(WebSocket)은 아직 없습니다. 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
 엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위, 시나리오 재생. 차례 제한 시간(ON01~ON03)은 아직 없습니다.
 
@@ -29,7 +29,7 @@
 
 ## 실행과 테스트
 
-필요한 것: Java 21, sbt, Node 26, pnpm 10
+필요한 것: Java 21, sbt, Node 26, pnpm 10, Docker(서버를 켤 때 Cassandra)
 
 ### 서버와 엔진
 
@@ -37,7 +37,8 @@
 sbt scalafmtCheckAll test    # 형식 검사와 테스트
 sbt testFull                 # 저장된 결과를 쓰지 않고 모든 테스트를 다시 실행
 sbt engine/checkRuntimeDependencies    # engine에 외부 실행 라이브러리가 없는지 검사
-sbt server/run               # http://localhost:8080, 포트는 POKER_PORT로 변경
+docker compose up -d --wait  # 개발용 Cassandra. 끌 때는 docker compose down
+sbt server/run               # http://localhost:8080, 설정은 server/README.md
 ```
 
 `.sbtopts`의 `--server`는 sbt 2가 뒤에 프로세스를 남기지 않고, 명령 여러 개를 띄어 써도 되게 합니다.

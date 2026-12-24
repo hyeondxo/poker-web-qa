@@ -28,11 +28,14 @@ final class TestServer(val port: Int):
 
 object TestServer:
   def using(body: TestServer => Unit): Unit =
-    val dice = Dice()
-    given system: ActorSystem[Rooms.Deliver] =
-      ActorSystem(Rooms(code => TournamentActor(code, dice)), "server-test")
+    val env = Env(Dice(), MemoryHandLog(), handPauseMillis = 0)
+    given system: ActorSystem[Rooms.Deliver] = ActorSystem(
+      Rooms(code => TournamentActor(code, env)),
+      "server-test",
+      TestConfig.memory
+    )
     try
-      val rooms = RoomService(system, dice)
+      val rooms = RoomService(system, env.dice, env.handLog)
       val binding = Await.result(HttpServer.start("127.0.0.1", 0, rooms), 10.seconds)
       body(TestServer(binding.localAddress.getPort))
     finally
