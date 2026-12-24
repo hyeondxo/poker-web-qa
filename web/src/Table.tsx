@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ActionBar, type Actions } from './ActionBar';
 import { CardFace } from './Card';
 import { chips, clock } from './format';
 import { SeatBox } from './SeatBox';
@@ -47,7 +48,7 @@ function LevelInfo({ state, receivedAt }: { state: GameState; receivedAt: number
   );
 }
 
-export function Table({ state, receivedAt }: { state: GameState; receivedAt: number }) {
+export function Table({ state, receivedAt, rejection, send }: Actions & { state: GameState }) {
   const { hand } = state;
   if (!hand) return null;
   const winnings = new Map<number, number>();
@@ -115,6 +116,13 @@ export function Table({ state, receivedAt }: { state: GameState; receivedAt: num
           />
         ))}
       </div>
+
+      <ActionBar
+        state={state}
+        receivedAt={receivedAt}
+        rejection={rejection}
+        send={send}
+      />
     </main>
   );
 }
