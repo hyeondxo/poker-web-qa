@@ -8,7 +8,7 @@ import org.apache.pekko.actor.typed.scaladsl.{ActorContext, Behaviors, TimerSche
 import org.apache.pekko.persistence.typed.{PersistenceId, RecoveryCompleted}
 import org.apache.pekko.persistence.typed.scaladsl.{Effect, EventSourcedBehavior}
 
-import poker.engine.Action
+import poker.engine.{Action, Betting}
 
 /** 방에 시키는 일. 사람이 보낸 명령은 자리 토큰의 해시로 누구인지 정한다. */
 enum LobbyCommand:
@@ -24,6 +24,8 @@ final case class Ticket(code: String, seat: Int, token: String)
   *
   * @param handPauseMillis
   *   핸드가 끝난 뒤 결과를 볼 시간
+  * @param botDelayMillis
+  *   봇이 행동하기 전에 기다리는 시간의 범위
   * @param now
   *   지금 시각(밀리초). 레벨 시간은 이것으로만 잰다.
   */
@@ -31,6 +33,7 @@ final case class Env(
     dice: Dice,
     handLog: HandLog,
     handPauseMillis: Long = 4000,
+    botDelayMillis: (Long, Long) = (1000, 2000),
     now: () => Long = () => System.nanoTime() / 1_000_000
 )
 
@@ -60,6 +63,7 @@ object TournamentActor:
         replyTo: ActorRef[Either[RoomError, Int]]
     )
     case Unsubscribe(screen: ActorRef[String])
+    case BotTurn
     case NextHand
     case Logged(failure: Option[Throwable])
 
@@ -99,6 +103,7 @@ object TournamentActor:
           // 마지막 핸드를 표에 쓰기 전에 꺼졌을 수 있어 다시 쓴다.
           writeHand(room)
           scheduleNext(room)
+          scheduleBot(room)
           broadcast(room)
         }
 
@@ -160,6 +165,11 @@ object TournamentActor:
         case Msg.Get(replyTo) =>
           Effect.reply(replyTo)(Either.cond(room.created, room, RoomError.RoomNotFound))
 
+        case Msg.BotTurn =>
+          botToAct(room).fold(Effect.none[RoomEvent, Room]) { seat =>
+            save(elapsed(room) ++ botAction(room, seat))
+          }
+
         case Msg.NextHand =>
           if !room.betweenHands then Effect.none
           else
@@ -178,6 +188,7 @@ object TournamentActor:
           if events.exists(isTiming) then since = env.now()
           if events.contains(RoomEvent.Game(poker.engine.Event.HandEnded)) then writeHand(next)
           scheduleNext(next)
+          scheduleBot(next)
           broadcast(next)
         }
 
@@ -204,7 +215,34 @@ object TournamentActor:
 
     private def scheduleNext(room: Room): Unit =
       if room.betweenHands && !timers.isTimerActive(Msg.NextHand) then
-        timers.startSingleTimer(Msg.NextHand, Msg.NextHand, env.handPauseMillis.millis)
+        val pause = if humansOut(room) then 0 else env.handPauseMillis
+        timers.startSingleTimer(Msg.NextHand, Msg.NextHand, pause.millis)
+
+    private def scheduleBot(room: Room): Unit =
+      if botToAct(room).isDefined && !timers.isTimerActive(Msg.BotTurn) then
+        val (min, max) = env.botDelayMillis
+        val delay = if humansOut(room) || max <= 0 then 0L else env.dice.between(min, max)
+        timers.startSingleTimer(Msg.BotTurn, Msg.BotTurn, delay.millis)
+
+    private def botToAct(room: Room): Option[Int] =
+      Betting.toAct(room.game).filter(room.seats.get(_).exists(_.bot))
+
+    /** 사람이 모두 탈락하면 볼 사람을 기다리지 않는다. */
+    private def humansOut(room: Room): Boolean =
+      room.seats.forall((seat, player) => player.bot || room.game.ranks.contains(seat))
+
+    /** 봇은 자기 자리에서 보이는 것만 받는다. */
+    private def botAction(room: Room, seat: Int): Vector[RoomEvent] =
+      val random = Bot.random(room.botSeed.get, room.handNumber, room.turnNumber, seat)
+      val chosen = Bot.decide(SeatView.of(code, room, seat, 0), random)
+      def play(action: Action) =
+        Room.act(room, seat, room.handNumber, room.turnNumber, action)
+      play(chosen)
+        .orElse {
+          context.log.error("봇의 행동이 거절되어 체크나 폴드를 합니다: {}", chosen)
+          play(Action.Check).orElse(play(Action.Fold))
+        }
+        .getOrElse(Vector.empty)
 
     private def writeHand(room: Room): Unit =
       HandRecord.of(room).foreach { record =>

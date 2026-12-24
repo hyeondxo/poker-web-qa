@@ -29,7 +29,7 @@ final class TestServer(val port: Int):
 
 object TestServer:
   def using(body: TestServer => Unit): Unit =
-    val env = Env(Dice(), MemoryHandLog(), handPauseMillis = 0)
+    val env = Env(Dice(), MemoryHandLog(), handPauseMillis = 0, botDelayMillis = (0, 0))
     given system: ActorSystem[Rooms.Deliver] = ActorSystem(
       Rooms(code => TournamentActor(code, env)),
       "server-test",

@@ -26,6 +26,9 @@ final class Dice(random: SecureRandom = SecureRandom()):
 
   def seed(): Long = random.nextLong()
 
+  /** `min` 이상 `max` 이하 */
+  def between(min: Long, max: Long): Long = random.nextLong(min, max.max(min) + 1)
+
 /** 자리 토큰은 해시로만 저장하고 비교한다. */
 def hashToken(token: String): String =
   HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(UTF_8)))

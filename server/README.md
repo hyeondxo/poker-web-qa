@@ -13,6 +13,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `POKER_PORT` | 8080 | 서버 포트 |
 | `POKER_HAND_PAUSE_MS` | 4000 | 핸드가 끝난 뒤 다음 핸드까지의 시간(밀리초). 0이면 바로 |
 | `POKER_CASSANDRA` | `127.0.0.1:9042` | Cassandra 주소 |
+| `POKER_BOT_DELAY_MS` | `1000-2000` | 봇이 행동하기 전의 시간(밀리초). `0`이면 바로 |
 
 ## 방 (HTTP)
 
@@ -98,3 +99,10 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 - `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.
 - 올인 뒤의 공개, 남은 보드, 분배는 한 번의 `state`에 함께 옵니다. 화면은 `events`로 차례대로 보여 줍니다.
 - 덱, 남의 손패(공개 전이나 버린 패), 토큰은 어떤 메시지에도 없습니다. 보이는 정보를 고르는 곳은 `SeatView` 하나입니다.
+
+## 봇
+
+- 손패와 보드의 강도, 콜에 필요한 금액, 시드가 있는 난수로 행동합니다. LLM은 쓰지 않습니다.
+- 입력은 자기 자리의 `state`(`SeatView`)뿐이라 남의 손패와 덱을 알 수 없습니다. 난수는 방의 시드, 핸드, 차례, 자리로 정해져 서버를 다시 켜도 같은 행동입니다.
+- 사람이 모두 탈락하면 봇의 지연과 핸드 사이의 시간을 0으로 두고 끝까지 진행합니다.
+- 서버를 다시 켠 뒤에는 누군가 그 방에 접속하거나 물어봐야 봇이 이어서 행동합니다.

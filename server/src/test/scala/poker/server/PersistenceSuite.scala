@@ -15,7 +15,8 @@ class PersistenceSuite extends munit.FunSuite:
 
   private var now = 0L
   private val handLog = MemoryHandLog()
-  private val env = Env(Dice(), handLog, handPauseMillis = 0, now = () => now)
+  private val env =
+    Env(Dice(), handLog, handPauseMillis = 0, botDelayMillis = (0, 0), now = () => now)
   private val kit = ActorTestKit("persistence-test", TestConfig.memory)
   private val store = PersistenceTestKit(kit.system)
 
