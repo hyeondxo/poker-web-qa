@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "buildClock": "a0bf746242282ffe3620acb999342bb2e132b3a3335476a55e093d04c21bb324",
+  "buildClock": "76d51ab6646db387ae02eedeabd532b01fa46185f166cab8f3764f7f1fe50000",
   "configurations": [{
     "name": "compile",
     "dependencies": [{
@@ -60,6 +60,18 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/ujson_3/4.4.3/ujson_3-4.4.3.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -180,18 +192,6 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
-        "extension": "jar",
-        "tpe": "jar"
-      }]
-    }, {
-      "organization": "org.apache.pekko",
-      "name": "pekko-stream-typed_3",
-      "version": "2.0.0",
-      "configuration": "compile",
-      "tpe": "jar",
-      "transitives": [],
-      "artifacts": [{
-        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -761,6 +761,18 @@
       }]
     }, {
       "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
       "name": "pekko-persistence-typed_3",
       "version": "2.0.0",
       "configuration": "compile-internal",
@@ -876,18 +888,6 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
-        "extension": "jar",
-        "tpe": "jar"
-      }]
-    }, {
-      "organization": "org.apache.pekko",
-      "name": "pekko-stream-typed_3",
-      "version": "2.0.0",
-      "configuration": "compile-internal",
-      "tpe": "jar",
-      "transitives": [],
-      "artifacts": [{
-        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -1512,6 +1512,18 @@
       }]
     }, {
       "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
       "name": "pekko-persistence-typed_3",
       "version": "2.0.0",
       "configuration": "runtime",
@@ -1639,18 +1651,6 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
-        "extension": "jar",
-        "tpe": "jar"
-      }]
-    }, {
-      "organization": "org.apache.pekko",
-      "name": "pekko-stream-typed_3",
-      "version": "2.0.0",
-      "configuration": "runtime",
-      "tpe": "jar",
-      "transitives": [],
-      "artifacts": [{
-        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -2232,6 +2232,18 @@
       }]
     }, {
       "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
       "name": "pekko-persistence-typed_3",
       "version": "2.0.0",
       "configuration": "runtime-internal",
@@ -2359,18 +2371,6 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
-        "extension": "jar",
-        "tpe": "jar"
-      }]
-    }, {
-      "organization": "org.apache.pekko",
-      "name": "pekko-stream-typed_3",
-      "version": "2.0.0",
-      "configuration": "runtime-internal",
-      "tpe": "jar",
-      "transitives": [],
-      "artifacts": [{
-        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -3728,6 +3728,18 @@
       }]
     }, {
       "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
       "name": "pekko-persistence-typed_3",
       "version": "2.0.0",
       "configuration": "test",
@@ -3891,18 +3903,6 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
-        "extension": "jar",
-        "tpe": "jar"
-      }]
-    }, {
-      "organization": "org.apache.pekko",
-      "name": "pekko-stream-typed_3",
-      "version": "2.0.0",
-      "configuration": "test",
-      "tpe": "jar",
-      "transitives": [],
-      "artifacts": [{
-        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]
@@ -4568,6 +4568,18 @@
       }]
     }, {
       "organization": "org.apache.pekko",
+      "name": "pekko-stream-typed_3",
+      "version": "2.0.0",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": [{
+        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
+        "extension": "jar",
+        "tpe": "jar"
+      }]
+    }, {
+      "organization": "org.apache.pekko",
       "name": "pekko-persistence-typed_3",
       "version": "2.0.0",
       "configuration": "test-internal",
@@ -4731,18 +4743,6 @@
       "transitives": [],
       "artifacts": [{
         "url": "https://repo1.maven.org/maven2/com/lihaoyi/upickle-core_3/4.4.3/upickle-core_3-4.4.3.jar",
-        "extension": "jar",
-        "tpe": "jar"
-      }]
-    }, {
-      "organization": "org.apache.pekko",
-      "name": "pekko-stream-typed_3",
-      "version": "2.0.0",
-      "configuration": "test-internal",
-      "tpe": "jar",
-      "transitives": [],
-      "artifacts": [{
-        "url": "https://repo1.maven.org/maven2/org/apache/pekko/pekko-stream-typed_3/2.0.0/pekko-stream-typed_3-2.0.0.jar",
         "extension": "jar",
         "tpe": "jar"
       }]

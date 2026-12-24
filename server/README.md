@@ -57,3 +57,44 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 |---|---|
 | `GET /api/rooms/{code}/hands` | `hands`: `hand`, `level`, `button`, `smallBlind`, `bigBlind`, `board`, `startingStacks`, `stacks`, `bots`, `winners`, `refunds` |
 | `GET /api/rooms/{code}/hands/{번호}/actions` | `actions`: `seq`, `seat`, `bot`, `street`, `action`, `amount`(그 라운드에 낸 총액), `paid` |
+
+## 실시간 연결 (WebSocket)
+
+주소는 `ws://<서버>/ws/rooms/{code}`입니다. 토큰은 주소에 넣지 않고 첫 메시지로 보냅니다. 메시지는 JSON 글자 메시지이고 한 메시지는 2KB까지입니다. 서버는 15초마다 ping을 보냅니다.
+
+### 보내는 메시지
+
+| `type` | 칸 | 뜻 |
+|---|---|---|
+| `hello` | `token` | 이 연결을 자리에 붙임. 곧바로 `state`가 옴 |
+| `act` | `hand`, `turn`, `action`(`fold`·`check`·`call`·`bet`·`raise`), `amount`(`bet`·`raise`만) | 내 차례의 행동. `hand`와 `turn`은 마지막 `state`의 `hand.number`, `hand.turn`. `amount`는 그 라운드에 낸 총액 |
+
+대기실의 조작(봇 넣기, 시작 등)은 위의 HTTP `commands`로 하고, 결과는 `state`로 옵니다.
+
+### 받는 메시지
+
+| `type` | 칸 |
+|---|---|
+| `state` | 이 자리에서 보이는 전체 상태(아래) |
+| `rejected` | `reason`, 보낸 `hand`와 `turn` |
+| `error` | `reason`(`INVALID_TOKEN`, `ROOM_NOT_FOUND`). 이 연결은 쓸 수 없음 |
+
+거절 이유: `INVALID_TOKEN`(토큰이 없음), `TOO_LATE`(끝난 차례의 번호), `NOT_YOUR_TURN`, `ILLEGAL_ACTION`(그 차례에 할 수 없음), `INSUFFICIENT_CHIPS`(가진 칩보다 큼), `BELOW_MINIMUM`(최소 베팅·레이즈 미달), `BAD_REQUEST`(형식이 틀림). 여러 이유면 앞의 것이 먼저입니다. 저장 결과를 알 수 없으면 아무것도 보내지 않고, 되살린 뒤 `state`를 다시 보냅니다.
+
+### `state`
+
+| 칸 | 내용 |
+|---|---|
+| `code`, `you` | 방 코드, 내 자리 |
+| `started`, `finished`, `host`, `levelMinutes` | 시작·끝 여부, 방장 자리, 레벨 시간 |
+| `seats` | 자리마다 `seat`, `nickname`, `bot`, `stack`, `bet`(이번 라운드에 낸 금액), `inHand`, `folded`, `cards`(내 손패나 공개한 패, 아니면 `null`) |
+| `ranks` | 순위가 정해진 자리. `{"3": 4}`는 3번 자리가 4위 |
+| `level` | `number`, `remainingMs`(보낸 때 기준), `smallBlind`, `bigBlind`, `next`. 시작 전이면 `null` |
+| `hand` | 시작 전이면 `null`. 아래 |
+
+`hand`: `number`, `turn`, `level`, `smallBlind`, `bigBlind`, `button`, `smallBlindSeat`(없으면 `null`), `bigBlindSeat`, `street`, `board`, `pot`(이 핸드에 나온 칩, 끝났으면 0), `pots`(올인이 있을 때만. `amount`, `eligible`), `toAct`, `over`, `legal`, `events`.
+
+- `legal`은 내 차례일 때만 `{"fold", "check", "callTo", "bet": {"min","max"} | null, "raiseTo": {...} | null}`이고 아니면 `null`입니다. 금액은 모두 그 라운드의 총액입니다.
+- `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.
+- 올인 뒤의 공개, 남은 보드, 분배는 한 번의 `state`에 함께 옵니다. 화면은 `events`로 차례대로 보여 줍니다.
+- 덱, 남의 손패(공개 전이나 버린 패), 토큰은 어떤 메시지에도 없습니다. 보이는 정보를 고르는 곳은 `SeatView` 하나입니다.

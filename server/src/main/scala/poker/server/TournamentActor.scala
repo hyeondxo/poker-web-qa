@@ -52,6 +52,14 @@ object TournamentActor:
         replyTo: ActorRef[Either[RoomError, Unit]]
     )
     case Get(replyTo: ActorRef[Either[RoomError, Room]])
+
+    /** 화면 하나를 붙인다. 붙으면 지금 상태를 곧바로 보낸다. */
+    case Subscribe(
+        token: String,
+        screen: ActorRef[String],
+        replyTo: ActorRef[Either[RoomError, Int]]
+    )
+    case Unsubscribe(screen: ActorRef[String])
     case NextHand
     case Logged(failure: Option[Throwable])
 
@@ -72,6 +80,9 @@ object TournamentActor:
     /** 시간을 마지막으로 넣은 때. 되살린 뒤에는 되살린 때부터 잰다. */
     private var since = env.now()
 
+    /** 붙어 있는 화면과 그 자리의 토큰 해시. 액터가 되살아나도 남아서, 되살린 상태를 다시 보낸다. */
+    private var screens = Map.empty[ActorRef[String], String]
+
     def behavior: Behavior[Msg] =
       EventSourcedBehavior[Msg, RoomEvent, Room](
         PersistenceId("tournament", code),
@@ -88,6 +99,7 @@ object TournamentActor:
           // 마지막 핸드를 표에 쓰기 전에 꺼졌을 수 있어 다시 쓴다.
           writeHand(room)
           scheduleNext(room)
+          broadcast(room)
         }
 
     private def handle(room: Room, message: Msg): Result =
@@ -132,6 +144,19 @@ object TournamentActor:
               val time = elapsed(room)
               save(time ++ events).thenReply(replyTo)(_ => Right(()))
 
+        case Msg.Subscribe(token, screen, replyTo) =>
+          seatOf(room, token) match
+            case Left(error) => Effect.reply(replyTo)(Left(error))
+            case Right(seat) =>
+              screens = screens.updated(screen, hashToken(token))
+              context.watchWith(screen, Msg.Unsubscribe(screen))
+              screen ! viewOf(room, seat)
+              Effect.reply(replyTo)(Right(seat))
+
+        case Msg.Unsubscribe(screen) =>
+          screens = screens.removed(screen)
+          Effect.none
+
         case Msg.Get(replyTo) =>
           Effect.reply(replyTo)(Either.cond(room.created, room, RoomError.RoomNotFound))
 
@@ -153,7 +178,20 @@ object TournamentActor:
           if events.exists(isTiming) then since = env.now()
           if events.contains(RoomEvent.Game(poker.engine.Event.HandEnded)) then writeHand(next)
           scheduleNext(next)
+          broadcast(next)
         }
+
+    private def viewOf(room: Room, seat: Int): String =
+      ujson.write(SeatView.of(code, room, seat, (env.now() - since).max(0)))
+
+    /** 화면마다 그 자리에서 보이는 전체 상태를 보낸다. 자리가 없어진 화면에는 알린다. */
+    private def broadcast(room: Room): Unit =
+      screens.foreach { (screen, tokenHash) =>
+        room.seatOf(tokenHash) match
+          case Some(seat) => screen ! viewOf(room, seat)
+          case None       =>
+            screen ! ujson.write(ujson.Obj("type" -> "error", "reason" -> "INVALID_TOKEN"))
+      }
 
     private def isTiming(event: RoomEvent): Boolean =
       event match
