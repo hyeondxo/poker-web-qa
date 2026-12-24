@@ -52,7 +52,12 @@ object Engine:
 
       case Event.PlayerActed(seat, action, paid) =>
         updateHand(pay(state, seat, paid)) { hand =>
+          val total = hand.streetBet(seat)
+          // 금액을 올렸으면 폭을 본다. 모자란 올인은 가장 큰 폭을 바꾸지 않는다(R07).
+          val increment = (total - hand.currentBet).max(0)
           hand.copy(
+            currentBet = hand.currentBet.max(total),
+            fullRaiseSize = hand.fullRaiseSize.max(increment),
             folded = if action == Action.Fold then hand.folded + seat else hand.folded,
             acted = hand.acted + seat,
             lastActor = seat
@@ -144,16 +149,25 @@ object Engine:
       seat: Int,
       action: Action
   ): Either[Rejection, Vector[Event]] =
-    if !Betting.toAct(state).contains(seat) then Left(Rejection.NotYourTurn)
-    else
-      val toCall = Betting.toCall(state, seat)
+    // 차례인 자리에만 할 수 있는 행동이 있다.
+    Betting.legalActions(state, seat).toRight(Rejection.NotYourTurn).flatMap { legal =>
+      val own = state.hand.fold(0)(_.streetBet(seat))
+      def allow(allowed: Boolean, paid: => Int) =
+        Either.cond(allowed, paid, Rejection.IllegalAction)
+      def put(range: Option[AmountRange], amount: Int) =
+        range.toRight(Rejection.IllegalAction).flatMap { range =>
+          if amount > range.max then Left(Rejection.InsufficientChips)
+          else if amount < range.min then Left(Rejection.BelowMinimum)
+          else Right(amount - own)
+        }
       val paid = action match
-        case Action.Fold  => Option.when(toCall > 0)(0)
-        case Action.Check => Option.when(toCall == 0)(0)
-        case Action.Call  => Option.when(toCall > 0)(toCall)
-      paid
-        .toRight(Rejection.IllegalAction)
-        .map(chips => Vector(Event.PlayerActed(seat, action, chips)))
+        case Action.Fold          => allow(legal.fold, 0)
+        case Action.Check         => allow(legal.check, 0)
+        case Action.Call          => legal.callTo.toRight(Rejection.IllegalAction).map(_ - own)
+        case Action.Bet(amount)   => put(legal.bet, amount)
+        case Action.Raise(amount) => put(legal.raiseTo, amount)
+      paid.map(chips => Vector(Event.PlayerActed(seat, action, chips)))
+    }
 
   /** 베팅이 끝났으면 다음 보드를 연다. 물을 사람이 없으면 리버까지 이어서 연다(R10). */
   private def proceed(state: GameState, events: Vector[Event]): Vector[Event] =
