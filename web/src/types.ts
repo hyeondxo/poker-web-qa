@@ -1,0 +1,82 @@
+// 서버가 보내는 메시지의 모양. 형식은 server/README.md에 있다.
+
+export interface AmountRange {
+  min: number;
+  max: number;
+}
+
+export interface Legal {
+  fold: boolean;
+  check: boolean;
+  callTo: number | null;
+  bet: AmountRange | null;
+  raiseTo: AmountRange | null;
+}
+
+export interface Seat {
+  seat: number;
+  nickname: string;
+  bot: boolean;
+  stack: number | null;
+  bet: number;
+  inHand: boolean;
+  folded: boolean;
+  cards: string[] | null;
+}
+
+export type HandEvent =
+  | { type: 'blind'; seat: number; blind: string; amount: number }
+  | { type: 'action'; seat: number; action: string; amount?: number; paid: number }
+  | { type: 'street'; street: string; cards: string[] }
+  | { type: 'refund'; seat: number; amount: number }
+  | { type: 'reveal'; hands: { seat: number; cards: string[] }[] }
+  | { type: 'show'; seat: number; cards: string[] }
+  | { type: 'muck'; seat: number }
+  | { type: 'award'; pot: number; amount: number; winners: { seat: number; amount: number }[] }
+  | { type: 'end' };
+
+export interface Hand {
+  number: number;
+  turn: number;
+  level: number;
+  smallBlind: number;
+  bigBlind: number;
+  button: number;
+  smallBlindSeat: number | null;
+  bigBlindSeat: number;
+  street: string;
+  board: string[];
+  pot: number;
+  pots: { amount: number; eligible: number[] }[];
+  toAct: number | null;
+  over: boolean;
+  legal: Legal | null;
+  events: HandEvent[];
+}
+
+export interface Level {
+  number: number;
+  remainingMs: number;
+  smallBlind: number;
+  bigBlind: number;
+  next: { smallBlind: number; bigBlind: number } | null;
+}
+
+export interface GameState {
+  type: 'state';
+  code: string;
+  you: number;
+  started: boolean;
+  finished: boolean;
+  host: number | null;
+  levelMinutes: number;
+  seats: Seat[];
+  ranks: Partial<Record<string, number>>;
+  level: Level | null;
+  hand: Hand | null;
+}
+
+export type ServerMessage =
+  | GameState
+  | { type: 'rejected'; reason: string; hand?: number; turn?: number }
+  | { type: 'error'; reason: string };

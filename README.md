@@ -10,7 +10,7 @@
 
 ## 지금 상태
 
-**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진까지 끝났고 서버와 화면을 만드는 중입니다. 아직 브라우저로 게임을 할 수 없습니다.** 서버는 방, 시작, 행동 저장과 복구, 실시간 전달(WebSocket), 봇까지 됩니다([server/README.md](server/README.md)). 화면은 제목만 있습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
+**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진까지 끝났고 서버와 화면을 만드는 중입니다. 아직 브라우저로 게임을 할 수 없습니다.** 서버는 방, 시작, 행동 저장과 복구, 실시간 전달(WebSocket), 봇까지 됩니다([server/README.md](server/README.md)). 화면은 첫 화면과 대기실까지 있고 테이블은 아직 없습니다([web/README.md](web/README.md)). 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
 엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위, 시나리오 재생. 차례 제한 시간(ON01~ON03)은 아직 없습니다.
 
@@ -21,7 +21,7 @@
 | `engine/` | 룰만 계산하는 순수 Scala 모듈 |
 | `scenario/` | 시나리오 파일을 엔진에서 재생하는 모듈 |
 | `server/` | Pekko HTTP 서버([설명](server/README.md)) |
-| `web/` | React 화면 |
+| `web/` | React 화면([설명](web/README.md)) |
 | `oracle/` | 새 족보 평가기의 답을 대조할 TypeScript 평가기 |
 | `qa/` | 테스트 케이스, 시나리오, 자동 테스트, 실행 기록 |
 | `docs/` | 설계서, [룰북](docs/rulebook.md), [QA Plan](docs/qa-plan.md), [시나리오 형식](docs/scenario-format.md), 화면 시안, [AI 작업 기록](docs/ai-log/README.md) |
@@ -74,7 +74,7 @@ sbt "scenario/run 시나리오.json 기록.json"       # 기록을 파일로 씀
 ```bash
 cd web
 pnpm install --frozen-lockfile
-pnpm dev                     # 개발 서버
+pnpm dev                     # http://localhost:5173. 서버를 먼저 켬
 pnpm lint && pnpm typecheck && pnpm test && pnpm build
 ```
 

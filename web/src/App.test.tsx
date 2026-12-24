@@ -1,10 +1,87 @@
-import { render, screen } from '@testing-library/react';
-import { expect, test } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { expect, test, vi } from 'vitest';
 import { App } from './App';
+import { fakeSocket, lobbyState } from './testing';
 
-test('첫 화면에 제목이 보인다', () => {
+const respond = (status: number, body: object) =>
+  vi.fn<typeof fetch>(() => Promise.resolve(new Response(JSON.stringify(body), { status })));
+
+test('첫 화면에 제목과 세 탭이 보인다', () => {
   render(<App />);
 
-  const title = screen.getByRole('heading', { level: 1 });
-  expect(title.textContent).toBe('POKER WEB QA');
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('POKER WEB QA');
+  expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual([
+    '새 토너먼트',
+    '바로 시작',
+    '코드로 입장',
+  ]);
+});
+
+test('바로 시작은 quick으로 방을 만들고 토큰을 # 뒤에 둔다', async () => {
+  const fetch = respond(200, { code: 'ABC234', seat: 1, token: 'secret' });
+  vi.stubGlobal('fetch', fetch);
+  const socket = fakeSocket();
+  render(<App />);
+
+  fireEvent.click(screen.getByTestId('tab-quick'));
+  fireEvent.change(screen.getByTestId('nickname-input'), { target: { value: '하나' } });
+  fireEvent.click(screen.getByTestId('home-submit'));
+
+  await waitFor(() => {
+    expect(window.location.hash).toBe('#secret');
+  });
+  expect(window.location.pathname).toBe('/t/ABC234');
+  const body = fetch.mock.calls[0]?.[1]?.body as string;
+  expect(JSON.parse(body)).toEqual({ nickname: '하나', levelMinutes: 3, quick: true });
+  // 토큰은 주소가 아니라 첫 메시지로 보낸다.
+  socket().onopen?.();
+  expect(socket().url).not.toContain('secret');
+  expect(socket().sent).toEqual([{ type: 'hello', token: 'secret' }]);
+});
+
+test('거절 코드를 한국어로 보여 준다', async () => {
+  vi.stubGlobal('fetch', respond(409, { error: 'DUPLICATE_NICKNAME' }));
+  window.history.replaceState(null, '', '/t/ABC234');
+  render(<App />);
+
+  fireEvent.change(screen.getByTestId('nickname-input'), { target: { value: '하나' } });
+  fireEvent.click(screen.getByTestId('home-submit'));
+
+  const error = await screen.findByTestId('home-error');
+  expect(error.textContent).toBe('같은 방에 이미 있는 닉네임입니다.');
+});
+
+test('대기실에 자리, 초대 주소, QR 코드, 시작 버튼이 보인다', () => {
+  const socket = fakeSocket();
+  window.history.replaceState(null, '', '/t/ABC234#secret');
+  render(<App />);
+  socket().receive(lobbyState());
+
+  expect(screen.getByTestId('lobby-name-2').textContent).toBe('봇1');
+  expect(screen.getByTestId('add-bot-3')).toBeTruthy();
+  expect(screen.getByTestId('remove-bot-2')).toBeTruthy();
+  expect(screen.getByTestId<HTMLInputElement>('invite-url').value).toBe(
+    `${window.location.origin}/t/ABC234`,
+  );
+  expect(screen.getByTestId('invite-qr').tagName).toBe('svg');
+  expect(screen.getByTestId<HTMLButtonElement>('start-button').disabled).toBe(false);
+});
+
+test('방장이 아니면 시작과 봇 버튼이 없다', () => {
+  const socket = fakeSocket();
+  window.history.replaceState(null, '', '/t/ABC234#secret');
+  render(<App />);
+  socket().receive(lobbyState({ host: 2 }));
+
+  expect(screen.queryByTestId('start-button')).toBeNull();
+  expect(screen.queryByTestId('add-bot-3')).toBeNull();
+});
+
+test('잘못된 토큰은 다시 접속하지 않고 알린다', () => {
+  const socket = fakeSocket();
+  window.history.replaceState(null, '', '/t/ABC234#secret');
+  render(<App />);
+  socket().receive({ type: 'error', reason: 'INVALID_TOKEN' });
+
+  expect(screen.getByTestId('fatal-error').textContent).toBe('이 자리의 링크가 올바르지 않습니다.');
 });

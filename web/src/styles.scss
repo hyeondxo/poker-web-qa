@@ -1,9 +1,157 @@
 $background: #000;
+$panel: #15161a;
 $text: #f4ecd8;
+$gold: #b98a34;
+$purple: #4b2f9e;
+$green: #1f9d46;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: $background;
   color: $text;
   font-family: system-ui, sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: $text;
+}
+
+button {
+  padding: 8px 14px;
+  background: linear-gradient(#3a3d44, #24262b);
+  border: 1px solid #5a5e66;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+input,
+select {
+  min-width: 0;
+  padding: 6px 8px;
+  background: #0d0e11;
+  border: 1px solid #3a3d44;
+  border-radius: 4px;
+}
+
+a {
+  color: $text;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100% - 24px, 460px);
+  margin: 24px auto;
+  padding: 16px;
+  background: $panel;
+  border-radius: 8px;
+
+  h1 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  form,
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  background: #0d0e11;
+  border-left: 4px solid $green;
+
+  b,
+  select,
+  input {
+    color: #f2d9a0;
+    text-align: right;
+  }
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+
+  button {
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient($purple, #6b4ac4);
+  }
+
+  button[aria-selected='true'] {
+    background: linear-gradient(#e6c592, $gold);
+    color: #1a1208;
+    font-weight: 700;
+  }
+}
+
+button.primary {
+  padding: 12px;
+  background: linear-gradient(#2fb556, #167a33);
+  border-color: #2fb556;
+  font-weight: 700;
+}
+
+.error {
+  color: #ff8a80;
+}
+
+.invite {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+
+  > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 200px;
+  }
+}
+
+.offline {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  z-index: 10;
+  margin: 0;
+  padding: 6px 14px;
+  transform: translateX(-50%);
+  background: #7a2a1d;
+  border-radius: 4px;
 }
