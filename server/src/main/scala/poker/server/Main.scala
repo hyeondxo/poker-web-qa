@@ -10,6 +10,9 @@ import org.apache.pekko.Done
 import org.apache.pekko.actor.typed.{ActorRef, ActorSystem, Behavior}
 import org.apache.pekko.actor.typed.scaladsl.AskPattern.*
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
+import org.apache.pekko.persistence.cassandra.query.scaladsl.CassandraReadJournal
+import org.apache.pekko.persistence.query.PersistenceQuery
+import org.apache.pekko.stream.Materializer
 import org.apache.pekko.util.Timeout
 
 /** 서버를 켠다. 저장에는 Cassandra가 필요하다(개발에는 `docker compose -f compose.dev.yaml up -d --wait`). 포트는
@@ -37,8 +40,19 @@ import org.apache.pekko.util.Timeout
   val testMode = config.getBoolean("poker.test-mode")
 
   val guardian: Behavior[Rooms.Command] = Behaviors.setup: context =>
+    val tables = CassandraHandLog(context.system)
+    val journal = PersistenceQuery(context.system)
+      .readJournalFor[CassandraReadJournal](CassandraReadJournal.Identifier)
+    given Materializer = Materializer(context.system)
     val handLog = RetryingHandLog(
-      CassandraHandLog(context.system),
+      tables,
+      Backfill(
+        tables,
+        code =>
+          journal
+            .currentEventsByPersistenceId(s"tournament|$code", 0L, Long.MaxValue)
+            .map(_.event)
+      )(using summon[Materializer], context.system.executionContext),
       (after, run) =>
         context.system.scheduler.scheduleOnce(after, () => run())(using
           context.system.executionContext

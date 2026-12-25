@@ -703,6 +703,95 @@ button.primary {
   pointer-events: none;
 }
 
+// 넓지만 낮은 창(노트북의 브라우저 등)과, 휴대폰 배치보다는 넓지만 좁은 창. 테이블이 낮아져도 가운데의 보드와 팟, 자리 앞의 베팅 금액이 서로 덮지 않게 줄인다.
+@media (width > 700px) and (height < 800px), (700px < width < 900px) {
+  .felt {
+    margin-top: 28px;
+    height: clamp(340px, 100vh - 232px, 568px);
+    aspect-ratio: auto;
+  }
+
+  .oval {
+    gap: 4px;
+
+    .brand {
+      display: none;
+    }
+  }
+
+  .card {
+    width: 38px;
+    height: 52px;
+
+    b {
+      font-size: 1.1rem;
+    }
+
+    i {
+      font-size: 1rem;
+    }
+  }
+
+  .board {
+    gap: 3px;
+  }
+
+  .pot,
+  .pots span {
+    line-height: 16px;
+    padding: 0 8px;
+  }
+
+  .pots {
+    gap: 2px 4px;
+    max-width: 264px;
+    font-size: 0.75rem;
+  }
+
+  .seat {
+    font-size: 0.85rem;
+    line-height: 1.2;
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+    }
+
+    // 아바타를 줄인 만큼 카드도 위로 올리고 줄여 이름표 뒤에 숨지 않게 한다.
+    .hole {
+      top: -8px;
+    }
+
+    .hole .card {
+      width: 32px;
+      height: 40px;
+
+      b {
+        font-size: 1rem;
+      }
+
+      i {
+        font-size: 0.9rem;
+      }
+    }
+
+    // 테이블이 좁아지면 옆자리의 버튼이 팟 목록에 닿으므로 자리 쪽으로 당긴다.
+    .dealer {
+      left: calc(50% + var(--side) * 72px - 11px);
+    }
+
+    // 가운데 쪽에는 남는 자리가 없으므로 베팅 금액은 자리 아래에, 내 것은 카드 위에 둔다.
+    .chip-bet {
+      top: calc(100% + 1px);
+      left: 50%;
+    }
+
+    &.me .chip-bet {
+      top: -24px;
+    }
+  }
+}
+
 // 휴대폰 세로 화면(375px부터). 시안의 휴대폰 배치: 위에 정보, 가운데 세로 테이블, 아래에 폭을 채운 행동 버튼.
 // 앞의 규칙을 덮어야 하므로 파일의 마지막에 둔다.
 @media (width <= 700px) {
@@ -838,6 +927,7 @@ button.primary {
     }
 
     .dealer {
+      top: calc(50% - 18px);
       left: calc(50% + var(--side) * 54px - 11px);
     }
 
@@ -852,12 +942,10 @@ button.primary {
     }
   }
 
-  // 좌우 자리 사이에 들어가게 팟을 한 줄에 하나씩 쌓는다.
+  // 좌우 자리 사이에 들어가게 팟을 좁게 줄 바꾼다.
   .pots {
-    flex-direction: column;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 1px;
+    gap: 1px 4px;
+    max-width: 164px;
     font-size: 0.65rem;
 
     span {

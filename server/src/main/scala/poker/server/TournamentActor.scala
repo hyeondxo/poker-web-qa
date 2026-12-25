@@ -187,8 +187,8 @@ object TournamentActor:
         .receiveSignal { case (room, RecoveryCompleted) =>
           since = env.now()
           restored = true
-          // 마지막 핸드를 표에 쓰기 전에 꺼졌을 수 있어 다시 쓴다. 그보다 앞의 못 쓴 핸드는 서버를 끄면 남지 않는다.
-          writeHand(room)
+          // 끝난 핸드를 표에 쓰기 전에 꺼졌을 수 있다. 없는 것은 저널에서 채운다(액터를 막지 않고 뒤에서 한다).
+          env.handLog.catchUp(code, room.finishedHands)
           scheduleNext(room)
           scheduleBot(room)
           broadcast(room)

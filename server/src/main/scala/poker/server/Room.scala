@@ -141,6 +141,9 @@ final case class Room(
 
   def handNumber: Int = game.hand.fold(0)(_.number)
 
+  /** 끝난 핸드의 수. 핸드 번호는 1부터 이어진다. */
+  def finishedHands: Int = game.hand.fold(0)(h => if h.over then h.number else h.number - 1)
+
   /** 지금 차례의 번호. 그 핸드에서 받아들인 행동의 수에 1을 더한다. */
   def turnNumber: Int = handEvents.count(_.isInstanceOf[Event.PlayerActed]) + 1
 

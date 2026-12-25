@@ -150,6 +150,11 @@ object HandRecord:
 trait HandLog:
   def write(code: String, record: HandRecord): Future[Done]
 
+  /** 1번부터 `finished`번까지의 끝난 핸드 가운데 없는 것을 저장된 이벤트에서 다시 만들어 채운다. 곧바로 돌아온다. 스스로 못 채우는 저장소는 아무것도 하지
+    * 않는다([[RetryingHandLog]]가 한다).
+    */
+  def catchUp(code: String, finished: Int): Unit = ()
+
   /** 토너먼트의 핸드 목록(번호 순) */
   def hands(code: String): Future[Vector[ujson.Value]]
 
@@ -159,6 +164,8 @@ trait HandLog:
 /** 시험용 */
 final class MemoryHandLog extends HandLog:
   private var records = Map.empty[(String, Int), HandRecord]
+
+  def record(code: String, hand: Int): HandRecord = synchronized(records((code, hand)))
 
   def write(code: String, record: HandRecord): Future[Done] = synchronized {
     records = records.updated((code, record.summary.hand), record)
