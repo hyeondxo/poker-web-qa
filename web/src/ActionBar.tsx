@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { usePreAction } from './preAction';
+import { PreActions } from './PreActions';
 import { clamp, presetAmount, type Preset } from './betSizing';
-import { chips } from './format';
+import { chips, type Money } from './format';
 import { errorText } from './messages';
 import type { AmountRange, GameState, Legal } from './types';
 
@@ -24,10 +26,11 @@ interface TurnProps {
   legal: Legal;
   disabled: boolean;
   act: (action: string, amount?: number) => void;
+  money: Money;
 }
 
 /** 내 차례의 버튼. 차례마다 새로 만들어 금액이 최소에서 시작한다. */
-function Turn({ state, legal, disabled, act }: TurnProps) {
+function Turn({ state, legal, disabled, act, money }: TurnProps) {
   const hand = state.hand;
   const me = state.seats.find((s) => s.seat === state.you);
   const range: AmountRange | null = legal.bet ?? legal.raiseTo;
@@ -193,7 +196,7 @@ function Turn({ state, legal, disabled, act }: TurnProps) {
             >
               <kbd>F2</kbd>
               <span>콜{call >= (me?.stack ?? 0) && ' (올인)'}</span>
-              <b>{chips(call)}</b>
+              <b>{money(call)}</b>
             </button>
           )
         )}
@@ -211,7 +214,7 @@ function Turn({ state, legal, disabled, act }: TurnProps) {
               {verb === 'bet' ? '벳' : '레이즈'}
               {valid && typed === range.max && ' (올인)'}
             </span>
-            <b>{valid ? chips(typed) : '-'}</b>
+            <b>{valid ? money(typed) : '-'}</b>
           </button>
         )}
       </div>
@@ -219,12 +222,26 @@ function Turn({ state, legal, disabled, act }: TurnProps) {
   );
 }
 
-export function ActionBar({ state, receivedAt, rejection, send }: Actions & { state: GameState }) {
+export function ActionBar({
+  state,
+  receivedAt,
+  rejection,
+  send,
+  money = chips,
+}: Actions & { state: GameState; money?: Money }) {
   // 보낸 뒤에 새 상태나 거절이 오기 전까지는 다시 보내지 않는다.
   const marker = `${String(receivedAt)}:${String(rejection?.id ?? 0)}`;
   const [sent, setSent] = useState<string | null>(null);
+  const sentRef = useRef<string | null>(null);
   const { hand } = state;
   const legal = hand?.legal;
+  const act = (action: string, amount?: number) => {
+    if (!hand || sentRef.current === marker) return;
+    sentRef.current = marker;
+    setSent(marker);
+    send({ type: 'act', hand: hand.number, turn: hand.turn, action, amount });
+  };
+  const preAction = usePreAction(state, sent === marker, act);
 
   return (
     <div className="actions" data-testid="action-bar">
@@ -253,13 +270,11 @@ export function ActionBar({ state, receivedAt, rejection, send }: Actions & { st
           state={state}
           legal={legal}
           disabled={sent === marker}
-          act={(action, amount) => {
-            if (sent === marker) return;
-            setSent(marker);
-            send({ type: 'act', hand: hand.number, turn: hand.turn, action, amount });
-          }}
+          act={act}
+          money={money}
         />
       )}
+      {preAction && <PreActions {...preAction} money={money} />}
     </div>
   );
 }

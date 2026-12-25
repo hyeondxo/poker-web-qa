@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { CardBack, CardFace } from './Card';
-import { chips } from './format';
+import type { Money } from './format';
 import type { Seat } from './types';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
   button: boolean;
   rank: number | undefined;
   won: number;
+  money: Money;
   /** 차례인 사람의 30초 가운데 남은 시간. 시간 막대를 그리지 않으면 null */
   turnMs: number | null;
   /** 핸드가 끝났는지. 끝났는데 칩이 없으면 탈락이다(중단된 판은 순위가 없음). */
@@ -24,7 +25,7 @@ const TURN_MS = 30_000;
 const EXTRA_MS = 60_000;
 
 /** 자리 하나: 아바타, 카드, 이름표, 그 앞의 칩 */
-export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, extraMs, handOver }: Props) {
+export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, extraMs, handOver, money }: Props) {
   const id = String(seat.seat);
   // 순위가 정해졌으면 마지막 핸드에 카드를 받았어도 탈락한 자리다.
   const out = seat.stack === 0 && (!seat.inHand || rank !== undefined || handOver);
@@ -84,7 +85,7 @@ export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, ex
           {me && ' (나)'}
         </span>
         <span className="stack" data-testid={`seat-stack-${id}`}>
-          {seat.stack === null ? '' : chips(seat.stack)}
+          {seat.stack === null ? '' : money(seat.stack)}
         </span>
       </span>
       {turnMs !== null && <TimeBar seat={id} turnMs={turnMs} extraMs={extraMs ?? 0} />}
@@ -100,12 +101,12 @@ export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, ex
       )}
       {seat.bet > 0 && (
         <span className="chip-bet" data-testid={`seat-bet-${id}`}>
-          {chips(seat.bet)}
+          {money(seat.bet)}
         </span>
       )}
       {won > 0 && (
         <span className="won" data-testid={`seat-won-${id}`}>
-          +{chips(won)}
+          +{money(won)}
         </span>
       )}
     </div>

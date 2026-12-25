@@ -724,6 +724,22 @@ button.primary {
   gap: 6px;
 }
 
+.pre {
+  display: flex;
+  gap: 6px;
+
+  button {
+    flex: 1;
+    min-height: 44px;
+  }
+
+  button[aria-pressed='true'] {
+    background: linear-gradient(#e6c592, $gold);
+    color: #1a1208;
+    font-weight: 700;
+  }
+}
+
 .presets,
 .buttons {
   display: flex;
