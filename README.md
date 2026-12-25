@@ -10,7 +10,7 @@
 
 ## 지금 상태
 
-**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진, 첫 번째 서버와 화면까지 만들었습니다. 브라우저에서 토너먼트 한 판을 할 수 있습니다(아래 "게임 켜기").** 서버는 방, 행동 저장과 복구, 실시간 전달(WebSocket), 봇까지 됩니다([server/README.md](server/README.md)). 화면은 첫 화면, 대기실, 테이블, 행동 버튼까지 있습니다([web/README.md](web/README.md)). 차례 제한 시간과 자리 비움, 끊김 표시와 재접속, 나가기, 접속한 사람이 없을 때의 멈춤이 됩니다. 시간 막대, 행동 기록 창, 결과 화면, 미리 고르기, 칩·BB 표시 전환, 375px 휴대폰 배치가 있습니다. 저장된 핸드는 시나리오 파일로 뽑고, 테스트 모드에서는 시나리오 파일을 서버에 넣어 재생할 수 있습니다([server/README.md](server/README.md)). Docker 실행은 아직 없습니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
+**[룰북](docs/rulebook.md), 테스트 설계([QA Plan](docs/qa-plan.md)), 게임 엔진, 첫 번째 서버와 화면까지 만들었습니다. 브라우저에서 토너먼트 한 판을 할 수 있습니다(아래 "게임 켜기").** 서버는 방, 행동 저장과 복구, 실시간 전달(WebSocket), 봇까지 됩니다([server/README.md](server/README.md)). 화면은 첫 화면, 대기실, 테이블, 행동 버튼까지 있습니다([web/README.md](web/README.md)). 차례 제한 시간과 자리 비움, 끊김 표시와 재접속, 나가기, 접속한 사람이 없을 때의 멈춤이 됩니다. 시간 막대, 행동 기록 창, 결과 화면, 미리 고르기, 칩·BB 표시 전환, 375px 휴대폰 배치가 있습니다. 저장된 핸드는 시나리오 파일로 뽑고, 테스트 모드에서는 시나리오 파일을 서버에 넣어 재생할 수 있습니다([server/README.md](server/README.md)). `docker compose up` 하나로 화면, 서버, Cassandra가 켜집니다. 테스트 케이스는 AI가 쓴 초안이고, 구현이 끝날 때까지 `qa-cases` 브랜치에만 둡니다. Leo의 케이스 검수를 함께 진행합니다.
 
 엔진에 만든 것: 카드와 셔플, 족보 판정, 버튼·블라인드·행동 순서, 베팅과 레이즈, 팟과 사이드팟, 쇼다운과 칩 분배, 레벨 시간과 탈락·순위, 시나리오 재생. 제한 시간과 접속에 관한 룰(ON01~ON11)은 서버가 맡습니다.
 
@@ -27,17 +27,38 @@
 | `docs/` | 설계서, [룰북](docs/rulebook.md), [QA Plan](docs/qa-plan.md), [시나리오 형식](docs/scenario-format.md), 화면 시안, [AI 작업 기록](docs/ai-log/README.md) |
 | `scripts/` | 공개 전 검사와 그 테스트, 비밀값 검사 |
 
-## 실행과 테스트
+## 게임 켜기
+
+필요한 것: Docker(Compose 포함, 메모리 4GB 이상). 저장소 맨 위에서 실행합니다.
+
+```bash
+docker compose up -d --wait    # 처음에는 이미지를 받고 빌드하느라 몇 분 걸립니다
+```
+
+브라우저에서 http://localhost:8080 을 열고 "바로 시작"을 고르면 봇 3명과 곧바로 시작합니다. 끌 때는 `docker compose down`입니다. 진행 중인 판과 핸드 기록은 볼륨에 남아 다시 켜면 이어집니다(`docker compose down -v`는 모두 지움). 켠 뒤에는 인터넷이 없어도 되고, 이미지를 한 번 만든 뒤에는 `docker compose up`도 인터넷 없이 됩니다.
+
+- 바깥에 여는 포트는 게임 주소 하나(8080)입니다. 8080을 쓰고 있으면 `POKER_PORT=8090 docker compose up -d --wait`처럼 바꿉니다.
+- **휴대폰에서 하려면** 노트북과 같은 Wi-Fi에 두고, 노트북의 Wi-Fi 주소를 넣어 켭니다. 초대 링크와 QR 코드가 그 주소가 됩니다. 넣지 않으면 `localhost`입니다.
+
+  ```bash
+  POKER_PUBLIC_HOST=$(ipconfig getifaddr en0) docker compose up -d --wait    # macOS. 주소를 직접 적어도 됩니다
+  ```
+
+  저장소 맨 위의 `.env` 파일에 `POKER_PUBLIC_HOST=192.168.0.10`처럼 적어 두면 매번 적지 않아도 됩니다. 같은 Wi-Fi의 다른 기기도 이 주소로 들어올 수 있으므로 믿는 네트워크에서만 켭니다.
+- 코드를 바꾼 뒤에는 `docker compose up -d --build --wait`로 이미지를 다시 만듭니다.
+- 테스트 모드(시나리오 재생)는 기본으로 꺼져 있습니다. `POKER_TEST_CONFIG=server/test-mode.conf docker compose up -d --wait`로 켭니다([server/README.md](server/README.md)).
+
+## 개발용 실행과 테스트
 
 필요한 것: Java 21, sbt, Node 26, pnpm 10, Docker(서버를 켤 때 Cassandra)
 
-### 게임 켜기
+### 코드를 바꾸면서 켜기
 
-저장소 맨 위에서 터미널 두 개를 씁니다.
+저장소 맨 위에서 터미널 두 개를 씁니다. 위의 Docker 실행을 켜 두었으면 먼저 `docker compose down`으로 끕니다(8080이 겹칩니다).
 
 ```bash
-# 1. 저장소(Cassandra)와 서버
-docker compose up -d --wait
+# 1. 저장소(Cassandra)만 Docker로 켜고 서버는 sbt로
+docker compose -f compose.dev.yaml up -d --wait
 sbt server/run
 
 # 2. 화면
@@ -46,7 +67,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-브라우저에서 http://localhost:5173 을 열고 "바로 시작"을 고르면 봇 3명과 곧바로 시작합니다. 끌 때는 두 터미널에서 Ctrl+C를 누르고 `docker compose down`을 실행합니다. 서버 터미널에서 Ctrl+C가 듣지 않으면 `lsof -ti tcp:8080 -sTCP:LISTEN | xargs kill`로 끕니다.
+브라우저에서 http://localhost:5173 을 엽니다. 끌 때는 두 터미널에서 Ctrl+C를 누르고 `docker compose down`을 실행합니다. 서버 터미널에서 Ctrl+C가 듣지 않으면 `lsof -ti tcp:8080 -sTCP:LISTEN | xargs kill`로 끕니다.
 
 ### 서버와 엔진
 
@@ -54,7 +75,7 @@ pnpm dev
 sbt scalafmtCheckAll test    # 형식 검사와 테스트
 sbt testFull                 # 저장된 결과를 쓰지 않고 모든 테스트를 다시 실행
 sbt engine/checkRuntimeDependencies    # engine에 외부 실행 라이브러리가 없는지 검사
-docker compose up -d --wait  # 개발용 Cassandra. 끌 때는 docker compose down
+docker compose -f compose.dev.yaml up -d --wait  # 개발용 Cassandra. 끌 때는 docker compose down
 sbt server/run               # http://localhost:8080, 설정은 server/README.md
 ```
 

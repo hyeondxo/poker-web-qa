@@ -3,14 +3,19 @@
 Pekko HTTP 서버입니다. 룰은 `engine` 모듈만 계산하고, 서버는 방과 접속, 저장, 봇을 맡습니다.
 
 ```bash
-docker compose up -d --wait   # 저장소 맨 위에서. 개발용 Cassandra(127.0.0.1:9042, 메모리 2GB 제한)
-sbt server/run                # http://localhost:8080
-docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`로 지움
+docker compose -f compose.dev.yaml up -d --wait   # 저장소 맨 위에서. 개발용 Cassandra(127.0.0.1:9042, 메모리 2GB 제한)
+sbt server/run                                    # http://localhost:8080
+docker compose down                               # 끄기. 데이터는 볼륨에 남고 `down -v`로 지움
 ```
+
+화면까지 한 번에 켜는 Docker 실행(`docker compose up`)은 [README](../README.md)에 있습니다.
 
 | 환경 변수 | 기본 | 뜻 |
 |---|---|---|
-| `POKER_PORT` | 8080 | 서버 포트 |
+| `POKER_PORT` | 8080 | 서버 포트(Docker에서는 바깥에 여는 포트) |
+| `POKER_HOST` | `127.0.0.1` | 듣는 주소. Docker 이미지는 `0.0.0.0` |
+| `POKER_WEB_DIR` | 없음 | 빌드한 화면의 폴더. 있으면 `/`, `/t/<코드>`, `/assets`를 냄. Docker 이미지는 `/app/web` |
+| `POKER_PUBLIC_HOST`, `POKER_PUBLIC_PORT` | 없음, 서버 포트 | 초대 링크와 QR에 쓸 노트북의 주소와 포트. `GET /api/config`의 `publicUrl` |
 | `POKER_HAND_PAUSE_MS` | 4000 | 공개가 끝난 뒤 다음 핸드까지의 시간(밀리초). 3500보다 작으면 3500. 0이면 공개 시간도 기다리지 않고 바로 |
 | `POKER_CASSANDRA` | `127.0.0.1:9042` | Cassandra 주소 |
 | `POKER_TEST_CONFIG` | 없음 | 테스트 모드를 켜는 설정 파일. `server/test-mode.conf`. 아래 "테스트 모드" |
@@ -89,6 +94,12 @@ sbt "server/runMain poker.server.exportScenario ABC234 3 hand.json"  # 1번부�
 sbt "scenario/run hand.json record.json"                             # 엔진에서 재생
 ```
 
+Docker 실행에서는 컨테이너 안에서 뽑습니다.
+
+```bash
+docker compose exec -T app java -cp "/app/lib/*" poker.server.exportScenario ABC234 > hand.json
+```
+
 - 언제나 **첫 핸드부터** 담습니다. 둘째 핸드부터의 버튼과 블라인드는 앞 핸드에서 정해지고, 형식은 중간 핸드의 죽은 버튼을 적지 못합니다. 결함 보고에는 문제가 난 핸드 번호까지 뽑아 붙입니다.
 - 진행 중인 핸드는 번호를 적어야 담고, 그때까지의 행동만 들어갑니다.
 - 시간 초과와 자리 비움으로 서버가 대신한 행동은 보통의 `action`으로 적습니다. `advance`는 핸드 사이에만 넣어 레벨이 같게 바뀌게 합니다. 핸드 안의 시간, 접속, 탭은 옮기지 않습니다.
@@ -104,8 +115,9 @@ sbt "scenario/run hand.json record.json"                             # 엔진에
 저장소 맨 위에서 실행합니다. 켜지면 화면 위 가운데에 "테스트 모드"가 보입니다. 누구나 덱을 정하고 손패를 읽을 수 있으므로 사람과 게임할 때는 켜지 않습니다.
 
 ```bash
-POKER_TEST_CONFIG=server/test-mode.conf sbt server/run
-curl -s localhost:8080/api/config    # {"testMode":true}
+POKER_TEST_CONFIG=server/test-mode.conf sbt server/run                          # 개발용 실행
+POKER_TEST_CONFIG=server/test-mode.conf docker compose up -d --wait             # Docker 실행
+curl -s localhost:8080/api/config    # {"testMode":true,"publicUrl":null}
 ```
 
 ### 넣고 받기
@@ -134,7 +146,7 @@ curl -s --data-binary @시나리오.json "localhost:8080/api/test/scenarios?stop
 
 ### 화면으로 열기
 
-`links`의 주소를 화면 주소 뒤에 붙여 엽니다(개발 중에는 `http://localhost:5173/t/ABC234#…`).
+`links`의 주소를 화면 주소 뒤에 붙여 엽니다(Docker 실행은 `http://localhost:8080/t/ABC234#…`, 개발 중에는 `http://localhost:5173/t/ABC234#…`).
 
 - **시계는 첫 화면이 열릴 때까지 멈춰 있습니다.** 연 때부터 실제 시간이 흐르고 봇과 다음 핸드가 움직입니다. `mark`를 보려면 `stopAt`으로 다시 넣습니다.
 - 재생을 마친 뒤의 접속은 모두 닫힙니다. 열지 않은 자리는 15초 뒤에 끊김이 됩니다. 여러 자리를 쓰면 곧이어 모두 엽니다.

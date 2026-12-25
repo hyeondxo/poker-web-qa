@@ -169,3 +169,17 @@ test('밀려난 탭은 안내를 보이고 스스로 다시 접속하지 않으�
   expect(socket().sent).toEqual([{ type: 'hello', token: 'secret' }]);
   vi.useRealTimers();
 });
+
+test('서버에 정한 주소가 있으면 초대 주소와 QR이 그 주소다', async () => {
+  vi.stubGlobal('fetch', respond(200, { testMode: false, publicUrl: 'http://192.168.0.10:8080' }));
+  const socket = fakeSocket();
+  window.history.replaceState(null, '', '/t/ABC234#secret');
+  render(<App />);
+  socket().receive(lobbyState());
+
+  await waitFor(() => {
+    expect(screen.getByTestId<HTMLInputElement>('invite-url').value).toBe(
+      'http://192.168.0.10:8080/t/ABC234',
+    );
+  });
+});

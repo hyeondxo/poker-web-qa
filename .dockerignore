@@ -1,0 +1,13 @@
+# 이미지를 만드는 데 필요한 것만 보낸다.
+*
+!.sbtopts
+!build.sbt
+!project/
+!engine/
+!scenario/
+!server/
+!web/
+**/target/
+project/project/
+web/node_modules/
+web/dist/

@@ -1,11 +1,29 @@
-# 개발용 Cassandra. `docker compose up -d`로 켜고 `docker compose down`으로 끈다.
-# 데이터는 볼륨에 남는다. 지우려면 `docker compose down -v`.
+# 게임 전체. `docker compose up -d --wait`로 켜고 http://localhost:8080 을 연다. `docker compose down`으로 끈다.
+# 판과 기록은 볼륨에 남는다. 지우려면 `docker compose down -v`.
+# 바깥에 여는 포트는 게임 주소 하나다. Cassandra는 열지 않는다. 서버를 sbt로 켜는 개발에는 compose.dev.yaml을 쓴다.
 name: poker-web-qa
 services:
+  app:
+    build: .
+    image: poker-web-qa:local
+    ports:
+      - "${POKER_PORT:-8080}:8080"
+    environment:
+      POKER_CASSANDRA: cassandra:9042
+      # 노트북의 Wi-Fi 주소(예: 192.168.0.10)를 넣으면 초대 링크와 QR이 그 주소가 된다. 비우면 연 주소(localhost)다.
+      POKER_PUBLIC_HOST: ${POKER_PUBLIC_HOST:-}
+      POKER_PUBLIC_PORT: ${POKER_PORT:-8080}
+      POKER_HAND_PAUSE_MS: ${POKER_HAND_PAUSE_MS:-4000}
+      POKER_BOT_DELAY_MS: ${POKER_BOT_DELAY_MS:-1000-2000}
+      # server/test-mode.conf를 넣으면 테스트 모드다. 기본은 꺼짐.
+      POKER_TEST_CONFIG: ${POKER_TEST_CONFIG:-}
+    mem_limit: 768m
+    depends_on:
+      cassandra:
+        condition: service_healthy
+
   cassandra:
     image: cassandra:5.0.9
-    ports:
-      - "127.0.0.1:9042:9042"
     environment:
       MAX_HEAP_SIZE: 768M
       HEAP_NEWSIZE: 192M

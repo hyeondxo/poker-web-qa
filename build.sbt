@@ -48,6 +48,9 @@ lazy val scenario = (project in file("scenario"))
     Compile / run / outputStrategy := Some(StdoutOutput)
   )
 
+// Docker 이미지에 넣을 jar(프로젝트와 라이브러리)를 target/docker-libs에 모은다.
+val dockerLibs = taskKey[Unit]("실행에 필요한 jar를 한 폴더에 모은다")
+
 lazy val server = (project in file("server"))
   .dependsOn(engine, scenario)
   .settings(
@@ -68,6 +71,15 @@ lazy val server = (project in file("server"))
     Compile / run / fork := true,
     // 명령이 읽고 쓰는 파일의 경로는 저장소 맨 위를 기준으로 한다.
     Compile / run / baseDirectory := (ThisBuild / baseDirectory).value,
+    dockerLibs := Def.uncached {
+      val converter = fileConverter.value
+      val target = (ThisBuild / baseDirectory).value / "target" / "docker-libs"
+      IO.delete(target)
+      (Runtime / fullClasspathAsJars).value.foreach { entry =>
+        val jar = converter.toPath(entry.data).toFile
+        IO.copyFile(jar, target / jar.getName)
+      }
+    },
     // 실행할 수 있는 main이 둘이라 `server/run`은 서버를 켠다.
     Compile / run / mainClass := Some("poker.server.runServer")
   )

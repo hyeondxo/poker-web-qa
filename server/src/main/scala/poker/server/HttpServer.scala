@@ -1,5 +1,6 @@
 package poker.server
 
+import java.io.File
 import java.util.concurrent.{CompletionException, TimeoutException}
 import scala.concurrent.{blocking, Future}
 import scala.concurrent.duration.*
@@ -15,13 +16,25 @@ import org.apache.pekko.http.scaladsl.server.{ExceptionHandler, Route}
 
 object HttpServer:
 
+  /** 화면까지 이 서버가 내는 실행(Docker)의 설정
+    *
+    * @param webDir
+    *   빌드한 화면의 폴더. 없으면 화면을 내지 않는다(개발 중에는 Vite가 낸다).
+    * @param publicUrl
+    *   초대 링크와 QR에 쓸 주소. 없으면 화면이 연 주소를 쓴다.
+    */
+  final case class Site(webDir: Option[File] = None, publicUrl: Option[String] = None)
+
   /** @param test
     *   테스트 모드면 시나리오를 재생하는 곳. 없으면 `/api/test` 아래의 주소는 모두 404다.
     */
-  def route(rooms: RoomService, test: Option[TestBench] = None)(using ActorSystem[?]): Route =
+  def route(rooms: RoomService, test: Option[TestBench] = None, site: Site = Site())(using
+      ActorSystem[?]
+  ): Route =
     concat(
       path("health")(get(complete("OK"))),
-      path("api" / "config")(get(ok(ujson.Obj("testMode" -> test.isDefined)))),
+      path("api" / "config")(get(ok(configJson(test.isDefined, site)))),
+      site.webDir.fold[Route](reject)(screen),
       test.fold[Route](reject)(bench => pathPrefix("api" / "test")(testApi(rooms, bench))),
       path("ws" / "rooms" / Segment)(code => GameSocket.route(rooms, code)),
       pathPrefix("api" / "rooms")(handleExceptions(unknownResult)(api(rooms)))
@@ -42,12 +55,34 @@ object HttpServer:
       case wrapped: CompletionException             => noAnswer(wrapped.getCause)
       case _                                        => false
 
-  def start(host: String, port: Int, rooms: RoomService, test: Option[TestBench] = None)(using
-      system: ActorSystem[?]
-  ): Future[ServerBinding] =
+  private def configJson(testMode: Boolean, site: Site): ujson.Value =
+    ujson.Obj(
+      "testMode" -> testMode,
+      "publicUrl" -> site.publicUrl.fold[ujson.Value](ujson.Null)(ujson.Str(_))
+    )
+
+  /** 화면의 주소(`/`, `/t/<코드>`)에는 index.html을, `/assets` 아래에는 파일을 준다. `/api`와 `/ws`의 없는 주소는 그대로 404다.
+    */
+  private def screen(dir: File): Route =
+    val index = File(dir, "index.html")
+    get(
+      concat(
+        pathSingleSlash(getFromFile(index)),
+        path("t" / Segment)(_ => getFromFile(index)),
+        pathPrefix("assets")(getFromDirectory(File(dir, "assets").getPath))
+      )
+    )
+
+  def start(
+      host: String,
+      port: Int,
+      rooms: RoomService,
+      test: Option[TestBench] = None,
+      site: Site = Site()
+  )(using system: ActorSystem[?]): Future[ServerBinding] =
     Http()
       .newServerAt(host, port)
-      .bind(route(rooms, test))
+      .bind(route(rooms, test, site))
       .map { binding =>
         test.foreach(_.port = binding.localAddress.getPort)
         binding
