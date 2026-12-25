@@ -103,3 +103,13 @@ test('신호가 끊긴 사람의 자리에만 "끊김"이 있다', () => {
   expect(screen.getByTestId('seat-offline-2').textContent).toBe('끊김');
   expect(screen.queryByTestId('seat-offline-1')).toBeNull();
 });
+
+test('행동 기록 창은 접힌 채로 시작하고 눌러 펼친다', () => {
+  draw(playingState());
+  const toggle = screen.getByTestId('action-log-toggle');
+
+  expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  expect(screen.getByTestId('action-log').classList.contains('open')).toBe(true);
+});
