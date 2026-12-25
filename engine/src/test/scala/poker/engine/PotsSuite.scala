@@ -26,3 +26,17 @@ class PotsSuite extends munit.FunSuite:
       Pots.build(committed.updated(4, 700), folded = Set(4)),
       Vector(Pot(2000, Vector(1, 2, 3)), Pot(1600, Vector(2, 3)))
     )
+
+  test("라운드 도중의 팟은 올인한 사람의 금액에서만 나눈다"):
+    assertEquals(
+      Pots.inProgress(Map(2 -> 50, 3 -> 100, 4 -> 1000), folded = Set.empty, allIn = Set(4)),
+      Vector(Pot(1150, Vector(2, 3, 4)))
+    )
+
+  test("모두 맞춘 뒤의 라운드 도중 팟은 나눠 줄 팟과 같다"):
+    // R13의 예시: D가 700을 내고 폴드, A 올인 500, B 올인 1,200, C 콜 1,200
+    val committed = Map(1 -> 500, 2 -> 1200, 3 -> 1200, 4 -> 700)
+    assertEquals(
+      Pots.inProgress(committed, folded = Set(4), allIn = Set(1, 2)),
+      Pots.build(committed, folded = Set(4))
+    )

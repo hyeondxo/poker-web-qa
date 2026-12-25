@@ -21,6 +21,24 @@ object Pots:
         Option.when(top > second)(Refund(seat, top - second))
       case _ => None
 
+  /** 라운드 도중에 화면에 보여 줄 팟(R13). 층은 올인한 사람이 낸 금액에서만 나눈다. 칩을 낸, 올인하지 않은 사람은 아직 맞출 수 있으므로 모든 층의 대상이다.
+    * 가져갈 수 있는 사람이 같은 팟은 합친다. 콜되지 않은 금액은 빼지 않는다. 칩 분배에는 쓰지 않는다([[build]]를 쓴다).
+    */
+  def inProgress(committed: Map[Int, Int], folded: Set[Int], allIn: Set[Int]): Vector[Pot] =
+    val live = committed.filter((seat, paid) => !folded(seat) && paid > 0)
+    val (capped, open) = live.partition((seat, _) => allIn(seat))
+    val caps = capped.values.toVector.distinct.sorted
+    val highest = committed.values.maxOption.getOrElse(0)
+    val tops = if highest > caps.lastOption.getOrElse(0) then caps :+ highest else caps
+    tops.zip(0 +: tops).foldLeft(Vector.empty[Pot]) { case (pots, (top, bottom)) =>
+      val amount = committed.values.map(paid => paid.min(top) - paid.min(bottom)).sum
+      val eligible = (open.keys ++ capped.filter(_._2 >= top).keys).toVector.sorted
+      pots.lastOption match
+        case Some(last) if eligible.isEmpty || eligible == last.eligible =>
+          pots.init :+ last.copy(amount = last.amount + amount)
+        case _ => pots :+ Pot(amount, eligible)
+    }
+
   /** 메인팟부터 차례로 놓은 팟(R13). 콜되지 않은 금액은 먼저 빼고 넘긴다.
     *
     * 층은 폴드하지 않은 사람이 낸 금액으로 나눈다. 폴드한 사람의 칩은 낸 만큼 아래층부터 채우고, 가장 높은 층을 넘는 것이 있으면 마지막 팟에 넣어 칩의 합을 지킨다.

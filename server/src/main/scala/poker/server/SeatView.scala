@@ -97,10 +97,10 @@ object SeatView:
     val committed = hand.committed.values.sum
     val toAct = Betting.toAct(game)
     // 올인이 있을 때만 사이드팟을 나눠 보여 준다. 나누는 계산은 엔진의 것을 쓴다.
-    val allIn = hand.contenders.exists(game.stacks(_) == 0)
+    val allIn = hand.contenders.filter(game.stacks(_) == 0).toSet
     val pots =
-      if hand.over || !allIn then Vector.empty
-      else Pots.build(hand.committed, hand.folded)
+      if hand.over || allIn.isEmpty then Vector.empty
+      else Pots.inProgress(hand.committed, hand.folded, allIn)
     ujson.Obj(
       "number" -> hand.number,
       "turn" -> room.turnNumber,
