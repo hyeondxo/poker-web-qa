@@ -29,8 +29,27 @@ class SiteSuite extends munit.FunSuite:
         ujson.read(server.get("/api/config")._2)("publicUrl").str,
         "http://192.168.0.10:8080"
       )
-      for path <- Seq("/api/test", "/api/test/scenarios", "/api/nothing", "/assets/../index.html")
-      do assertEquals(server.get(path)._1, 404, path)
+      assertEquals(server.get("/assets/../index.html")._1, 404)
+      // 없는 주소는 어떤 방법으로 불러도 404다(Issue 50).
+      val methods = Seq("GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
+      val missing = Seq(
+        "/api",
+        "/api/test",
+        "/api/test/scenarios",
+        "/api/test/scenarios?stopAt=start",
+        "/api/nothing",
+        "/api/rooms/ABC234/nothing"
+      )
+      val answers =
+        for
+          method <- methods
+          path <- missing
+        yield (method, path, server.status(method, path))
+      assertEquals(answers.filter(_._3 != 404), Seq.empty)
+      // 있는 주소에 틀린 방법을 쓰면 405다.
+      for (method, path) <- Seq("POST" -> "/", "POST" -> "/t/ABC234", "POST" -> "/api/config")
+      do assertEquals(server.status(method, path), 405, path)
+      assertEquals(server.status("DELETE", "/api/rooms/ABC234"), 405)
     finally
       system.terminate()
       Await.result(system.whenTerminated, 10.seconds): Unit
