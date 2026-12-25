@@ -78,6 +78,22 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `GET /api/rooms/{code}/hands` | `hands`: `hand`, `level`, `button`, `smallBlind`, `bigBlind`, `board`, `startingStacks`, `stacks`, `bots`, `winners`, `refunds` |
 | `GET /api/rooms/{code}/hands/{번호}/actions` | `actions`: `seq`, `seat`, `bot`, `street`, `action`, `amount`(그 라운드에 낸 총액), `paid`, `auto`(서버가 대신한 행동이면 `timeout`·`away`, 아니면 `null`) |
 
+## 저장된 핸드를 시나리오 파일로 뽑기
+
+저장한 이벤트에서 [시나리오 형식](../docs/scenario-format.md)의 파일을 만듭니다. Cassandra만 켜져 있으면 되고 서버는 꺼져 있어도 됩니다. 저장소 맨 위에서 실행하고, 파일 경로도 저장소 맨 위를 기준으로 읽습니다.
+
+```bash
+sbt "server/runMain poker.server.exportScenario ABC234 hand.json"    # 끝난 핸드 전부
+sbt "server/runMain poker.server.exportScenario ABC234 3 hand.json"  # 1번부터 3번 핸드까지
+sbt "scenario/run hand.json record.json"                             # 엔진에서 재생
+```
+
+- 언제나 **첫 핸드부터** 담습니다. 둘째 핸드부터의 버튼과 블라인드는 앞 핸드에서 정해지고, 형식은 중간 핸드의 죽은 버튼을 적지 못합니다. 결함 보고에는 문제가 난 핸드 번호까지 뽑아 붙입니다.
+- 진행 중인 핸드는 번호를 적어야 담고, 그때까지의 행동만 들어갑니다.
+- 시간 초과와 자리 비움으로 서버가 대신한 행동은 보통의 `action`으로 적습니다. `advance`는 핸드 사이에만 넣어 레벨이 같게 바뀌게 합니다. 핸드 안의 시간, 접속, 탭은 옮기지 않습니다.
+- **파일에는 덱(모든 손패와 보드)이 들어 있습니다.** 진행 중인 판의 파일은 같이 하는 사람에게 보이지 않게 합니다. 끝난 핸드만 뽑아도 덱의 순서는 그 핸드의 것입니다.
+- 출력 파일을 빼면 시나리오를 화면에 씁니다. 로그는 표준 오류로 갑니다.
+
 ## 실시간 연결 (WebSocket)
 
 주소는 `ws://<서버>/ws/rooms/{code}`입니다. 토큰은 주소에 넣지 않고 첫 메시지로 보냅니다. 메시지는 JSON 글자 메시지이고 한 메시지는 2KB까지입니다. 서버는 15초마다 ping을 보냅니다.

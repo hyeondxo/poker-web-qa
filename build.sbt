@@ -49,7 +49,7 @@ lazy val scenario = (project in file("scenario"))
   )
 
 lazy val server = (project in file("server"))
-  .dependsOn(engine)
+  .dependsOn(engine, scenario % Test)
   .settings(
     name := "poker-server",
     libraryDependencies ++= Seq(
@@ -65,5 +65,9 @@ lazy val server = (project in file("server"))
       "org.apache.pekko" %% "pekko-persistence-testkit" % pekkoVersion % Test,
       munit
     ),
-    Compile / run / fork := true
+    Compile / run / fork := true,
+    // 명령이 읽고 쓰는 파일의 경로는 저장소 맨 위를 기준으로 한다.
+    Compile / run / baseDirectory := (ThisBuild / baseDirectory).value,
+    // 실행할 수 있는 main이 둘이라 `server/run`은 서버를 켠다.
+    Compile / run / mainClass := Some("poker.server.runServer")
   )
