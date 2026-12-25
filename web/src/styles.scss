@@ -304,6 +304,8 @@ button.primary {
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
+  // 팟이 많아도 양옆의 베팅 금액에 닿지 않게 줄을 바꾼다.
+  max-width: 330px;
   font-size: 0.8rem;
 }
 
@@ -405,7 +407,7 @@ button.primary {
   // 테이블 가운데 쪽
   .chip-bet {
     top: calc(50% + var(--in-y) * 72px - 10px);
-    left: calc(50% + var(--in-x) * 96px);
+    left: calc(50% + var(--in-x) * 104px);
     transform: translateX(-50%);
     padding: 1px 8px;
     background: #000;
@@ -839,10 +841,37 @@ button.primary {
       left: calc(50% + var(--side) * 54px - 11px);
     }
 
+    // 가운데 쪽에는 남는 자리가 없어 이름표와 카드를 덮으므로 자리 아래에 둔다. 내 자리는 카드 위에 둔다.
     .chip-bet {
-      top: calc(50% + var(--in-y) * 62px - 10px);
-      left: calc(50% + var(--in-x) * 40px);
+      top: calc(100% + 1px);
+      left: 50%;
     }
+
+    &.me .chip-bet {
+      top: calc(50% - 72px);
+    }
+  }
+
+  // 좌우 자리 사이에 들어가게 팟을 한 줄에 하나씩 쌓는다.
+  .pots {
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1px;
+    font-size: 0.65rem;
+
+    span {
+      padding: 0 6px;
+      line-height: 14px;
+    }
+  }
+
+  .pot {
+    line-height: 16px;
+  }
+
+  .oval {
+    gap: 4px;
   }
 
   .bottom {
