@@ -1,6 +1,7 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import { sendCommand, type LobbyCommand } from './api';
+import { useServerConfig } from './config';
 import { navigate } from './route';
 import type { GameState } from './types';
 
@@ -10,8 +11,9 @@ export function Lobby({ state, token }: { state: GameState; token: string }) {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
   const host = state.host === state.you;
-  // 토큰이 없는 주소. 받은 사람은 자기 닉네임으로 새 자리에 앉는다.
-  const invite = `${window.location.origin}/t/${state.code}`;
+  const config = useServerConfig();
+  // 토큰이 없는 주소. 받은 사람은 자기 닉네임으로 새 자리에 앉는다. 서버에 정한 주소가 있으면 그것을 쓴다.
+  const invite = `${config?.publicUrl ?? window.location.origin}/t/${state.code}`;
 
   const run = (command: LobbyCommand, then?: () => void) => {
     setError(null);

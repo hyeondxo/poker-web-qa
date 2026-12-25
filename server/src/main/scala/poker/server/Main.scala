@@ -12,9 +12,11 @@ import org.apache.pekko.actor.typed.scaladsl.AskPattern.*
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.util.Timeout
 
-/** 서버를 켠다. 저장에는 Cassandra가 필요하다(`docker compose up -d`). 포트는 `POKER_PORT`(기본 8080), 핸드 사이의 시간은
-  * `POKER_HAND_PAUSE_MS`(기본 4000), 봇의 지연은 `POKER_BOT_DELAY_MS`(기본 1000-2000)로 바꾼다. 테스트 모드는
-  * `POKER_TEST_CONFIG=server/test-mode.conf`로 켠다. 켜지 못하면 종료 코드 1로 끝난다.
+/** 서버를 켠다. 저장에는 Cassandra가 필요하다(개발에는 `docker compose -f compose.dev.yaml up -d --wait`). 포트는
+  * `POKER_PORT`(기본 8080), 핸드 사이의 시간은 `POKER_HAND_PAUSE_MS`(기본 4000), 봇의 지연은 `POKER_BOT_DELAY_MS`(기본
+  * 1000-2000)로 바꾼다. 테스트 모드는 `POKER_TEST_CONFIG=server/test-mode.conf`로 켠다. 켜지 못하면 종료 코드 1로 끝난다. 듣는
+  * 주소(`POKER_HOST`, 기본 127.0.0.1), 화면의 폴더(`POKER_WEB_DIR`), 초대 링크의 주소(`POKER_PUBLIC_HOST`,
+  * `POKER_PUBLIC_PORT`)는 Docker 실행이 쓴다.
   */
 @main def runServer(): Unit =
   val port = sys.env.get("POKER_PORT").fold(8080)(_.toInt)
@@ -24,8 +26,14 @@ import org.apache.pekko.util.Timeout
     val parts = text.split('-').map(_.toLong)
     (parts.head, parts.last)
   }
+  val host = setting("POKER_HOST").getOrElse("127.0.0.1")
+  val publicPort = setting("POKER_PUBLIC_PORT").fold(port)(_.toInt)
+  val site = HttpServer.Site(
+    webDir = setting("POKER_WEB_DIR").map(File(_)),
+    publicUrl = setting("POKER_PUBLIC_HOST").map(name => s"http://$name:$publicPort")
+  )
   val dice = Dice()
-  val config = loadConfig(sys.env.get("POKER_TEST_CONFIG").filter(_.nonEmpty))
+  val config = loadConfig(setting("POKER_TEST_CONFIG"))
   val testMode = config.getBoolean("poker.test-mode")
 
   val guardian: Behavior[Rooms.Command] = Behaviors.setup: context =>
@@ -42,7 +50,7 @@ import org.apache.pekko.util.Timeout
     ).flatMap(_ =>
       Try(
         Await.result(
-          HttpServer.start("127.0.0.1", port, service, bench)(using context.system),
+          HttpServer.start(host, port, service, bench, site)(using context.system),
           10.seconds
         )
       )
@@ -58,6 +66,10 @@ import org.apache.pekko.util.Timeout
       Behaviors.same
 
   ActorSystem(guardian, "poker-server", config): Unit
+
+/** 빈 값은 없는 것으로 본다. Docker는 정하지 않은 값을 빈 글로 넘긴다. */
+private def setting(name: String): Option[String] =
+  sys.env.get(name).map(_.trim).filter(_.nonEmpty)
 
 /** 기본 설정. 테스트 설정 파일을 주면 그 값이 먼저다. 파일이 없으면 켜지 않는다. */
 private def loadConfig(testConfig: Option[String]): Config =
