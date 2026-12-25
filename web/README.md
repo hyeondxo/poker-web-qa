@@ -34,6 +34,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `invite-qr`, `invite-url`, `copy-invite`, `copy-result` | 초대 QR 코드, 직접 복사할 주소, 복사 버튼, 복사 결과 |
 | `start-button`, `leave-button` | 시작(방장), 나가기(시작 전) |
 | `offline`, `fatal-error` | 서버에 다시 접속하는 중, 이 링크를 쓸 수 없음 |
+| `replaced`, `reopen-here` | 같은 자리를 다른 탭에서 열어 물러난 화면, "이 탭에서 이어 하기"(누르면 새로 연 탭이 됨) |
 
 테이블:
 
@@ -49,6 +50,9 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `seat-cards-<자리>` | 손패 두 장. 안의 카드마다 `data-card`(뒷면은 없음). 폴드했거나 받지 않았으면 요소가 없음 |
 | `seat-status-<자리>` | `폴드`, `올인`, `자리 비움`, 탈락한 자리의 `N위` 또는 `탈락`. 해당 없으면 요소가 없음 |
 | `seat-bet-<자리>` | 이번 라운드에 낸 금액. 0이면 요소가 없음 |
+| `seat-offline-<자리>` | `끊김`. 신호가 끊긴 사람의 자리에만 있음 |
+| `table-leave` | "나가기". 누르면 자리 비움이 되고 첫 화면으로 감 |
+| `paused`, `aborted` | 접속한 사람이 없어 멈춤(구경하는 사람에게 보임), 중단됨(`new-tournament`가 함께 있음) |
 | `seat-won-<자리>` | 끝난 핸드에서 받은 금액(`+금액`) |
 | `dealer-button` | 딜러 버튼. `data-seat`는 자리 번호 |
 | `finished`, `new-tournament` | 토너먼트가 끝남(우승자), 첫 화면으로 |

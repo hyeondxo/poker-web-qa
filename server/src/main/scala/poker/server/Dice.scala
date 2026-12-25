@@ -7,7 +7,7 @@ import java.util.HexFormat
 import poker.engine.{Card, Deck}
 
 /** 서버가 정하는 무작위 값. 덱, 첫 버튼, 자리 토큰, 방 코드는 모두 `SecureRandom`으로 만든다. */
-final class Dice(random: SecureRandom = SecureRandom()):
+class Dice(random: SecureRandom = SecureRandom()):
   /** 헷갈리는 글자(0, O, 1, I)를 뺀 방 코드의 글자 */
   private val Alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 

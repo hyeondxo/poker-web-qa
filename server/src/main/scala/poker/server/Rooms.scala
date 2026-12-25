@@ -10,23 +10,60 @@ import org.apache.pekko.util.Timeout
 
 import poker.engine.Action
 
-/** 방 코드마다 액터 하나를 두고 그리로 보낸다. */
+/** 방 코드마다 액터 하나를 두고 그리로 보낸다. 할 일이 없는 방의 액터는 끄고, 다음 요청이 오면 저장된 기록으로 다시 켠다. */
 object Rooms:
-  final case class Deliver(code: String, message: TournamentActor.Msg)
+  sealed trait Command
+  final case class Deliver(code: String, message: TournamentActor.Msg) extends Command
 
-  def apply(room: String => Behavior[TournamentActor.Msg]): Behavior[Deliver] =
+  /** 방의 액터가 할 일이 없다고 알림 */
+  final case class Passivate(code: String, room: ActorRef[TournamentActor.Msg]) extends Command
+  private final case class Stopped(code: String) extends Command
+
+  def apply(
+      room: (String, ActorRef[TournamentActor.Msg] => Unit) => Behavior[TournamentActor.Msg]
+  ): Behavior[Command] =
     Behaviors.setup: context =>
-      Behaviors.receiveMessage: deliver =>
-        val name = s"room-${deliver.code}"
-        val child = context
-          .child(name)
-          .map(_.asInstanceOf[ActorRef[TournamentActor.Msg]])
-          .getOrElse(context.spawn(room(deliver.code), name))
-        child ! deliver.message
-        Behaviors.same
+      var rooms = Map.empty[String, ActorRef[TournamentActor.Msg]]
+      // 끄는 중인 방으로 온 메시지. 다 꺼진 뒤에 새 액터로 보낸다.
+      var waiting = Map.empty[String, Vector[TournamentActor.Msg]]
+      var spawned = 0
+
+      def send(code: String, message: TournamentActor.Msg): Unit =
+        waiting.get(code) match
+          case Some(queued) => waiting = waiting.updated(code, queued :+ message)
+          case None         =>
+            val child = rooms.getOrElse(
+              code, {
+                spawned += 1
+                val idle =
+                  (self: ActorRef[TournamentActor.Msg]) => context.self ! Passivate(code, self)
+                val made = context.spawn(room(code, idle), s"room-$code-$spawned")
+                rooms = rooms.updated(code, made)
+                made
+              }
+            )
+            child ! message
+
+      Behaviors.receiveMessage:
+        case Deliver(code, message) =>
+          send(code, message)
+          Behaviors.same
+        case Passivate(code, idle) =>
+          if rooms.get(code).contains(idle) then
+            rooms = rooms.removed(code)
+            waiting = waiting.updated(code, Vector.empty)
+            context.watchWith(idle, Stopped(code))
+            // 앞서 보낸 메시지를 모두 처리한 뒤에 멈춘다.
+            idle ! TournamentActor.Msg.Stop
+          Behaviors.same
+        case Stopped(code) =>
+          val queued = waiting.getOrElse(code, Vector.empty)
+          waiting = waiting.removed(code)
+          queued.foreach(send(code, _))
+          Behaviors.same
 
 /** 바깥(HTTP, WebSocket)에서 방에 묻는 곳 */
-final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice, handLog: HandLog)(using
+final class RoomService(rooms: ActorRef[Rooms.Command], dice: Dice, handLog: HandLog)(using
     system: ActorSystem[?]
 ):
   import TournamentActor.Msg
@@ -58,9 +95,21 @@ final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice, handLog: Han
       token: String,
       hand: Int,
       turn: Int,
-      action: Action
+      action: Action,
+      screen: ActorRef[String]
   ): Future[Either[RoomError, Unit]] =
-    existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _)))
+    existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _, Some(screen))))
+
+  def leave(
+      code: String,
+      token: String,
+      screen: ActorRef[String]
+  ): Future[Either[RoomError, Unit]] =
+    existing(code)(c => ask(c, Msg.Leave(token, Some(screen), _)))
+
+  /** 화면에서 신호가 옴(ON05). 답은 없다. */
+  def signal(code: String, screen: ActorRef[String]): Unit =
+    rooms ! Rooms.Deliver(code.toUpperCase(java.util.Locale.ROOT), Msg.Signal(screen))
 
   def comeBack(code: String, token: String): Future[Either[RoomError, Unit]] =
     existing(code)(c => ask(c, Msg.Return(token, _)))
@@ -68,9 +117,10 @@ final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice, handLog: Han
   def subscribe(
       code: String,
       token: String,
-      screen: ActorRef[String]
+      screen: ActorRef[String],
+      order: Option[Long]
   ): Future[Either[RoomError, Int]] =
-    existing(code)(c => ask(c, Msg.Subscribe(token, screen, _)))
+    existing(code)(c => ask(c, Msg.Subscribe(token, screen, _, order)))
 
   /** 핸드 목록. 없는 방이면 빈 목록이다. */
   def hands(code: String): Future[Vector[ujson.Value]] =

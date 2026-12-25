@@ -53,6 +53,7 @@ export function lobbyState(extra: Partial<GameState> = {}): GameState {
     folded: false,
     cards: null,
     away: false,
+    connected: bot ? null : true,
     extraMs: bot ? null : 60000,
   });
   return {
@@ -62,6 +63,8 @@ export function lobbyState(extra: Partial<GameState> = {}): GameState {
     started: false,
     finished: false,
     host: 1,
+    paused: false,
+    aborted: false,
     levelMinutes: 3,
     seats: [seat(1, '하나', false), seat(2, '봇1', true)],
     ranks: {},
@@ -83,6 +86,7 @@ export function playingState(hand: Partial<Hand> = {}): GameState {
     folded: false,
     cards,
     away: false,
+    connected: number === 1 ? true : null,
     extraMs: number === 1 ? 60_000 : null,
   });
   return lobbyState({

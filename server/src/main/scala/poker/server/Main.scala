@@ -24,9 +24,9 @@ import org.apache.pekko.util.Timeout
   }
   val dice = Dice()
 
-  val guardian: Behavior[Rooms.Deliver] = Behaviors.setup: context =>
+  val guardian: Behavior[Rooms.Command] = Behaviors.setup: context =>
     val env = Env(dice, CassandraHandLog(context.system), pause, botDelay)
-    val rooms = context.spawn(Rooms(code => TournamentActor(code, env)), "rooms")
+    val rooms = context.spawn(Rooms(TournamentActor(_, env, _)), "rooms")
     val service = RoomService(rooms, dice, env.handLog)(using context.system)
     val warmup = context.spawn(Warmup(), "warmup")
     Try(

@@ -23,6 +23,8 @@ export interface Seat {
   folded: boolean;
   cards: string[] | null;
   away: boolean;
+  /** 신호가 오는지. 봇은 null */
+  connected: boolean | null;
   /** 남은 추가 시간. 봇은 null */
   extraMs: number | null;
 }
@@ -84,6 +86,8 @@ export interface GameState {
   started: boolean;
   finished: boolean;
   host: number | null;
+  paused: boolean;
+  aborted: boolean;
   levelMinutes: number;
   seats: Seat[];
   ranks: Partial<Record<string, number>>;
@@ -93,5 +97,8 @@ export interface GameState {
 
 export type ServerMessage =
   | GameState
+  | { type: 'welcome'; order: number }
+  | { type: 'ping' }
+  | { type: 'replaced' }
   | { type: 'rejected'; reason: string; hand?: number; turn?: number }
   | { type: 'error'; reason: string };

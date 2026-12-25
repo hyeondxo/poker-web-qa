@@ -233,7 +233,7 @@ export function ActionBar({ state, receivedAt, rejection, send }: Actions & { st
           {errorText(rejection.reason)}
         </p>
       )}
-      {state.seats.some((s) => s.seat === state.you && s.away) && !state.finished && (
+      {state.seats.some((s) => s.seat === state.you && s.away) && !state.finished && !state.aborted && (
         <div className="away">
           <p>자리 비움입니다. 차례가 오면 바로 체크하거나 폴드합니다.</p>
           <button

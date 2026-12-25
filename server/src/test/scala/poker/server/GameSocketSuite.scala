@@ -26,16 +26,28 @@ final class Screen(port: Int, code: String, token: String):
     )
     .join()
 
+  /** 서버가 이 탭에 준 번호 */
+  var order: Option[Long] = None
+
   send(ujson.Obj("type" -> "hello", "token" -> token))
 
   def send(message: ujson.Value): Unit =
     socket.sendText(ujson.write(message), true).join(): Unit
 
+  /** 다음 메시지. 탭 번호와 신호는 따로 처리하고 건너뛴다. */
   def next(): ujson.Value =
     val text = inbox.poll(5, TimeUnit.SECONDS)
     assert(text != null, "메시지가 오지 않습니다")
     received :+= text
-    ujson.read(text)
+    val message = ujson.read(text)
+    message("type").str match
+      case "welcome" =>
+        order = Some(message("order").num.toLong)
+        next()
+      case "ping" =>
+        send(ujson.Obj("type" -> "pong"))
+        next()
+      case _ => message
 
   def until(done: ujson.Value => Boolean): ujson.Value =
     var message = next()
@@ -94,7 +106,7 @@ class GameSocketSuite extends munit.FunSuite:
 
       for (seat, screen) <- screens do
         val other = 3 - seat
-        for text <- screen.received do
+        for text <- screen.received if ujson.read(text)("type").str == "state" do
           val message = ujson.read(text)
           assert(!text.contains("deck") && !text.contains("tokenHash"), text)
           assert(!tokens.values.exists(text.contains), "토큰이 메시지에 있음")
@@ -144,3 +156,18 @@ class GameSocketSuite extends munit.FunSuite:
       val wrong = Screen(server.port, code, "0" * 32).next()
       assertEquals(wrong("type").str, "error")
       assertEquals(wrong("reason").str, "INVALID_TOKEN")
+
+  test("ON08 같은 자리를 두 번 열면 앞 연결에 replaced가 가고, 앞 연결의 행동은 거절한다"):
+    TestServer.using: server =>
+      val (code, tokens) = start(server)
+      val probe = Screen(server.port, code, tokens(1))
+      val actor = probe.next()("hand")("toAct").num.toInt
+      val first = if actor == 1 then probe else Screen(server.port, code, tokens(actor))
+      val state = if actor == 1 then Screen(server.port, code, tokens(2)).next() else first.next()
+      val second = Screen(server.port, code, tokens(actor))
+      val current = second.next()
+      assertEquals(first.until(_("type").str == "replaced")("type").str, "replaced")
+      first.send(act(current, "call"))
+      assertEquals(first.until(_("type").str == "rejected")("reason").str, "REPLACED_TAB")
+      second.send(act(current, "call"))
+      assert(second.until(_("type").str == "state")("hand")("turn").num > state("hand")("turn").num)

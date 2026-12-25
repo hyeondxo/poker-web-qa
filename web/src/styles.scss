@@ -543,6 +543,25 @@ button.primary {
   }
 }
 
+.offline-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #7a2a2a;
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.quit {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
 .away {
   display: flex;
   align-items: center;

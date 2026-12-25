@@ -3,6 +3,7 @@ import { ActionBar, type Actions } from './ActionBar';
 import { CardFace } from './Card';
 import { chips, clock } from './format';
 import { SeatBox } from './SeatBox';
+import { navigate } from './route';
 import { seatPositions } from './seats';
 import type { GameState } from './types';
 
@@ -18,7 +19,8 @@ function LevelInfo({ state, receivedAt }: { state: GameState; receivedAt: number
   }, []);
   const { level } = state;
   if (!level) return null;
-  const elapsed = state.finished ? 0 : Math.max(0, now - receivedAt);
+  const stopped = state.finished || state.paused || state.aborted;
+  const elapsed = stopped ? 0 : Math.max(0, now - receivedAt);
   const alive = state.seats.filter((s) => state.ranks[String(s.seat)] === undefined).length;
   // 끝난 토너먼트는 1위도 순위가 있으므로 1명이 남은 것으로 센다.
   const left = state.finished ? 1 : alive;
@@ -66,6 +68,19 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
         {hand.number > 1 && (
           <span data-testid="previous-hand-number">이전 핸드 #{hand.number - 1}</span>
         )}
+        {!state.finished && !state.aborted && (
+          <button
+            type="button"
+            className="quit"
+            data-testid="table-leave"
+            onClick={() => {
+              send({ type: 'leave' });
+              navigate('/');
+            }}
+          >
+            나가기
+          </button>
+        )}
       </div>
       <LevelInfo state={state} receivedAt={receivedAt} />
 
@@ -93,6 +108,19 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
                 </span>
               ))}
             </span>
+          )}
+          {state.paused && (
+            <div className="finished" data-testid="paused">
+              <b>접속한 사람이 없어 멈췄습니다</b>
+            </div>
+          )}
+          {state.aborted && (
+            <div className="finished" data-testid="aborted">
+              <b>중단됨</b>
+              <a href="/" data-testid="new-tournament">
+                새 토너먼트
+              </a>
+            </div>
           )}
           {state.finished && champion && (
             <div className="finished" data-testid="finished">

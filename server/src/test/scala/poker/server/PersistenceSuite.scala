@@ -107,7 +107,10 @@ class PersistenceSuite extends munit.FunSuite:
         kit.stop(room)
         room = kit.spawn(TournamentActor("REPLAY", env))
         restarts += 1
-        assertEquals(state(room), current)
+        // 되살린 판은 접속한 사람이 없어 멈춘다(ON11). 그 밖에는 같다.
+        val restored = state(room)
+        assert(restored.pausedAt.isDefined || current.game.finished)
+        assertEquals(restored.copy(pausedAt = None), current.copy(pausedAt = None))
     assert(restarts > 3, restarts)
     val finished = current.handNumber - (if current.game.finished then 0 else 1)
     val hands = Await.result(handLog.hands("REPLAY"), 5.seconds)

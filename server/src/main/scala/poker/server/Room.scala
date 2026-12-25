@@ -37,6 +37,21 @@ enum RoomEvent:
   /** 자리 비움이 풀림 */
   case Returned(seat: Int)
 
+  /** 시작 뒤에 "나가기"를 눌러 자리 비움이 됨(ON10) */
+  case WentAway(seat: Int)
+
+  /** 접속한 사람이 없어 멈춤(ON11). `at`은 멈춘 때의 시각이다. */
+  case Paused(at: Long)
+
+  /** 사람이 돌아와 이어 감. 그 차례의 30초를 새로 센다. */
+  case Resumed
+
+  /** 멈춘 지 30분이 지나 순위 없이 끝남 */
+  case Aborted
+
+  /** 시작하지 않은 채 오래 비어 있던 방을 정리함 */
+  case Closed
+
 /** 방의 거절 이유. 이름이 곧 밖에 보내는 코드의 바탕이다. */
 enum RoomError(val code: String):
   case RoomNotFound extends RoomError("ROOM_NOT_FOUND")
@@ -53,6 +68,7 @@ enum RoomError(val code: String):
   case TooLate extends RoomError("TOO_LATE")
   case NotYourTurn extends RoomError("NOT_YOUR_TURN")
   case IllegalAction extends RoomError("ILLEGAL_ACTION")
+  case ReplacedTab extends RoomError("REPLACED_TAB")
   case InsufficientChips extends RoomError("INSUFFICIENT_CHIPS")
   case BelowMinimum extends RoomError("BELOW_MINIMUM")
 
@@ -74,6 +90,12 @@ enum RoomError(val code: String):
   *   자리 비움인 자리
   * @param autoActions
   *   이 핸드에서 서버가 대신한 행동의 차례 번호와 이유(`timeout`, `away`)
+  * @param pausedAt
+  *   멈춰 있으면 멈춘 때
+  * @param aborted
+  *   중단됨으로 끝났는지
+  * @param closed
+  *   시작하지 않고 정리된 방인지
   */
 final case class Room(
     levelDurationSec: Int,
@@ -86,14 +108,27 @@ final case class Room(
     extraSpentMillis: Map[Int, Long] = Map.empty,
     timeouts: Map[Int, Int] = Map.empty,
     away: Set[Int] = Set.empty,
-    autoActions: Map[Int, String] = Map.empty
+    autoActions: Map[Int, String] = Map.empty,
+    pausedAt: Option[Long] = None,
+    aborted: Boolean = false,
+    closed: Boolean = false
 ):
   def extraMillis(seat: Int): Long =
     (Room.ExtraMillis - extraSpentMillis.getOrElse(seat, 0L)).max(0)
 
+  /** 게임이 움직일 수 있는 상태에서 차례인 자리. 멈췄거나 중단됐으면 없다. */
+  def toAct: Option[Int] = Betting.toAct(game).filter(_ => running)
+
   /** 지금 차례의 사람(봇 아님) */
-  def humanToAct: Option[Int] = Betting.toAct(game).filter(seats.get(_).exists(!_.bot))
-  def created: Boolean = levelDurationSec > 0
+  def humanToAct: Option[Int] = toAct.filter(seats.get(_).exists(!_.bot))
+
+  /** 시작해서 끝나지도 멈추지도 않은 판 */
+  def running: Boolean = started && !game.finished && !aborted && pausedAt.isEmpty
+
+  /** 탈락하지 않은 사람. 이 가운데 접속한 사람이 없으면 멈춘다(ON11). */
+  def remainingHumans: Iterable[Int] =
+    seats.collect { case (seat, player) if !player.bot && !game.ranks.contains(seat) => seat }
+  def created: Boolean = levelDurationSec > 0 && !closed
   def started: Boolean = botSeed.isDefined
 
   def handNumber: Int = game.hand.fold(0)(_.number)
@@ -102,7 +137,7 @@ final case class Room(
   def turnNumber: Int = handEvents.count(_.isInstanceOf[Event.PlayerActed]) + 1
 
   /** 다음 핸드를 나눌 때인지 */
-  def betweenHands: Boolean = started && game.hand.exists(_.over) && !game.finished
+  def betweenHands: Boolean = running && game.hand.exists(_.over)
 
   /** 진행 중이거나 마지막으로 끝난 핸드에 사람이 카드를 받았는지. 마지막 사람이 탈락한 핸드도 참이라 그 결과는 볼 시간을 둔다. */
   def humanDealt: Boolean =
@@ -156,6 +191,11 @@ final case class Room(
       case RoomEvent.AwayActed(_)   => copy(autoActions = autoActions.updated(turnNumber, "away"))
       case RoomEvent.Chose(seat)    => copy(timeouts = timeouts - seat)
       case RoomEvent.Returned(seat) => copy(away = away - seat, timeouts = timeouts - seat)
+      case RoomEvent.WentAway(seat) => copy(away = away + seat)
+      case RoomEvent.Paused(at)     => copy(pausedAt = Some(at))
+      case RoomEvent.Resumed        => copy(pausedAt = None, turnRemainingMillis = Room.TurnMillis)
+      case RoomEvent.Aborted        => copy(pausedAt = None, aborted = true)
+      case RoomEvent.Closed         => copy(closed = true)
 
 object Room:
   val MaxSeats = 6
@@ -167,12 +207,18 @@ object Room:
   val ExtraMillis = 60_000L
   val TimeoutsToAway = 2
 
+  /** 신호가 이만큼 없으면 끊김으로 본다(ON05) */
+  val DisconnectMillis = 15_000L
+
+  /** 멈춘 채 이만큼 지나면 중단한다(ON11). 시작하지 않은 빈 방을 정리하는 시간도 같다. */
+  val AbortMillis = 30 * 60_000L
+
   val empty: Room = Room(0, SortedMap.empty, None, None, GameState.empty, Vector.empty)
 
   type Decision = Either[RoomError, Vector[RoomEvent]]
 
   def create(room: Room, levelMinutes: Int): Decision =
-    if room.created then Left(RoomError.RoomExists)
+    if room.levelDurationSec > 0 then Left(RoomError.RoomExists)
     else if !LevelMinutes(levelMinutes) then Left(RoomError.InvalidLevel)
     else Right(Vector(RoomEvent.Created(levelMinutes * 60)))
 
@@ -226,7 +272,7 @@ object Room:
       _ <- Either.cond(room.seats.get(seat).exists(_.bot), (), RoomError.NotBot)
     yield Vector(RoomEvent.Unseated(seat))
 
-  /** 시작 전에 나감. 시작 뒤에 나가는 것(ON10)은 아직 없다. */
+  /** 시작 전에 나감. 시작 뒤에 나가는 것(ON10)은 [[walkOut]]이다. */
   def leave(room: Room, by: Int): Decision =
     open(room).map(_ => Vector(RoomEvent.Unseated(by)))
 
@@ -255,7 +301,7 @@ object Room:
   def act(room: Room, seat: Int, hand: Int, turn: Int, action: Action): Decision =
     val past = hand < room.handNumber || (hand == room.handNumber && turn < room.turnNumber)
     if past then Left(RoomError.TooLate)
-    else if !room.game.hand.exists(h => !h.over) || !Betting.toAct(room.game).contains(seat) then
+    else if !room.game.hand.exists(h => !h.over) || !room.toAct.contains(seat) then
       Left(RoomError.NotYourTurn)
     else if hand != room.handNumber || turn != room.turnNumber then Left(RoomError.IllegalAction)
     else
@@ -272,8 +318,16 @@ object Room:
 
   /** 흐른 시간을 레벨과 차례의 시간에 넣는다. 핸드의 레벨은 다음 핸드를 시작할 때 읽는다(R04). */
   def advance(room: Room, millis: Long): Vector[RoomEvent] =
-    decideGame(room.game, Command.Advance(millis)).map(RoomEvent.Game(_)) ++
-      room.humanToAct.map(_ => RoomEvent.TurnSpent(millis))
+    if !room.running then Vector.empty
+    else
+      decideGame(room.game, Command.Advance(millis)).map(RoomEvent.Game(_)) ++
+        room.humanToAct.map(_ => RoomEvent.TurnSpent(millis))
+
+  /** 시작 뒤의 "나가기"(ON10). 칩이 남은 사람은 자리 비움이 된다. */
+  def walkOut(room: Room, seat: Int): Vector[RoomEvent] =
+    val playing = room.started && !room.game.finished && !room.aborted &&
+      !room.game.ranks.contains(seat)
+    Vector(RoomEvent.WentAway(seat)).filter(_ => playing && !room.away(seat))
 
   /** 차례인 자리를 대신해 체크할 수 있으면 체크, 아니면 폴드한다(ON02, ON03). */
   def forced(room: Room, seat: Int): Vector[RoomEvent] =

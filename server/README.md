@@ -27,7 +27,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `GET /api/rooms/{code}` | 없음 | `code`, `started`, `levelMinutes`, `host`, `seats`(`seat`, `nickname`, `bot`) |
 
 - `quick`은 사람 1명과 봇 3명으로 곧바로 시작합니다.
-- `type`은 `addBot`, `removeBot`, `start`, `leave`입니다. `leave`는 시작 전에만 됩니다. `addBot`, `removeBot`, `start`는 방장만 합니다.
+- `type`은 `addBot`, `removeBot`, `start`, `leave`입니다. `leave`는 시작 전에는 자리를 비우고, 시작 뒤에는 "나가기"(ON10)입니다. `addBot`, `removeBot`, `start`는 방장만 합니다.
 - 닉네임은 앞뒤 빈칸을 뺀 1~10자(유니코드 코드 포인트로 셈)이고, 보이는 글자가 하나는 있어야 합니다. 빈칸, 폭 없는 글자, 채움 글자만으로 된 이름은 거절하고, 글자를 U+200D로 묶은 이모지는 받습니다. 같은 방에서 대소문자를 가리지 않고 겹치면 거절합니다. 봇의 이름은 `봇1`, `봇2`, …입니다.
 - `token`은 128비트 난수(16진수 32자)이고 이 응답에서 한 번만 나옵니다. 서버에는 해시만 둡니다.
 
@@ -58,6 +58,17 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 - 시간 초과가 자기 차례에 두 번 이어지면 자리 비움이 됩니다. 사이에 직접 행동하면 0부터 다시 셉니다. 자리 비움이면 차례가 오는 즉시 체크나 폴드하고, `return`을 보내거나 다시 접속(`hello`)하면 풀립니다. 카드는 계속 받고 블라인드도 냅니다.
 - 흐른 시간(`turnSpent`), 서버가 대신한 행동(`timedOut`, `awayActed`), 직접 한 행동(`chose`), 복귀(`returned`)를 저장합니다. 저장 형식의 버전은 2이고 1의 기록은 새 값이 처음 값인 것으로 읽습니다.
 
+## 끊김, 재접속, 두 탭, 멈춤 (ON05~ON11)
+
+- 서버는 5초마다 `ping`을 보내고, 화면의 `pong`(또는 `hello`, `act`)이 15초 동안 없으면 끊김입니다. 연결이 닫혀도 15초가 지나야 표시합니다. 차례의 시간은 끊겨도 흐릅니다. 게임을 시작한 때에는 모두 접속한 것으로 보고 15초를 기다립니다.
+- 다시 접속하면 같은 자리의 상태를 그대로 받고 자리 비움이 풀립니다.
+- 같은 자리는 마지막에 새로 연 탭 하나만 씁니다. 앞 탭은 `replaced`를 받고, 그 뒤의 행동은 `REPLACED_TAB`입니다. 앞 탭이 `order`를 들고 다시 접속해도 가져가지 못합니다. 번호는 서버의 시각이라 서버를 다시 켜도 뒤에 연 탭이 큽니다.
+- `leave`(시작 뒤)는 자리 비움이 되고 누른 순간부터 접속하지 않은 것입니다.
+- 탈락하지 않은 사람(올인한 사람 포함, 봇과 구경하는 사람 제외)이 있는데 아무도 접속해 있지 않으면 멈춥니다. 봇도 다음 핸드도 진행하지 않고 시간도 흐르지 않습니다. 서버를 다시 켠 판도 멈춘 채로 시작합니다. 돌아오면 그 차례의 30초를 새로 세고, 레벨 시간과 추가 시간은 저장된 값부터 잇습니다. 30분이 지나면 순위 없이 중단합니다.
+- 서버를 다시 켠 판의 30분은 누군가 그 방을 처음 다시 부른 때부터 셉니다(방은 요청이 와야 되살아남). 멈춘 채로 서버를 껐다면 저장된 멈춘 때부터 셉니다.
+- 시작하지 않은 방은 접속한 화면과 요청이 30분 동안 없으면 정리해 `ROOM_NOT_FOUND`가 됩니다. 화면이 없고 할 일이 없는 방(없는 방, 끝난 방)의 액터는 10초 뒤에 끕니다.
+- 저장하는 이벤트: `wentAway`, `paused`(`at`), `resumed`, `aborted`, `closed`. 접속 여부는 저장하지 않습니다.
+
 ## 핸드 기록
 
 끝난 핸드를 `poker.hand_summary`(핸드마다 한 줄)와 `poker.hand_actions`(행동마다 한 줄)에 씁니다. 같은 핸드를 두 번 써도 같습니다. 덱과 손패는 쓰지 않습니다.
@@ -75,7 +86,9 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 
 | `type` | 칸 | 뜻 |
 |---|---|---|
-| `hello` | `token` | 이 연결을 자리에 붙임. 곧바로 `state`가 옴 |
+| `hello` | `token`, `order`(다시 접속할 때만. 앞서 받은 `welcome`의 값) | 이 연결을 자리에 붙임. `welcome`과 `state`가 옴. 같은 자리의 앞 연결에는 `replaced`가 감 |
+| `pong` | 없음 | `ping`의 답. 접속해 있다는 신호 |
+| `leave` | 없음 | "나가기" |
 | `return` | 없음 | 자리 비움을 풂("돌아오기") |
 | `act` | `hand`, `turn`, `action`(`fold`·`check`·`call`·`bet`·`raise`), `amount`(`bet`·`raise`만) | 내 차례의 행동. `hand`와 `turn`은 마지막 `state`의 `hand.number`, `hand.turn`. `amount`는 그 라운드에 낸 총액 |
 
@@ -86,10 +99,13 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `type` | 칸 |
 |---|---|
 | `state` | 이 자리에서 보이는 전체 상태(아래) |
+| `welcome` | `order`. 이 탭의 번호. 클수록 뒤에 연 탭 |
+| `ping` | 5초마다 옴. `pong`으로 답함 |
+| `replaced` | 같은 자리를 뒤에 연 탭이 가져감. 다시 접속하지 말 것 |
 | `rejected` | `reason`, 보낸 `hand`와 `turn` |
 | `error` | `reason`(`INVALID_TOKEN`, `ROOM_NOT_FOUND`). 이 연결은 쓸 수 없음 |
 
-거절 이유: `INVALID_TOKEN`(토큰이 없음), `TOO_LATE`(끝난 차례의 번호), `NOT_YOUR_TURN`, `ILLEGAL_ACTION`(그 차례에 할 수 없음), `INSUFFICIENT_CHIPS`(가진 칩보다 큼), `BELOW_MINIMUM`(최소 베팅·레이즈 미달), `BAD_REQUEST`(형식이 틀림). 여러 이유면 앞의 것이 먼저입니다. 저장 결과를 알 수 없으면 아무것도 보내지 않고, 되살린 뒤 `state`를 다시 보냅니다.
+거절 이유: `INVALID_TOKEN`(토큰이 없음), `TOO_LATE`(끝난 차례의 번호), `NOT_YOUR_TURN`, `ILLEGAL_ACTION`(그 차례에 할 수 없음), `INSUFFICIENT_CHIPS`(가진 칩보다 큼), `BELOW_MINIMUM`(최소 베팅·레이즈 미달), `REPLACED_TAB`(다른 탭이 가져간 연결이 보낸 행동), `BAD_REQUEST`(형식이 틀림). 여러 이유면 앞의 것이 먼저입니다. 저장 결과를 알 수 없으면 아무것도 보내지 않고, 되살린 뒤 `state`를 다시 보냅니다.
 
 ### `state`
 
@@ -97,7 +113,8 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 |---|---|
 | `code`, `you` | 방 코드, 내 자리 |
 | `started`, `finished`, `host`, `levelMinutes` | 시작·끝 여부, 방장 자리, 레벨 시간 |
-| `seats` | 자리마다 `seat`, `nickname`, `bot`, `stack`, `bet`(이번 라운드에 낸 금액), `inHand`, `folded`, `cards`(내 손패나 공개한 패, 아니면 `null`), `away`(자리 비움), `extraMs`(남은 추가 시간. 봇은 `null`) |
+| `paused`, `aborted` | 접속한 사람이 없어 멈춤, 30분이 지나 중단됨. 중단되면 `ranks`는 비어 있음 |
+| `seats` | 자리마다 `seat`, `nickname`, `bot`, `stack`, `bet`(이번 라운드에 낸 금액), `inHand`, `folded`, `cards`(내 손패나 공개한 패, 아니면 `null`), `away`(자리 비움), `connected`(신호가 오는지. 봇은 `null`), `extraMs`(남은 추가 시간. 봇은 `null`) |
 | `ranks` | 순위가 정해진 자리. `{"3": 4}`는 3번 자리가 4위 |
 | `level` | `number`, `remainingMs`(보낸 때 기준), `smallBlind`, `bigBlind`, `next`. 시작 전이면 `null` |
 | `hand` | 시작 전이면 `null`. 아래 |
@@ -116,4 +133,4 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 - 손패와 보드의 강도, 콜에 필요한 금액, 시드가 있는 난수로 행동합니다. LLM은 쓰지 않습니다.
 - 입력은 자기 자리의 `state`(`SeatView`)뿐이라 남의 손패와 덱을 알 수 없습니다. 난수는 방의 시드, 핸드, 차례, 자리로 정해져 서버를 다시 켜도 같은 행동입니다.
 - 사람이 모두 탈락하면 봇의 지연과 핸드 사이의 시간을 0으로 두고 끝까지 진행합니다. 마지막 사람이 탈락한 핸드 뒤에는 결과를 볼 시간을 한 번 둡니다.
-- 서버를 다시 켠 뒤에는 누군가 그 방에 접속하거나 물어봐야 봇이 이어서 행동합니다.
+- 접속한 사람이 없어 멈춘 판에서는 봇도 행동하지 않습니다.

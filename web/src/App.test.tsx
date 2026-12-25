@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, test, vi } from 'vitest';
 import { App } from './App';
 import { fakeSocket, lobbyState } from './testing';
@@ -125,4 +125,47 @@ test('저장 결과를 알 수 없으면 거절이 아니라 모른다고 알린
   expect(error.textContent).toBe(
     '서버가 처리 결과를 확인하지 못했습니다. 처리됐을 수도 있으니 잠시 뒤에 확인해 주세요.',
   );
+});
+
+test('ping에 답하고, 다시 접속할 때 받은 번호를 보낸다', () => {
+  vi.useFakeTimers();
+  const socket = fakeSocket();
+  window.history.replaceState(null, '', '/t/ABC234#secret');
+  render(<App />);
+  const first = socket();
+  first.onopen?.();
+  first.receive({ type: 'welcome', order: 77 });
+  first.receive({ type: 'ping' });
+  expect(first.sent.at(-1)).toEqual({ type: 'pong' });
+
+  // 15초 동안 아무것도 오지 않으면 다시 접속한다.
+  act(() => {
+    vi.advanceTimersByTime(16_000);
+  });
+  const second = socket();
+  expect(second).not.toBe(first);
+  second.onopen?.();
+  expect(second.sent).toEqual([{ type: 'hello', token: 'secret', order: 77 }]);
+  vi.useRealTimers();
+});
+
+test('밀려난 탭은 안내를 보이고 스스로 다시 접속하지 않으며, 누르면 새 탭처럼 접속한다', () => {
+  vi.useFakeTimers();
+  const socket = fakeSocket();
+  window.history.replaceState(null, '', '/t/ABC234#secret');
+  render(<App />);
+  const first = socket();
+  first.onopen?.();
+  first.receive({ type: 'welcome', order: 77 });
+  first.receive({ type: 'replaced' });
+  act(() => {
+    vi.advanceTimersByTime(60_000);
+  });
+
+  expect(screen.getByTestId('replaced')).toBeTruthy();
+  expect(socket()).toBe(first);
+  fireEvent.click(screen.getByTestId('reopen-here'));
+  socket().onopen?.();
+  expect(socket().sent).toEqual([{ type: 'hello', token: 'secret' }]);
+  vi.useRealTimers();
 });

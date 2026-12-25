@@ -3,7 +3,7 @@ package poker.server
 import scala.concurrent.Await
 import scala.concurrent.duration.*
 
-import org.apache.pekko.actor.testkit.typed.scaladsl.ActorTestKit
+import org.apache.pekko.actor.testkit.typed.scaladsl.{ActorTestKit, FishingOutcomes}
 
 import poker.engine.*
 
@@ -121,26 +121,34 @@ class TurnTimeSuite extends munit.FunSuite:
     assertEquals(returned, Right(()))
     assert(!table.state.away(seat))
     goAway()
-    val screen = kit.createTestProbe[String]()
-    table.ask[Either[RoomError, Int]](Msg.Subscribe(table.tokens(seat), screen.ref, _))
+    val screen = table.connect(seat)
     assert(!table.state.away(seat))
-    val view = ujson.read(screen.receiveMessage(5.seconds))
-    assertEquals(view("seats").arr.find(_("seat").num == seat).get("away").bool, false)
+    val view = screen
+      .fishForMessage(5.seconds) { text =>
+        if ujson.read(text)("type").str == "state" then FishingOutcomes.complete
+        else FishingOutcomes.continueAndIgnore
+      }
+      .last
+    assertEquals(
+      ujson.read(view)("seats").arr.find(_("seat").num == seat).get("away").bool,
+      false
+    )
 
   test("ON04 자리에 없는 사람도 카드를 받고, 차례 전에 돌아오면 그대로 행동한다"):
     val table = TestTable(kit, "ONDDDD", 2)
-    // 아무도 접속하지 않았다. 두 자리 모두 카드를 받고 패가 살아 있다.
+    val waiting = 3 - table.toAct
+    table.drop(waiting)
+    table.after(16_000)
+    // 끊긴 자리도 카드를 받았고 패가 살아 있다.
     val hand = table.state.game.hand.get
     assertEquals(hand.secrets.holeCards.keySet, Set(1, 2))
     assert(hand.folded.isEmpty)
-    val waiting = 3 - table.toAct
     table.callOrCheck()
-    val screen = kit.createTestProbe[String]()
-    table.ask[Either[RoomError, Int]](Msg.Subscribe(table.tokens(waiting), screen.ref, _))
+    table.connect(waiting)
     assertEquals(table.toAct, waiting)
     assertEquals(table.act(waiting, Action.Check), Right(()))
 
-  test("시간이 끝난 뒤에 받은 행동은 TOO_LATE이고 폴드로 처리한다"):
+  test("ON09 시간이 끝난 뒤에 받은 행동은 TOO_LATE이고 폴드로 처리한다"):
     val table = TestTable(kit, "ONEEEE", 2)
     val seat = table.toAct
     table.clock.addAndGet(90_000)
@@ -155,4 +163,7 @@ class TurnTimeSuite extends munit.FunSuite:
     val before = table.state
     assertEquals(before.extraMillis(first), 40_000L)
     table.restart()
-    assertEquals(table.state, before)
+    val after = table.state
+    // 되살린 판은 접속한 사람이 없어 멈춘다(ON11). 그 밖에는 같다.
+    assert(after.pausedAt.isDefined)
+    assertEquals(after.copy(pausedAt = None), before)

@@ -77,7 +77,9 @@ object GameSocket:
       case Some("hello") =>
         field("token").flatMap(_.strOpt) match
           case Some(given_) =>
-            rooms.subscribe(code, given_, screen).map {
+            // `order`는 다시 접속하는 탭이 앞서 받은 번호다. 없으면 새로 연 탭이다(ON08).
+            val order = field("order").flatMap(_.numOpt).map(_.toLong)
+            rooms.subscribe(code, given_, screen, order).map {
               case Right(_)    => Some(given_)
               case Left(error) =>
                 screen ! ujson.write(ujson.Obj("type" -> "error", "reason" -> error.code))
@@ -87,6 +89,20 @@ object GameSocket:
           case None =>
             reject("BAD_REQUEST")
             keep(token)
+      case Some("pong") =>
+        token.foreach(_ => rooms.signal(code, screen))
+        keep(token)
+      case Some("leave") =>
+        token match
+          case None =>
+            reject("INVALID_TOKEN")
+            keep(token)
+          case Some(own) =>
+            rooms
+              .leave(code, own, screen)
+              .map(_.left.foreach(error => reject(error.code)))
+              .recover { case _ => () }
+              .map(_ => token)
       case Some("return") =>
         token match
           case None =>
@@ -105,7 +121,7 @@ object GameSocket:
             keep(token)
           case (Some(own), Some(hand), Some(turn), Some(chosen)) =>
             rooms
-              .act(code, own, hand, turn, chosen)
+              .act(code, own, hand, turn, chosen, screen)
               .map(_.left.foreach(error => reject(error.code)))
               // 저장 결과를 알 수 없으면 거절이라고 답하지 않는다. 되살린 상태가 다시 간다.
               .recover { case _ => () }
