@@ -307,20 +307,6 @@ button.primary {
   font-size: 0.8rem;
 }
 
-.finished {
-  position: absolute;
-  bottom: 3%;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 28px;
-  background: #15161af2;
-  border: 2px solid $gold;
-  border-radius: 8px;
-}
-
 .seat {
   position: absolute;
   display: flex;
@@ -449,6 +435,11 @@ button.primary {
   .bottom {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .controls,
+  .result {
+    width: 100%;
   }
 
   .log {
@@ -616,12 +607,78 @@ button.primary {
   text-align: center;
 }
 
+.controls,
+.result {
+  width: min(100%, 440px);
+  margin-left: auto;
+}
+
+.paused {
+  margin: 0 0 6px;
+  padding: 8px;
+  border: 2px solid $gold;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+}
+
+// 멈춘 판을 보는 사람은 차례가 없으므로 그만큼 행동 영역을 줄여 화면이 길어지지 않게 한다.
+.paused + .actions {
+  min-height: 120px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 170px;
+  padding: 10px 14px;
+  background: #15161a;
+  border: 2px solid $gold;
+  border-radius: 8px;
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 8px;
+    padding: 2px 8px;
+    background: #0d0e11;
+
+    &.me {
+      color: #f2d9a0;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}
+
 .actions {
   display: flex;
   flex-direction: column;
-  margin-left: auto;
   gap: 6px;
-  width: min(100%, 440px);
   // 내 차례가 아닐 때도 자리를 남겨 테이블이 움직이지 않게 한다.
   min-height: 170px;
 

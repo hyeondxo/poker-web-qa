@@ -3,6 +3,7 @@ import { ActionBar, type Actions } from './ActionBar';
 import { ActionLog } from './ActionLog';
 import { CardFace } from './Card';
 import { chips, clock } from './format';
+import { Result } from './Result';
 import { SeatBox } from './SeatBox';
 import { navigate } from './route';
 import { seatPositions } from './seats';
@@ -26,7 +27,11 @@ function useElapsed(state: GameState, receivedAt: number): number {
 function LevelInfo({ state, elapsed }: { state: GameState; elapsed: number }) {
   const { level } = state;
   if (!level) return null;
-  const alive = state.seats.filter((s) => state.ranks[String(s.seat)] === undefined).length;
+  // 중단된 판은 순위가 없으므로 끝난 핸드에 칩이 없는 자리를 탈락으로 센다.
+  const busted = (s: GameState['seats'][number]) =>
+    state.ranks[String(s.seat)] !== undefined ||
+    (s.stack === 0 && (!s.inHand || state.hand?.over === true));
+  const alive = state.seats.filter((s) => !busted(s)).length;
   // 끝난 토너먼트는 1위도 순위가 있으므로 1명이 남은 것으로 센다.
   const left = state.finished ? 1 : alive;
   return (
@@ -71,7 +76,6 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
       winnings.set(winner.seat, (winnings.get(winner.seat) ?? 0) + winner.amount);
     }
   }
-  const champion = state.seats.find((s) => state.ranks[String(s.seat)] === 1);
   return (
     <main className="table-screen" data-testid="table" data-hand={hand.number} data-turn={hand.turn}>
       <div className="info left">
@@ -120,27 +124,6 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
               ))}
             </span>
           )}
-          {state.paused && (
-            <div className="finished" data-testid="paused">
-              <b>접속한 사람이 없어 멈췄습니다</b>
-            </div>
-          )}
-          {state.aborted && (
-            <div className="finished" data-testid="aborted">
-              <b>중단됨</b>
-              <a href="/" data-testid="new-tournament">
-                새 토너먼트
-              </a>
-            </div>
-          )}
-          {state.finished && champion && (
-            <div className="finished" data-testid="finished">
-              <b>{champion.nickname} 우승</b>
-              <a href="/" data-testid="new-tournament">
-                새 토너먼트
-              </a>
-            </div>
-          )}
         </div>
         {seatPositions(state.seats, state.you).map(({ seat, style }) => {
           const acting = hand.toAct === seat.seat;
@@ -157,10 +140,15 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
               button={hand.button === seat.seat}
               rank={rank}
               won={hand.over ? (winnings.get(seat.seat) ?? 0) : 0}
+            handOver={hand.over}
               turnMs={acting && seat.extraMs !== null ? turnLeft : null}
               // 추가 시간의 원은 내 자리와, 30초를 다 써서 추가 시간을 쓰는 자리에만 둔다.
               extraMs={
-                rank === undefined && (seat.seat === state.you || (acting && turnLeft === 0))
+                !state.finished &&
+              !state.aborted &&
+              rank === undefined &&
+              seat.stack !== 0 &&
+              (seat.seat === state.you || (acting && turnLeft === 0))
                   ? extraMs
                   : null
               }
@@ -171,7 +159,18 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
 
       <div className="bottom">
         <ActionLog state={state} />
-        <ActionBar state={state} receivedAt={receivedAt} rejection={rejection} send={send} />
+        {state.finished || state.aborted ? (
+          <Result state={state} />
+        ) : (
+          <div className="controls">
+            {state.paused && (
+              <p className="paused" role="status" data-testid="paused">
+                접속한 사람이 없어 멈췄습니다
+              </p>
+            )}
+            <ActionBar state={state} receivedAt={receivedAt} rejection={rejection} send={send} />
+          </div>
+        )}
       </div>
     </main>
   );

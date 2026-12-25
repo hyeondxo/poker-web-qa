@@ -55,10 +55,12 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `action-log` | 지금 핸드의 행동 기록. `data-hand`는 핸드 번호, 줄마다 `li` |
 | `seat-offline-<자리>` | `끊김`. 신호가 끊긴 사람의 자리에만 있음 |
 | `table-leave` | "나가기". 누르면 자리 비움이 되고 첫 화면으로 감 |
-| `paused`, `aborted` | 접속한 사람이 없어 멈춤(구경하는 사람에게 보임), 중단됨(`new-tournament`가 함께 있음) |
+| `paused` | 접속한 사람이 없어 멈춤(구경하는 사람에게 보임). 행동 영역 위에 있음 |
 | `seat-won-<자리>` | 끝난 핸드에서 받은 금액(`+금액`) |
 | `dealer-button` | 딜러 버튼. `data-seat`는 자리 번호 |
-| `finished`, `new-tournament` | 토너먼트가 끝남(우승자), 첫 화면으로 |
+| `finished`, `aborted` | 결과 화면(행동 버튼 자리). 끝남(제목은 `닉네임 우승`), 중단됨. 둘 다 `new-tournament`가 있음 |
+| `result-row-<자리>` | 결과의 한 줄. `data-rank`는 순위(중단됨에는 없음). 1위부터이고 함께 탈락해 같은 순위면 `공동 N위` |
+| `new-tournament` | 첫 화면으로 |
 
 시간 막대와 추가 시간은 상태를 받은 뒤 흐른 시간을 빼서 그리고, 멈췄거나 중단된 판에서는 멈춥니다. 행동 기록은 상태에 든 지금 핸드의 사건만 적습니다.
 
