@@ -38,6 +38,15 @@ final case class HandAction(
 
 final case class HandRecord(summary: HandSummary, actions: Vector[HandAction])
 
+object HandLog:
+  /** 핸드 하나를 쓰는 차례. 행동을 하나씩 모두 쓴 뒤에 요약을 쓴다. 요약이 있으면 행동이 다 있다는 뜻이라, 조회는 요약이 없는 핸드를 보여 주지 않는다. */
+  def inOrder(actions: Vector[() => Future[Done]], summary: () => Future[Done])(using
+      ExecutionContext
+  ): Future[Done] =
+    actions
+      .foldLeft(Future.successful[Done](Done))((done, next) => done.flatMap(_ => next()))
+      .flatMap(_ => summary())
+
 object HandRecord:
   /** 마지막으로 끝난 핸드의 기록. 진행 중이거나 핸드가 없으면 `None`이다. 덱과 손패는 담지 않는다. */
   def of(room: Room): Option[HandRecord] =
@@ -135,14 +144,16 @@ object HandRecord:
       "auto" -> a.auto.fold[ujson.Value](ujson.Null)(ujson.Str(_))
     )
 
-/** 분석용 표. 같은 핸드를 두 번 써도 결과가 같다. */
+/** 분석용 표. 같은 핸드를 두 번 써도 결과가 같다. `write`가 실패하면 그 핸드는 덜 쓰인 것이고 다시 쓰면 된다. 서버는 [[RetryingHandLog]]로 감싸
+  * 쓴다.
+  */
 trait HandLog:
   def write(code: String, record: HandRecord): Future[Done]
 
   /** 토너먼트의 핸드 목록(번호 순) */
   def hands(code: String): Future[Vector[ujson.Value]]
 
-  /** 핸드의 행동 목록(순서대로) */
+  /** 핸드의 행동 목록(순서대로). 다 쓰지 못한 핸드는 비어 있다. */
   def actions(code: String, hand: Int): Future[Vector[ujson.Value]]
 
 /** 시험용 */
@@ -197,30 +208,32 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
   def write(code: String, record: HandRecord): Future[Done] =
     val hand = Integer.valueOf(record.summary.hand)
     ready().flatMap { _ =>
-      val summary = session.executeWrite(
-        "INSERT INTO poker.hand_summary (tournament, hand, summary) VALUES (?, ?, ?)",
-        code,
-        hand,
-        ujson.write(HandRecord.summaryJson(record.summary))
-      )
-      record.actions.foldLeft(summary) { (done, a) =>
-        done.flatMap(_ =>
-          session.executeWrite(
-            "INSERT INTO poker.hand_actions (tournament, hand, seq, seat, bot, street, action, " +
-              "amount, paid, auto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            code,
-            hand,
-            Integer.valueOf(a.seq),
-            Integer.valueOf(a.seat),
-            java.lang.Boolean.valueOf(a.bot),
-            a.street,
-            a.action,
-            Integer.valueOf(a.amount),
-            Integer.valueOf(a.paid),
-            a.auto.orNull
-          )
+      val actions = record.actions.map { a => () =>
+        session.executeWrite(
+          "INSERT INTO poker.hand_actions (tournament, hand, seq, seat, bot, street, action, " +
+            "amount, paid, auto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+          code,
+          hand,
+          Integer.valueOf(a.seq),
+          Integer.valueOf(a.seat),
+          java.lang.Boolean.valueOf(a.bot),
+          a.street,
+          a.action,
+          Integer.valueOf(a.amount),
+          Integer.valueOf(a.paid),
+          a.auto.orNull
         )
       }
+      HandLog.inOrder(
+        actions,
+        () =>
+          session.executeWrite(
+            "INSERT INTO poker.hand_summary (tournament, hand, summary) VALUES (?, ?, ?)",
+            code,
+            hand,
+            ujson.write(HandRecord.summaryJson(record.summary))
+          )
+      )
     }
 
   def hands(code: String): Future[Vector[ujson.Value]] =
@@ -233,12 +246,24 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
   def actions(code: String, hand: Int): Future[Vector[ujson.Value]] =
     ready()
       .flatMap(_ =>
-        session.selectAll(
-          "SELECT seq, seat, bot, street, action, amount, paid, auto FROM poker.hand_actions " +
-            "WHERE tournament = ? AND hand = ?",
+        session.selectOne(
+          "SELECT hand FROM poker.hand_summary WHERE tournament = ? AND hand = ?",
           code,
           Integer.valueOf(hand)
         )
+      )
+      .flatMap {
+        case None    => Future.successful(Vector.empty)
+        case Some(_) => written(code, hand)
+      }
+
+  private def written(code: String, hand: Int): Future[Vector[ujson.Value]] =
+    session
+      .selectAll(
+        "SELECT seq, seat, bot, street, action, amount, paid, auto FROM poker.hand_actions " +
+          "WHERE tournament = ? AND hand = ?",
+        code,
+        Integer.valueOf(hand)
       )
       .map(
         _.map(row =>

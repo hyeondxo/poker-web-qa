@@ -37,7 +37,14 @@ import org.apache.pekko.util.Timeout
   val testMode = config.getBoolean("poker.test-mode")
 
   val guardian: Behavior[Rooms.Command] = Behaviors.setup: context =>
-    val env = Env(dice, CassandraHandLog(context.system), pause, botDelay)
+    val handLog = RetryingHandLog(
+      CassandraHandLog(context.system),
+      (after, run) =>
+        context.system.scheduler.scheduleOnce(after, () => run())(using
+          context.system.executionContext
+        ): Unit
+    )(using context.system.executionContext)
+    val env = Env(dice, handLog, pause, botDelay)
     val bench = Option.when(testMode)(TestBench(dice)(using context.system))
     val rooms = context.spawn(
       Rooms((code, idle) => TournamentActor(code, bench.fold(env)(_.env(code, env)), idle)),
