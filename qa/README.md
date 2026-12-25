@@ -7,6 +7,7 @@
 - `tools/`, `e2e/`: 계속 쓰는 검증 도구와 브라우저 테스트입니다. CI에서도 돕니다(아래 "돌리는 법").
 - `runs/a-engine/`: 묶음 A(엔진, 기능 1~8)를 검증한 [보고서](runs/a-engine/report.md)와 결과, 증거, 다시 돌리는 도구입니다.
 - `runs/b-first-game/`: 묶음 B(첫 한 판, 기능 9~15)를 검증하고 고친 뒤 다시 확인한 [보고서](runs/b-first-game/report.md)와 결과, 증거, 다시 돌리는 도구입니다.
+- `runs/c-online/`: 묶음 C(온라인 룰과 마무리, 기능 16~24)와 전체 회귀를 검증하고 고친 뒤 두 번 다시 확인한 [보고서](runs/c-online/report.md)와 결과, 증거, 다시 돌리는 도구입니다.
 
 | 칸 | 뜻 |
 |---|---|
@@ -68,3 +69,8 @@ docker compose down
 ```bash
 python3 qa/tools/compare.py qa "$W/cases" --set R12-01 hands/0/refunds/0/amount 701
 ```
+
+## 알아 둘 것
+
+- **핸드 기록을 분석하기 전에 방을 모두 엽니다.** 서버를 다시 켠 뒤 아무도 열지 않은 방의 핸드 기록은 비어 있을 수 있습니다.
+- **구현과 검증의 분리:** 구현한 세션의 기록을 검사했고, 케이스 파일을 연 흔적은 없었습니다. 다만 묶음 A 때 테스트 설계의 작업 기록([02-test-design.md](../docs/ai-log/02-test-design.md)) 앞부분 30줄을 읽은 적이 있습니다. 그 뒤로는 읽지 못하게 했습니다.

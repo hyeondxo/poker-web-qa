@@ -1,0 +1,136 @@
+{
+  "attempts": {},
+  "marks": {
+    "end": {
+      "status": "running",
+      "level": {
+        "number": 2,
+        "remainingSec": 180
+      },
+      "handLevel": 2,
+      "positions": {
+        "button": 3,
+        "smallBlind": 4,
+        "bigBlind": 5
+      },
+      "street": "river",
+      "board": [
+        "2c",
+        "9h",
+        "Jd",
+        "4s",
+        "5c"
+      ],
+      "hole": {
+        "1": [
+          "2d",
+          "2h"
+        ],
+        "2": [
+          "2s",
+          "3c"
+        ],
+        "3": [
+          "Ks",
+          "Kh"
+        ],
+        "4": [
+          "As",
+          "Ah"
+        ],
+        "5": [
+          "8d",
+          "7c"
+        ]
+      },
+      "stacks": {
+        "1": 2750,
+        "2": 2400,
+        "3": 0,
+        "4": 3250,
+        "5": 2200
+      },
+      "potTotal": 0,
+      "toAct": null,
+      "legal": null,
+      "turnRemainingSec": null,
+      "extraTimeSec": {
+        "1": 60,
+        "2": 60,
+        "3": 60,
+        "4": 60,
+        "5": 60
+      },
+      "folded": [
+        1,
+        2
+      ],
+      "away": [],
+      "connected": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shown": [
+        3,
+        4,
+        5
+      ],
+      "ranks": {
+        "3": 5
+      },
+      "handOver": true
+    }
+  },
+  "hands": [
+    {
+      "number": 1,
+      "level": 2,
+      "positions": {
+        "button": 3,
+        "smallBlind": 4,
+        "bigBlind": 5
+      },
+      "board": [
+        "2c",
+        "9h",
+        "Jd",
+        "4s",
+        "5c"
+      ],
+      "refunds": [],
+      "pots": [
+        {
+          "amount": 3250,
+          "eligible": [
+            3,
+            4,
+            5
+          ],
+          "winners": [
+            {
+              "seat": 4,
+              "amount": 3250
+            }
+          ]
+        }
+      ],
+      "shown": [
+        3,
+        4,
+        5
+      ],
+      "mucked": [],
+      "showOrder": [],
+      "stacks": {
+        "1": 2750,
+        "2": 2400,
+        "3": 0,
+        "4": 3250,
+        "5": 2200
+      }
+    }
+  ]
+}

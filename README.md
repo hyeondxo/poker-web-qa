@@ -15,6 +15,7 @@
 - 기준: [룰북](docs/rulebook.md)과 [QA Plan](docs/qa-plan.md)
 - 게임: 엔진, 서버([설명](server/README.md)), 화면([설명](web/README.md)). 기능의 목록은 [설계서 6절](docs/design.md#6-만드는-순서와-qa)에 있습니다.
 - QA: 구현하기 전에 쓴 테스트 케이스와 묶음별 검증 결과가 [qa/](qa/README.md)에 있고, 찾은 결함은 [Issue](https://github.com/hyeondxo/poker-web-qa/issues?q=is%3Aissue)에 있습니다.
+- 묶음별 QA의 결과: 케이스 51개 통과, 결함 17건(닫힘 16, 열림 1). 열린 결함은 [높이가 낮은 휴대폰 화면에서 내 베팅 금액이 사이드팟을 가리는 문제](https://github.com/hyeondxo/poker-web-qa/issues/62)이고, 통합 QA에서 실제 iPhone의 높이를 확인하고 고칩니다. 결함의 심각도는 AI의 제안이고 Leo가 확정하기 전입니다.
 - **Leo의 케이스 검수는 아직 끝나지 않았습니다.** 지금의 케이스는 AI가 쓴 초안입니다.
 
 ## 폴더

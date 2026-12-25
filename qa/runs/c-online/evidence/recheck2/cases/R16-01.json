@@ -1,0 +1,290 @@
+{
+  "attempts": {},
+  "marks": {
+    "end": {
+      "status": "running",
+      "level": {
+        "number": 2,
+        "remainingSec": 180
+      },
+      "handLevel": 2,
+      "positions": {
+        "button": 1,
+        "smallBlind": 1,
+        "bigBlind": 2
+      },
+      "street": "river",
+      "board": [
+        "7s",
+        "7d",
+        "Qc",
+        "Qh",
+        "5c"
+      ],
+      "hole": {
+        "1": [
+          "7h",
+          "2c"
+        ],
+        "2": [
+          "Qd",
+          "3d"
+        ]
+      },
+      "stacks": {
+        "1": 2800,
+        "2": 3200
+      },
+      "potTotal": 0,
+      "toAct": null,
+      "legal": null,
+      "turnRemainingSec": null,
+      "extraTimeSec": {
+        "1": 60,
+        "2": 60
+      },
+      "folded": [],
+      "away": [],
+      "connected": [
+        1,
+        2
+      ],
+      "shown": [
+        2
+      ],
+      "ranks": {},
+      "handOver": true
+    }
+  },
+  "hands": [
+    {
+      "number": 1,
+      "level": 2,
+      "positions": {
+        "button": 1,
+        "smallBlind": 1,
+        "bigBlind": 2
+      },
+      "board": [
+        "3c",
+        "4d",
+        "5h",
+        "9s",
+        "Kc"
+      ],
+      "refunds": [],
+      "pots": [
+        {
+          "amount": 200,
+          "eligible": [
+            1,
+            2
+          ],
+          "winners": [
+            {
+              "seat": 2,
+              "amount": 200
+            }
+          ]
+        }
+      ],
+      "shown": [
+        2
+      ],
+      "mucked": [
+        1
+      ],
+      "showOrder": [
+        2
+      ],
+      "stacks": {
+        "1": 2900,
+        "2": 3100
+      }
+    },
+    {
+      "number": 2,
+      "level": 2,
+      "positions": {
+        "button": 2,
+        "smallBlind": 2,
+        "bigBlind": 1
+      },
+      "board": [
+        "Qs",
+        "Kd",
+        "2h",
+        "3c",
+        "8d"
+      ],
+      "refunds": [],
+      "pots": [
+        {
+          "amount": 200,
+          "eligible": [
+            1,
+            2
+          ],
+          "winners": [
+            {
+              "seat": 2,
+              "amount": 200
+            }
+          ]
+        }
+      ],
+      "shown": [
+        1,
+        2
+      ],
+      "mucked": [],
+      "showOrder": [
+        1,
+        2
+      ],
+      "stacks": {
+        "1": 2800,
+        "2": 3200
+      }
+    },
+    {
+      "number": 3,
+      "level": 2,
+      "positions": {
+        "button": 1,
+        "smallBlind": 1,
+        "bigBlind": 2
+      },
+      "board": [
+        "Ah",
+        "Jh",
+        "8h",
+        "4h",
+        "2c"
+      ],
+      "refunds": [],
+      "pots": [
+        {
+          "amount": 200,
+          "eligible": [
+            1,
+            2
+          ],
+          "winners": [
+            {
+              "seat": 1,
+              "amount": 200
+            }
+          ]
+        }
+      ],
+      "shown": [
+        1,
+        2
+      ],
+      "mucked": [],
+      "showOrder": [
+        2,
+        1
+      ],
+      "stacks": {
+        "1": 2900,
+        "2": 3100
+      }
+    },
+    {
+      "number": 4,
+      "level": 2,
+      "positions": {
+        "button": 2,
+        "smallBlind": 2,
+        "bigBlind": 1
+      },
+      "board": [
+        "Ks",
+        "Kd",
+        "9c",
+        "9h",
+        "As"
+      ],
+      "refunds": [],
+      "pots": [
+        {
+          "amount": 200,
+          "eligible": [
+            1,
+            2
+          ],
+          "winners": [
+            {
+              "seat": 1,
+              "amount": 100
+            },
+            {
+              "seat": 2,
+              "amount": 100
+            }
+          ]
+        }
+      ],
+      "shown": [
+        1,
+        2
+      ],
+      "mucked": [],
+      "showOrder": [
+        1,
+        2
+      ],
+      "stacks": {
+        "1": 2900,
+        "2": 3100
+      }
+    },
+    {
+      "number": 5,
+      "level": 2,
+      "positions": {
+        "button": 1,
+        "smallBlind": 1,
+        "bigBlind": 2
+      },
+      "board": [
+        "7s",
+        "7d",
+        "Qc",
+        "Qh",
+        "5c"
+      ],
+      "refunds": [],
+      "pots": [
+        {
+          "amount": 200,
+          "eligible": [
+            1,
+            2
+          ],
+          "winners": [
+            {
+              "seat": 2,
+              "amount": 200
+            }
+          ]
+        }
+      ],
+      "shown": [
+        2
+      ],
+      "mucked": [
+        1
+      ],
+      "showOrder": [
+        2
+      ],
+      "stacks": {
+        "1": 2800,
+        "2": 3200
+      }
+    }
+  ]
+}

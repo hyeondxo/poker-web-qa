@@ -1,0 +1,354 @@
+{
+  "attempts": {},
+  "marks": {
+    "h2": {
+      "status": "running",
+      "level": {
+        "number": 2,
+        "remainingSec": 180
+      },
+      "handLevel": 2,
+      "positions": {
+        "button": 3,
+        "smallBlind": 4,
+        "bigBlind": 6
+      },
+      "street": "preflop",
+      "board": [],
+      "hole": {
+        "1": [
+          "2h",
+          "3h"
+        ],
+        "2": [
+          "2s",
+          "3s"
+        ],
+        "4": [
+          "2c",
+          "3c"
+        ],
+        "6": [
+          "2d",
+          "3d"
+        ]
+      },
+      "stacks": {
+        "1": 3000,
+        "2": 3600,
+        "3": 0,
+        "4": 2850,
+        "6": 2900
+      },
+      "potTotal": 150,
+      "toAct": 1,
+      "legal": {
+        "fold": true,
+        "check": false,
+        "callTo": 100,
+        "bet": null,
+        "raiseTo": {
+          "min": 200,
+          "max": 3000
+        }
+      },
+      "turnRemainingSec": null,
+      "extraTimeSec": {
+        "1": 60,
+        "2": 60,
+        "3": 60,
+        "4": 60,
+        "6": 60
+      },
+      "folded": [],
+      "away": [],
+      "connected": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "shown": [],
+      "ranks": {
+        "3": 5
+      },
+      "handOver": false
+    },
+    "h3": {
+      "status": "running",
+      "level": {
+        "number": 2,
+        "remainingSec": 180
+      },
+      "handLevel": 2,
+      "positions": {
+        "button": 4,
+        "smallBlind": 6,
+        "bigBlind": 1
+      },
+      "street": "preflop",
+      "board": [],
+      "hole": {
+        "1": [
+          "2d",
+          "3d"
+        ],
+        "2": [
+          "2h",
+          "3h"
+        ],
+        "4": [
+          "2s",
+          "3s"
+        ],
+        "6": [
+          "2c",
+          "3c"
+        ]
+      },
+      "stacks": {
+        "1": 2900,
+        "2": 3600,
+        "3": 0,
+        "4": 2850,
+        "6": 3000
+      },
+      "potTotal": 150,
+      "toAct": 2,
+      "legal": {
+        "fold": true,
+        "check": false,
+        "callTo": 100,
+        "bet": null,
+        "raiseTo": {
+          "min": 200,
+          "max": 3600
+        }
+      },
+      "turnRemainingSec": null,
+      "extraTimeSec": {
+        "1": 60,
+        "2": 60,
+        "3": 60,
+        "4": 60,
+        "6": 60
+      },
+      "folded": [],
+      "away": [],
+      "connected": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "shown": [],
+      "ranks": {
+        "3": 5
+      },
+      "handOver": false
+    },
+    "end": {
+      "status": "running",
+      "level": {
+        "number": 2,
+        "remainingSec": 180
+      },
+      "handLevel": 2,
+      "positions": {
+        "button": 4,
+        "smallBlind": 6,
+        "bigBlind": 1
+      },
+      "street": "preflop",
+      "board": [],
+      "hole": {
+        "1": [
+          "2d",
+          "3d"
+        ],
+        "2": [
+          "2h",
+          "3h"
+        ],
+        "4": [
+          "2s",
+          "3s"
+        ],
+        "6": [
+          "2c",
+          "3c"
+        ]
+      },
+      "stacks": {
+        "1": 3050,
+        "2": 3600,
+        "3": 0,
+        "4": 2850,
+        "6": 3000
+      },
+      "potTotal": 0,
+      "toAct": null,
+      "legal": null,
+      "turnRemainingSec": null,
+      "extraTimeSec": {
+        "1": 60,
+        "2": 60,
+        "3": 60,
+        "4": 60,
+        "6": 60
+      },
+      "folded": [
+        2,
+        4,
+        6
+      ],
+      "away": [],
+      "connected": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "shown": [],
+      "ranks": {
+        "3": 5
+      },
+      "handOver": true
+    }
+  },
+  "hands": [
+    {
+      "number": 1,
+      "level": 2,
+      "positions": {
+        "button": 2,
+        "smallBlind": 3,
+        "bigBlind": 4
+      },
+      "board": [
+        "2c",
+        "9h",
+        "Jd",
+        "4s",
+        "Kc"
+      ],
+      "refunds": [
+        {
+          "seat": 2,
+          "amount": 100
+        }
+      ],
+      "pots": [
+        {
+          "amount": 1100,
+          "eligible": [
+            2,
+            3
+          ],
+          "winners": [
+            {
+              "seat": 2,
+              "amount": 1100
+            }
+          ]
+        }
+      ],
+      "shown": [
+        2,
+        3
+      ],
+      "mucked": [],
+      "showOrder": [],
+      "stacks": {
+        "1": 3000,
+        "2": 3600,
+        "3": 0,
+        "4": 2900,
+        "6": 3000
+      }
+    },
+    {
+      "number": 2,
+      "level": 2,
+      "positions": {
+        "button": 3,
+        "smallBlind": 4,
+        "bigBlind": 6
+      },
+      "board": [],
+      "refunds": [
+        {
+          "seat": 6,
+          "amount": 50
+        }
+      ],
+      "pots": [
+        {
+          "amount": 100,
+          "eligible": [
+            6
+          ],
+          "winners": [
+            {
+              "seat": 6,
+              "amount": 100
+            }
+          ]
+        }
+      ],
+      "shown": [],
+      "mucked": [],
+      "showOrder": [],
+      "stacks": {
+        "1": 3000,
+        "2": 3600,
+        "3": 0,
+        "4": 2850,
+        "6": 3050
+      }
+    },
+    {
+      "number": 3,
+      "level": 2,
+      "positions": {
+        "button": 4,
+        "smallBlind": 6,
+        "bigBlind": 1
+      },
+      "board": [],
+      "refunds": [
+        {
+          "seat": 1,
+          "amount": 50
+        }
+      ],
+      "pots": [
+        {
+          "amount": 100,
+          "eligible": [
+            1
+          ],
+          "winners": [
+            {
+              "seat": 1,
+              "amount": 100
+            }
+          ]
+        }
+      ],
+      "shown": [],
+      "mucked": [],
+      "showOrder": [],
+      "stacks": {
+        "1": 3050,
+        "2": 3600,
+        "3": 0,
+        "4": 2850,
+        "6": 3000
+      }
+    }
+  ]
+}

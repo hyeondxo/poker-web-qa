@@ -1,0 +1,16 @@
+== first
+멈춘 동안 핸드 목록: 500 {"error":"RESULT_UNKNOWN"}
+다시 켠 뒤 방 만들기 200: 0초
+핸드 1이 끝남(게임은 진행됨): 0초
+핸드 목록 0초~0초: 200 핸드 
+핸드 목록 2초~18초: 200 핸드 1
+새로 만든 방의 핸드 목록: 200 {"hands":[]} / 행동 목록: 200 {"actions":[{"seq":1,"seat":2,"bot":false,"street":"preflop"
+방 코드 R9TPEG
+== control
+멈추기 전 핸드 목록: 200 {"hands":[]}
+멈춘 동안 핸드 목록: 500 {"error":"RESULT_UNKNOWN"}
+다시 켠 뒤 방 만들기 200: 0초
+핸드 1이 끝남(게임은 진행됨): 0초
+핸드 목록 0초~18초: 200 핸드 1
+새로 만든 방의 핸드 목록: 200 {"hands":[]} / 행동 목록: 200 {"actions":[{"seq":1,"seat":2,"bot":false,"street":"preflop"
+방 코드 9ASQ9B

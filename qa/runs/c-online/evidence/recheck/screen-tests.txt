@@ -1,0 +1,184 @@
+== online
+Running 30 tests using 2 workers
+  ✓   1 [chromium] › online.spec.ts:37:1 › UI-02 비율 버튼의 금액 (1.8s)
+  ✓   3 [chromium] › online.spec.ts:43:1 › UI-03 슬라이더와 금액 입력의 경계 (1.3s)
+  ✓   4 [chromium] › online.spec.ts:51:1 › UI-04 BB 표시의 반올림 (476ms)
+  ✓   2 [chromium] › online.spec.ts:27:1 › UI-01 미리 고른 콜의 자동 해제와 미리 고른 폴드 (3.4s)
+  ✓   5 [chromium] › online.spec.ts:59:1 › ON05-01 화면: 끊김 표시와 돌아온 사람이 보는 남은 시간 (501ms)
+  ✓   7 [chromium] › online.spec.ts:72:1 › SEC-01 화면: 세 화면이 받은 메시지와 HTML에 남의 손패가 없음 (650ms)
+  ✓   8 [chromium] › online.spec.ts:80:1 › 시간 막대와 추가 시간 (6.4s)
+기록: ["사람3: 스몰 블라인드 50","사람4: 빅 블라인드 100","사람1: 레이즈 300","사람2: 콜 300","사람3: 레이즈 950","사람4: 폴드 (자리 비움)"]
+  ✓   9 [chromium] › online.spec.ts:87:1 › 행동 기록 창 (234ms)
+결과: [["1","1위사람1 (나)"],["2","공동 2위사람2"],["2","공동 2위사람3"]]
+  ✓  10 [chromium] › online.spec.ts:94:1 › 결과 화면: 공동 순위와 새 토너먼트 (380ms)
+  ✓  11 [chromium] › online.spec.ts:100:1 › 중단됨과 멈춤 (3.8s)
+  ✓  12 [chromium] › online.spec.ts:105:1 › 미리 고르기: 금액, 스트리트, 다시 누르기, 고른 직후 내 차례 (7.4s)
+표시: {"1":[null,0],"2":[null,1],"3":["폴드",0],"4":["폴드",1]} 서버: [[false,true,false],[false,false,false],[true,true,true],[true,false,true]]
+  ✓   6 [chromium] › online.spec.ts:66:1 › ON08-01 화면: 두 탭이 서로 밀어내기를 되풀이하지 않는다 (23.5s)
+  ✓  13 [chromium] › online.spec.ts:117:1 › 자리 비움, 끊김, 돌아오기 (4.3s)
+  ✓  14 [chromium] › online.spec.ts:124:1 › 나가기 버튼과 자기 링크로 돌아오기, 테스트 모드 표시 (699ms)
+  ✓  16 [webkit] › online.spec.ts:27:1 › UI-01 미리 고른 콜의 자동 해제와 미리 고른 폴드 (3.0s)
+  ✓  17 [webkit] › online.spec.ts:37:1 › UI-02 비율 버튼의 금액 (698ms)
+  ✓  18 [webkit] › online.spec.ts:43:1 › UI-03 슬라이더와 금액 입력의 경계 (1.5s)
+  ✓  19 [webkit] › online.spec.ts:51:1 › UI-04 BB 표시의 반올림 (707ms)
+  ✓  20 [webkit] › online.spec.ts:59:1 › ON05-01 화면: 끊김 표시와 돌아온 사람이 보는 남은 시간 (864ms)
+  ✓  15 [chromium] › online.spec.ts:128:1 › 서버와 끊겼다가 스스로 다시 붙음 (15.9s)
+  ✓  22 [webkit] › online.spec.ts:72:1 › SEC-01 화면: 세 화면이 받은 메시지와 HTML에 남의 손패가 없음 (1.0s)
+  ✓  23 [webkit] › online.spec.ts:80:1 › 시간 막대와 추가 시간 (6.5s)
+기록: ["사람3: 스몰 블라인드 50","사람4: 빅 블라인드 100","사람1: 레이즈 300","사람2: 콜 300","사람3: 레이즈 950","사람4: 폴드 (자리 비움)"]
+  ✓  24 [webkit] › online.spec.ts:87:1 › 행동 기록 창 (428ms)
+결과: [["1","1위사람1 (나)"],["2","공동 2위사람2"],["2","공동 2위사람3"]]
+  ✓  25 [webkit] › online.spec.ts:94:1 › 결과 화면: 공동 순위와 새 토너먼트 (539ms)
+  ✓  26 [webkit] › online.spec.ts:100:1 › 중단됨과 멈춤 (4.2s)
+  ✓  21 [webkit] › online.spec.ts:66:1 › ON08-01 화면: 두 탭이 서로 밀어내기를 되풀이하지 않는다 (23.8s)
+표시: {"1":[null,0],"2":[null,1],"3":["폴드",0],"4":["폴드",1]} 서버: [[false,true,false],[false,false,false],[true,true,true],[true,false,true]]
+  ✓  28 [webkit] › online.spec.ts:117:1 › 자리 비움, 끊김, 돌아오기 (4.9s)
+  ✓  29 [webkit] › online.spec.ts:124:1 › 나가기 버튼과 자기 링크로 돌아오기, 테스트 모드 표시 (923ms)
+  ✓  27 [webkit] › online.spec.ts:105:1 › 미리 고르기: 금액, 스트리트, 다시 누르기, 고른 직후 내 차례 (8.9s)
+  ✓  30 [webkit] › online.spec.ts:128:1 › 서버와 끊겼다가 스스로 다시 붙음 (16.2s)
+  30 passed (1.4m)
+== ui
+Running 14 tests using 2 workers
+입력 "549" → 칸 "549", 레이즈 꺼짐, 안내 1
+프리플랍 첫 차례: 팟 75 콜 총액 50 낸 금액 0 → {"min":100,"half":112,"three-quarter":143,"pot":175,"all-in":3000}
+입력 "3001" → 칸 "3001", 레이즈 꺼짐, 안내 1
+177 레이즈를 받은 SB: 팟 252 콜 총액 177 낸 금액 25 → {"min":304,"half":379,"three-quarter":480,"pot":581,"all-in":3000}
+입력 "0" → 칸 "0", 레이즈 꺼짐, 안내 1
+500 레이즈를 받은 BB: 팟 727 콜 총액 500 낸 금액 50 → {"min":823,"half":1088,"three-quarter":1382,"pot":1677,"all-in":3000}
+입력 "-600" → 칸 "600", 레이즈 켜짐, 안내 0
+입력 "600.5" → 칸 "6005", 레이즈 꺼짐, 안내 1
+플랍 첫 차례: 팟 1500 콜 총액 null 낸 금액 0 → {"min":50,"half":750,"three-quarter":1125,"pot":1500,"all-in":2500}
+입력 "" → 칸 "", 레이즈 꺼짐, 안내 1
+입력 "abc" → 칸 "", 레이즈 꺼짐, 안내 1
+333 벳을 받음: 팟 1833 콜 총액 333 낸 금액 0 → {"min":666,"half":1416,"three-quarter":1957,"pot":2499,"all-in":2500}
+입력 "99999999999999999999" → 칸 "99999999999999999999", 레이즈 꺼짐, 안내 1
+1,111 레이즈를 받음(칩 2,500): 팟 2944 콜 총액 1111 낸 금액 0 → {"min":1889,"half":2500,"three-quarter":2500,"pot":2500,"all-in":2500}
+  ✓   2 [chromium] › ui-checks.spec.ts:34:1 › 비율 버튼과 버튼의 금액 (2.4s)
+Enter를 누르면 차례 2 → 2
+  ✓   1 [chromium] › ui-checks.spec.ts:42:1 › 슬라이더와 직접 입력의 경계 (3.0s)
+거절 글: 가진 칩보다 많습니다.
+  ✓   4 [chromium] › ui-checks.spec.ts:69:1 › 거절 메시지 (444ms)
+  ✓   3 [chromium] › ui-checks.spec.ts:58:1 › F1, F2, F3 키 (1.8s)
+이모지 10자 입력 → 들어간 글자 10
+한글 11자 입력 → 가나다라마바사아자차
+빈칸 이름 → 닉네임은 보이는 글자가 있는 1~10자입니다. /
+복사 결과: 초대 링크를 복사했습니다.
+무늬 색 {"h":["rgb(194, 43, 43) none"],"d":["rgb(30, 115, 200) none"],"c":["rgb(31, 138, 61) none"],"s":["rgb(38, 40, 45) none"]}
+  ✓   5 [chromium] › ui-checks.spec.ts:77:1 › 내 자리는 아래 가운데, 무늬 색, 새로고침, 노출 (1.8s)
+  ✓   6 [chromium] › ui-checks.spec.ts:95:1 › 첫 화면과 초대 링크 (1.1s)
+프리플랍 첫 차례: 팟 75 콜 총액 50 낸 금액 0 → {"min":100,"half":112,"three-quarter":143,"pot":175,"all-in":3000}
+177 레이즈를 받은 SB: 팟 252 콜 총액 177 낸 금액 25 → {"min":304,"half":379,"three-quarter":480,"pot":581,"all-in":3000}
+500 레이즈를 받은 BB: 팟 727 콜 총액 500 낸 금액 50 → {"min":823,"half":1088,"three-quarter":1382,"pot":1677,"all-in":3000}
+플랍 첫 차례: 팟 1500 콜 총액 null 낸 금액 0 → {"min":50,"half":750,"three-quarter":1125,"pot":1500,"all-in":2500}
+333 벳을 받음: 팟 1833 콜 총액 333 낸 금액 0 → {"min":666,"half":1416,"three-quarter":1957,"pot":2499,"all-in":2500}
+1,111 레이즈를 받음(칩 2,500): 팟 2944 콜 총액 1111 낸 금액 0 → {"min":1889,"half":2500,"three-quarter":2500,"pot":2500,"all-in":2500}
+  ✓   8 [webkit] › ui-checks.spec.ts:34:1 › 비율 버튼과 버튼의 금액 (2.2s)
+입력 "549" → 칸 "549", 레이즈 꺼짐, 안내 1
+입력 "3001" → 칸 "3001", 레이즈 꺼짐, 안내 1
+입력 "0" → 칸 "0", 레이즈 꺼짐, 안내 1
+입력 "-600" → 칸 "600", 레이즈 켜짐, 안내 0
+입력 "600.5" → 칸 "6005", 레이즈 꺼짐, 안내 1
+입력 "" → 칸 "", 레이즈 꺼짐, 안내 1
+입력 "abc" → 칸 "", 레이즈 꺼짐, 안내 1
+입력 "99999999999999999999" → 칸 "99999999999999999999", 레이즈 꺼짐, 안내 1
+Enter를 누르면 차례 2 → 2
+  ✓   9 [webkit] › ui-checks.spec.ts:42:1 › 슬라이더와 직접 입력의 경계 (2.0s)
+  ✓  10 [webkit] › ui-checks.spec.ts:58:1 › F1, F2, F3 키 (2.2s)
+거절 글: 가진 칩보다 많습니다.
+  ✓  11 [webkit] › ui-checks.spec.ts:69:1 › 거절 메시지 (418ms)
+무늬 색 {"h":["rgb(194, 43, 43) none"],"c":["rgb(31, 138, 61) none"],"s":["rgb(38, 40, 45) none"],"d":["rgb(30, 115, 200) none"]}
+  ✓  12 [webkit] › ui-checks.spec.ts:77:1 › 내 자리는 아래 가운데, 무늬 색, 새로고침, 노출 (3.3s)
+이모지 10자 입력 → 들어간 글자 10
+한글 11자 입력 → 가나다라마바사아자차
+빈칸 이름 → 닉네임은 보이는 글자가 있는 1~10자입니다. /
+복사 결과: 초대 링크를 복사했습니다.
+  ✓  13 [webkit] › ui-checks.spec.ts:95:1 › 첫 화면과 초대 링크 (1.3s)
+탈락한 핸드 12: 순위가 보인 뒤 같은 핸드의 승자 표시가 3437ms 동안 보임
+끝 화면: 봇1 우승 1위 봇1 2위 봇3 3위 봇2 4위 나 (나) 새 토너먼트
+  ✓  14 [webkit] › ui-checks.spec.ts:108:1 › 마지막 사람이 탈락한 핸드의 결과를 보여 주는 시간 (53.1s)
+탈락한 핸드 10: 순위가 보인 뒤 같은 핸드의 승자 표시가 3454ms 동안 보임
+끝 화면: 봇3 우승 1위 봇3 2위 봇1 3위 봇2 4위 나 (나) 새 토너먼트
+  ✓   7 [chromium] › ui-checks.spec.ts:108:1 › 마지막 사람이 탈락한 핸드의 결과를 보여 주는 시간 (1.9m)
+  14 passed (2.0m)
+== recheck
+Running 22 tests using 4 workers
+서버 닉네임 44가지, 다른 것 0 
+  ✓   4 [chromium] › recheck.spec.ts:36:1 › 닉네임: 서버 (866ms)
+chromium 이모지: 10번 입력 → 10자, 한 번 더 → 10자
+chromium 한글: 10번 입력 → 10자, 한 번 더 → 10자
+chromium 모두 폴드: 승자 표시 4000ms
+chromium 모두 폴드: 승자 표시 4000ms
+  ✓   2 [chromium] › recheck.spec.ts:139:5 › 결과 시간: 모두 폴드 1 (6.2s)
+  ✓   1 [chromium] › recheck.spec.ts:139:5 › 결과 시간: 모두 폴드 2 (6.4s)
+chromium 플랍 올인: 승자 표시 4012ms
+  ✓   5 [chromium] › recheck.spec.ts:139:5 › 결과 시간: 플랍 올인 1 (7.3s)
+chromium 화면 닉네임, 다른 것 0 
+  ✓   3 [chromium] › recheck.spec.ts:47:1 › 닉네임: 화면 (9.4s)
+chromium 플랍 올인: 승자 표시 4000ms
+  ✓   6 [chromium] › recheck.spec.ts:139:5 › 결과 시간: 플랍 올인 2 (6.6s)
+chromium 프리플랍 올인: 승자 표시 4000ms
+  ✓   7 [chromium] › recheck.spec.ts:139:5 › 결과 시간: 프리플랍 올인 1 (7.0s)
+chromium 프리플랍 올인: 승자 표시 4004ms
+  ✓   8 [chromium] › recheck.spec.ts:139:5 › 결과 시간: 프리플랍 올인 2 (7.0s)
+서버 닉네임 44가지, 다른 것 0 
+  ✓  12 [webkit] › recheck.spec.ts:36:1 › 닉네임: 서버 (624ms)
+webkit 이모지: 10번 입력 → 10자, 한 번 더 → 10자
+webkit 한글: 10번 입력 → 10자, 한 번 더 → 10자
+chromium 마지막 핸드 1: 승자 표시 3981ms 넘게 남음, 승자 표시 뒤 0ms에 끝 화면
+  ✓  11 [chromium] › recheck.spec.ts:182:1 › 결과 시간: 토너먼트의 마지막 핸드 (7.0s)
+chromium 마지막 사람의 탈락(핸드 1): 승자 표시 4017ms
+webkit 모두 폴드: 승자 표시 4016ms
+  ✓   9 [chromium] › recheck.spec.ts:150:3 › 결과 시간: 마지막 사람의 탈락 1 (15.7s)
+  ✓  14 [webkit] › recheck.spec.ts:139:5 › 결과 시간: 모두 폴드 1 (4.7s)
+chromium 마지막 사람의 탈락(핸드 1): 승자 표시 4001ms
+  ✓  10 [chromium] › recheck.spec.ts:150:3 › 결과 시간: 마지막 사람의 탈락 2 (15.3s)
+webkit 화면 닉네임, 다른 것 0 
+  ✓  13 [webkit] › recheck.spec.ts:47:1 › 닉네임: 화면 (12.5s)
+webkit 모두 폴드: 승자 표시 4015ms
+  ✓  16 [webkit] › recheck.spec.ts:139:5 › 결과 시간: 모두 폴드 2 (4.8s)
+webkit 플랍 올인: 승자 표시 4025ms
+  ✓  15 [webkit] › recheck.spec.ts:139:5 › 결과 시간: 플랍 올인 1 (6.7s)
+webkit 플랍 올인: 승자 표시 4017ms
+  ✓  17 [webkit] › recheck.spec.ts:139:5 › 결과 시간: 플랍 올인 2 (6.8s)
+webkit 프리플랍 올인: 승자 표시 4023ms
+  ✓  18 [webkit] › recheck.spec.ts:139:5 › 결과 시간: 프리플랍 올인 1 (7.2s)
+webkit 프리플랍 올인: 승자 표시 4019ms
+  ✓  19 [webkit] › recheck.spec.ts:139:5 › 결과 시간: 프리플랍 올인 2 (7.2s)
+webkit 마지막 핸드 1: 승자 표시 3506ms 넘게 남음, 승자 표시 뒤 0ms에 끝 화면
+  ✓  22 [webkit] › recheck.spec.ts:182:1 › 결과 시간: 토너먼트의 마지막 핸드 (6.6s)
+webkit 마지막 사람의 탈락(핸드 4): 승자 표시 4005ms
+  ✓  20 [webkit] › recheck.spec.ts:150:3 › 결과 시간: 마지막 사람의 탈락 1 (59.5s)
+webkit 마지막 사람의 탈락(핸드 6): 승자 표시 4009ms
+  ✓  21 [webkit] › recheck.spec.ts:150:3 › 결과 시간: 마지막 사람의 탈락 2 (1.0m)
+  22 passed (1.6m)
+== mobile
+Running 4 tests using 4 workers
+chromium 390: 마지막 핸드 543
+  ✓  3 [chromium] › mobile.spec.ts:6:27 › 버튼만으로 첫 화면부터 결과까지 390×844 (13.8s)
+webkit 390: 마지막 핸드 379
+  ✓  4 [webkit] › mobile.spec.ts:6:27 › 버튼만으로 첫 화면부터 결과까지 390×844 (16.0s)
+chromium 375: 마지막 핸드 607
+  ✓  1 [chromium] › mobile.spec.ts:6:27 › 버튼만으로 첫 화면부터 결과까지 375×667 (24.9s)
+webkit 375: 마지막 핸드 1164
+  ✓  2 [webkit] › mobile.spec.ts:6:27 › 버튼만으로 첫 화면부터 결과까지 375×667 (3.3m)
+  4 passed (3.3m)
+== skipped
+Running 2 tests using 2 workers
+webkit 1: 본 핸드 2, 마지막 핸드 98
+chromium 1: 본 핸드 2, 마지막 핸드 204
+webkit 2: 본 핸드 11, 마지막 핸드 313
+webkit 3: 본 핸드 4, 마지막 핸드 141
+webkit: 표본 1101, 핸드가 다른 표본 0, 비교한 핸드 14, 줄이 더 많은 핸드 0 
+  ✓  2 [webkit] › skipped-log.spec.ts:4:1 › 건너뛴 핸드의 기록 창 (22.2s)
+chromium 2: 본 핸드 151, 마지막 핸드 998
+chromium 3: 본 핸드 216, 마지막 핸드 1066
+chromium: 표본 2198, 핸드가 다른 표본 0, 비교한 핸드 366, 줄이 더 많은 핸드 0 
+  ✓  1 [chromium] › skipped-log.spec.ts:4:1 › 건너뛴 핸드의 기록 창 (42.9s)
+  2 passed (43.5s)
+== low
+Running 2 tests using 2 workers
+webkit: 겹친 넓이 52×9
+  ✓  2 [webkit] › low-window.spec.ts:3:1 › 낮은 창의 팟 합계 (809ms)
+chromium: 겹친 넓이 52×10
+  ✓  1 [chromium] › low-window.spec.ts:3:1 › 낮은 창의 팟 합계 (1.4s)
+  2 passed (2.2s)
