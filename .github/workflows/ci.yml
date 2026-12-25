@@ -99,3 +99,107 @@ jobs:
         run: scripts/tests/scan-secrets.test.sh
       - name: 공개 전 검사 스크립트의 테스트
         run: scripts/tests/check-public.test.sh
+
+  qa-engine:
+    name: 엔진 QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash # pipefail을 켠다
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: sbt
+      - uses: sbt/setup-sbt@9491e4c02f17d1c7117b88ca1d882a6eb61c1895 # v1.6.1
+        with:
+          disk-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.14.11
+      - name: 재생 프로그램 컴파일
+        run: qa/tools/setup.sh . "$RUNNER_TEMP/qa/work"
+      - name: 엔진 케이스 31개 재생
+        run: qa/tools/run_cases.sh . "$PWD/qa" "$RUNNER_TEMP/qa/cases"
+      - name: 기대값과 비교
+        run: python3 qa/tools/compare.py qa "$RUNNER_TEMP/qa/cases" --expect 31 --json "$RUNNER_TEMP/qa/cases-result.json"
+      - name: 무작위 핸드 10,000개를 계산기 두 개와 비교
+        timeout-minutes: 5
+        env:
+          SEED: 20261225
+          WORKERS: 4 # 같은 핸드를 다시 만들려면 시드와 작업자 수가 모두 같아야 한다
+        run: |
+          echo "시드 $SEED, 작업자 $WORKERS"
+          mkdir -p "$RUNNER_TEMP/qa/fuzz"
+          python3 qa/tools/fuzz.py --hands 10000 --seed "$SEED" --workers "$WORKERS" \
+            --cp "@$RUNNER_TEMP/qa/work/classpath.txt" --out "$RUNNER_TEMP/qa/fuzz" 2>&1 | tee "$RUNNER_TEMP/qa/fuzz/fuzz.log"
+      - name: 실패한 기록 보관
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-engine
+          path: |
+            ${{ runner.temp }}/qa/cases
+            ${{ runner.temp }}/qa/cases-result.json
+            ${{ runner.temp }}/qa/fuzz
+
+  qa-browser:
+    name: 브라우저 QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash # pipefail을 켠다
+    env:
+      POKER_HAND_PAUSE_MS: 3500
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.33.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          cache: pnpm
+          cache-dependency-path: qa/e2e/pnpm-lock.yaml
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.14.11
+      - name: Playwright와 Chromium 설치
+        working-directory: qa/e2e
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - name: 게임 켜기
+        timeout-minutes: 8
+        run: docker compose up -d --wait
+      - name: 브라우저 세 개로 한 판
+        timeout-minutes: 5
+        working-directory: qa/e2e
+        env:
+          E2E_SEEDS: 1
+          E2E_RECORD: ${{ runner.temp }}/qa/record.jsonl
+          E2E_OUT: ${{ runner.temp }}/qa/screens
+        run: |
+          mkdir -p "$RUNNER_TEMP/qa"
+          pnpm exec playwright test 2>&1 | tee "$RUNNER_TEMP/qa/playwright.log"
+      - name: 기록을 계산기로 다시 계산해 비교
+        run: python3 qa/tools/verify_records.py "$RUNNER_TEMP/qa/record.jsonl" 2>&1 | tee "$RUNNER_TEMP/qa/verify.log"
+      - name: 서버 로그 모으기
+        if: failure() || cancelled()
+        run: |
+          mkdir -p "$RUNNER_TEMP/qa"
+          docker compose logs --no-color --timestamps > "$RUNNER_TEMP/qa/server.log"
+      - name: 실패한 기록 보관
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-browser
+          path: ${{ runner.temp }}/qa
