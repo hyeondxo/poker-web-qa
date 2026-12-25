@@ -10,12 +10,13 @@
 
 ## 지금 상태
 
-**게임의 기능 1~24와 묶음별 QA가 끝났고, 다음은 통합 QA입니다.** 브라우저에서 사람과 봇이 토너먼트 한 판을 끝까지 할 수 있습니다(아래 "게임 켜기").
+**게임의 기능 1~24와 묶음별 QA가 끝났고, 지금은 통합 QA를 하고 있습니다.** 브라우저에서 사람과 봇이 토너먼트 한 판을 끝까지 할 수 있습니다(아래 "게임 켜기").
 
 - 기준: [룰북](docs/rulebook.md)과 [QA Plan](docs/qa-plan.md)
 - 게임: 엔진, 서버([설명](server/README.md)), 화면([설명](web/README.md)). 기능의 목록은 [설계서 6절](docs/design.md#6-만드는-순서와-qa)에 있습니다.
 - QA: 구현하기 전에 쓴 테스트 케이스와 묶음별 검증 결과가 [qa/](qa/README.md)에 있고, 찾은 결함은 [Issue](https://github.com/hyeondxo/poker-web-qa/issues?q=is%3Aissue)에 있습니다.
-- 묶음별 QA의 결과: 케이스 51개 통과, 결함 17건(닫힘 16, 열림 1). 열린 결함은 [높이가 낮은 휴대폰 화면에서 내 베팅 금액이 사이드팟을 가리는 문제](https://github.com/hyeondxo/poker-web-qa/issues/62)이고, 통합 QA에서 실제 iPhone의 높이를 확인하고 고칩니다. 결함의 심각도는 AI의 제안이고 Leo가 확정하기 전입니다.
+- 통합 QA: AI가 맡은 자동 검증은 끝났고, 미리 정한 기준을 모두 통과했습니다([보고서](qa/runs/d-integration/report.md)). **통합 QA는 아직 끝나지 않았습니다.** Leo의 케이스 검수, 주요 10개 직접 실행, 탐색 테스트, Chrome·Safari·iPhone 확인, 최종 판정이 남았습니다.
+- 결함: 모두 18건(닫힘 16, 열림 2)입니다. 열린 것은 [높이가 낮은 휴대폰 화면에서 내 베팅 금액이 사이드팟을 가리는 문제](https://github.com/hyeondxo/poker-web-qa/issues/62)와 [범위를 벗어난 금액을 넣은 뒤 다른 행동 버튼의 첫 클릭이 무시되는 문제](https://github.com/hyeondxo/poker-web-qa/issues/63)입니다. 심각도는 AI가 제안하고 Leo가 확정했습니다(S2 1건, S3 9건, S4 7건). Issue 63만 확정 전이고, AI의 제안은 S3입니다.
 - **Leo의 케이스 검수는 아직 끝나지 않았습니다.** 지금의 케이스는 AI가 쓴 초안입니다.
 
 ## 폴더

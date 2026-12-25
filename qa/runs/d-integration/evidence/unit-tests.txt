@@ -1,0 +1,31 @@
+== sbt testFull(엔진, 시나리오, 서버). 끝난 코드 0
+poker.scenario.ReplaySuite: 실패 0, 건너뜀 0, 전체 5
+poker.engine.CardSuite: 실패 0, 건너뜀 0, 전체 4
+poker.engine.PotsSuite: 실패 0, 건너뜀 0, 전체 5
+poker.engine.HandEvaluatorSuite: 실패 0, 건너뜀 0, 전체 6
+poker.engine.EngineSuite: 실패 0, 건너뜀 0, 전체 3
+poker.engine.PositionsSuite: 실패 0, 건너뜀 0, 전체 9
+poker.engine.TournamentSuite: 실패 0, 건너뜀 0, 전체 4
+poker.engine.BettingSuite: 실패 0, 건너뜀 0, 전체 8
+poker.engine.ShowdownSuite: 실패 0, 건너뜀 0, 전체 7
+poker.server.UntilSuccessSuite: 실패 0, 건너뜀 0, 전체 1
+poker.server.OldRecordsSuite: 실패 0, 건너뜀 0, 전체 4
+poker.server.SeatViewSuite: 실패 0, 건너뜀 0, 전체 5
+poker.server.HandLogSuite: 실패 0, 건너뜀 0, 전체 5
+poker.server.ScenarioExportSuite: 실패 0, 건너뜀 0, 전체 3
+poker.server.TurnTimeSuite: 실패 0, 건너뜀 0, 전체 9
+poker.server.BackfillSuite: 실패 0, 건너뜀 0, 전체 2
+poker.server.SiteSuite: 실패 0, 건너뜀 0, 전체 1
+poker.server.ConnectionSuite: 실패 0, 건너뜀 0, 전체 14
+poker.server.GameSocketSuite: 실패 0, 건너뜀 0, 전체 4
+poker.server.PersistenceSuite: 실패 0, 건너뜀 0, 전체 4
+poker.server.BotSuite: 실패 0, 건너뜀 0, 전체 3
+poker.server.TestModeSuite: 실패 0, 건너뜀 0, 전체 6
+poker.server.ResultTimeSuite: 실패 0, 건너뜀 0, 전체 4
+poker.server.RoomHttpSuite: 실패 0, 건너뜀 0, 전체 8
+poker.server.StoreRecoverySuite: 실패 0, 건너뜀 0, 전체 2
+합계: 모음 25개, 테스트 126개, 실패 0, 건너뜀 0
+
+== web: pnpm lint && pnpm test. 끝난 코드 0
+ Test Files  9 passed (9)
+      Tests  49 passed (49)

@@ -1,0 +1,434 @@
+{
+ "commit": "de87bd2a1d7286a64d0c0b8076f2ce884d99b0b6",
+ "cases": {
+  "ON01-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 15개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON01-01.json"
+   ],
+   "notes": []
+  },
+  "ON03-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 13개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON03-01.json"
+   ],
+   "notes": []
+  },
+  "ON03-02": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 20개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON03-02.json"
+   ],
+   "notes": []
+  },
+  "ON05-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 12개가 모두 같음. 화면도 두 브라우저에서 확인",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON05-01.json"
+   ],
+   "notes": []
+  },
+  "ON06-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 7개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON06-01.json"
+   ],
+   "notes": []
+  },
+  "ON08-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 7개가 모두 같음. 화면도 두 브라우저에서 확인",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON08-01.json"
+   ],
+   "notes": []
+  },
+  "ON09-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 14개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON09-01.json"
+   ],
+   "notes": []
+  },
+  "ON10-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 21개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON10-01.json"
+   ],
+   "notes": []
+  },
+  "ON11-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 17개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON11-01.json"
+   ],
+   "notes": []
+  },
+  "ON11-02": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 5개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/ON11-02.json"
+   ],
+   "notes": []
+  },
+  "ON12-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 27개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/ON12-01.json"
+   ],
+   "notes": []
+  },
+  "R01-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 13개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R01-01.json"
+   ],
+   "notes": []
+  },
+  "R01-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 23개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R01-02.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R02-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 24개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R02-01.json"
+   ],
+   "notes": []
+  },
+  "R03-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 31개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R03-01.json"
+   ],
+   "notes": []
+  },
+  "R03-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 27개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R03-02.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R03-03": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 13개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R03-03.json"
+   ],
+   "notes": []
+  },
+  "R04-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 25개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R04-01.json"
+   ],
+   "notes": []
+  },
+  "R05-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 26개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R05-01.json"
+   ],
+   "notes": []
+  },
+  "R06-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 28개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R06-01.json"
+   ],
+   "notes": []
+  },
+  "R07-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 32개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R07-01.json"
+   ],
+   "notes": []
+  },
+  "R07-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 37개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R07-02.json"
+   ],
+   "notes": []
+  },
+  "R08-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 27개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R08-01.json"
+   ],
+   "notes": []
+  },
+  "R08-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 32개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R08-02.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R09-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 38개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R09-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R09-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 30개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R09-02.json"
+   ],
+   "notes": []
+  },
+  "R10-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 25개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R10-01.json"
+   ],
+   "notes": []
+  },
+  "R10-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 16개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R10-02.json"
+   ],
+   "notes": []
+  },
+  "R12-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 14개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R12-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R13-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 21개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R13-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R13-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 11개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R13-02.json"
+   ],
+   "notes": []
+  },
+  "R14-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 21개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R14-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R15-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 14개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R15-01.json"
+   ],
+   "notes": []
+  },
+  "R15-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 22개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R15-02.json"
+   ],
+   "notes": []
+  },
+  "R16-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 37개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R16-01.json"
+   ],
+   "notes": []
+  },
+  "R17-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 15개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R17-01.json"
+   ],
+   "notes": []
+  },
+  "R18-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 11개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R18-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R18-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 12개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R18-02.json"
+   ],
+   "notes": []
+  },
+  "R19-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 13개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R19-01.json"
+   ],
+   "notes": []
+  },
+  "R22-01": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 18개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R22-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "R22-02": {
+   "status": "통과",
+   "reason": "엔진에서 기대값 13개가 모두 같음. 테스트 모드 서버에서도 통과",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases/R22-02.json"
+   ],
+   "notes": []
+  },
+  "SEC-01": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값이 같음. 재생 기록에 없는 노출 수는 따로 세어 0건",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/SEC-01.json",
+    "qa/runs/d-integration/evidence/sec-01-exposure.txt"
+   ],
+   "notes": []
+  },
+  "SEC-02": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 16개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/SEC-02.json"
+   ],
+   "notes": []
+  },
+  "SEC-03": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 10개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/SEC-03.json"
+   ],
+   "notes": []
+  },
+  "SEC-04": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 21개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/SEC-04.json"
+   ],
+   "notes": []
+  },
+  "SEC-05": {
+   "status": "통과",
+   "reason": "테스트 모드 서버에서 기대값 14개가 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-server/SEC-05.json"
+   ],
+   "notes": []
+  },
+  "SEC-06": {
+   "status": "통과",
+   "reason": "Docker 기본 실행에서 336개 요청 모두 404. 테스트 모드의 표시는 화면 테스트에서 봄",
+   "evidence": [
+    "qa/runs/d-integration/security/test-address.txt"
+   ],
+   "notes": []
+  },
+  "UI-01": {
+   "status": "통과",
+   "reason": "Chromium과 WebKit의 화면에서 기대값이 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-screen/chromium-UI-01.json"
+   ],
+   "notes": [
+    "화면에서도 확인: 순서표대로 눌러 Chromium과 WebKit에서 통과(커밋 de87bd2, qa/runs/d-integration/evidence/manual/)"
+   ]
+  },
+  "UI-02": {
+   "status": "통과",
+   "reason": "Chromium과 WebKit의 화면에서 기대값이 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-screen/chromium-UI-02.json"
+   ],
+   "notes": []
+  },
+  "UI-03": {
+   "status": "통과",
+   "reason": "Chromium과 WebKit의 화면에서 기대값이 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-screen/chromium-UI-03.json"
+   ],
+   "notes": []
+  },
+  "UI-04": {
+   "status": "통과",
+   "reason": "Chromium과 WebKit의 화면에서 기대값이 모두 같음",
+   "evidence": [
+    "qa/runs/d-integration/evidence/cases-screen/chromium-UI-04.json"
+   ],
+   "notes": []
+  }
+ }
+}

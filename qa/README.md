@@ -8,6 +8,7 @@
 - `runs/a-engine/`: 묶음 A(엔진, 기능 1~8)를 검증한 [보고서](runs/a-engine/report.md)와 결과, 증거, 다시 돌리는 도구입니다.
 - `runs/b-first-game/`: 묶음 B(첫 한 판, 기능 9~15)를 검증하고 고친 뒤 다시 확인한 [보고서](runs/b-first-game/report.md)와 결과, 증거, 다시 돌리는 도구입니다.
 - `runs/c-online/`: 묶음 C(온라인 룰과 마무리, 기능 16~24)와 전체 회귀를 검증하고 고친 뒤 두 번 다시 확인한 [보고서](runs/c-online/report.md)와 결과, 증거, 다시 돌리는 도구입니다.
+- `runs/d-integration/`: QA 빌드 `qa-1`의 통합 QA에서 AI가 맡은 자동 검증의 [보고서](runs/d-integration/report.md)와 [재기 전에 정한 기준](runs/d-integration/criteria.md), 결과, 증거, 도구입니다. Leo가 직접 할 것은 [manual/](runs/d-integration/manual/README.md)에 있고 아직 하지 않았습니다. 결함은 지금까지 18건(닫힘 16, 열림 2)입니다.
 
 | 칸 | 뜻 |
 |---|---|

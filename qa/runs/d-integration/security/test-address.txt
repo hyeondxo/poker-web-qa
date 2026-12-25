@@ -1,0 +1,11 @@
+== /api/test 아래의 요청과 다른 파일 읽기
+요청 336 상태별 {"404":336}
+
+설정 {"testMode":false,"publicUrl":null}
+파일 /../server.args 404 "The requested resource could not be foun"
+파일 /assets/../../etc/passwd 404 "The requested resource could not be foun"
+파일 /assets/%2e%2e/%2e%2e/etc/passwd 404 "The requested resource could not be foun"
+파일 /assets/..%2f..%2fetc%2fpasswd 404 "The requested resource could not be foun"
+파일 /server/test-mode.conf 404 "The requested resource could not be foun"
+파일 /assets/ 404 "The requested resource could not be foun"
+exit 0

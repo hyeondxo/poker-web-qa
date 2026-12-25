@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보이는 높이</title>
+<style>
+body { font: 18px/1.6 system-ui, sans-serif; margin: 0; min-height: 260vh; background: #101318; color: #eef1f6; }
+main { position: fixed; inset: 0 0 auto; padding: 16px; background: #101318; }
+b { font-size: 44px; line-height: 1.1; font-variant-numeric: tabular-nums; } p { margin: 6px 0; }
+button { font: inherit; padding: 6px 14px; } footer { position: absolute; bottom: 24px; padding: 16px; }
+</style>
+</head>
+<body>
+<main>
+<p>지금 보이는 높이</p>
+<p><b id="now"></b></p>
+<p>가장 낮은 값 <span id="low"></span> · 가장 높은 값 <span id="high"></span></p>
+<p>너비 <span id="width"></span></p>
+<p><button type="button" id="reset">다시 재기</button></p>
+<p>아래로 밀어 주소창이 접히게 했다가, 위로 당겨 펼쳐 보세요.</p>
+</main>
+<footer>여기가 끝입니다. 다시 위로 올라가세요.</footer>
+<script>
+let low = Infinity, high = 0;
+const $ = (id) => document.getElementById(id);
+const show = () => {
+  const h = Math.round(innerHeight); low = Math.min(low, h); high = Math.max(high, h);
+  $('now').textContent = h; $('low').textContent = low; $('high').textContent = high; $('width').textContent = innerWidth;
+};
+$('reset').onclick = () => { low = Infinity; high = 0; show(); };
+addEventListener('resize', show); setInterval(show, 200); show();
+</script>
+</body>
+</html>
