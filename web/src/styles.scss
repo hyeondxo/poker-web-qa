@@ -543,6 +543,18 @@ button.primary {
   }
 }
 
+.away {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #d8c690;
+
+  button {
+    white-space: nowrap;
+  }
+}
+
 .sizing {
   display: flex;
   flex-direction: column;

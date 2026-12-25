@@ -27,7 +27,9 @@ export function SeatBox({ seat, style, me, acting, button, rank, won }: Props) {
       ? '폴드'
       : allIn
         ? '올인'
-        : null;
+        : seat.away
+          ? '자리 비움'
+          : null;
   const classes = ['seat', me && 'me', acting && 'acting', (seat.folded || out) && 'dim'];
   return (
     <div

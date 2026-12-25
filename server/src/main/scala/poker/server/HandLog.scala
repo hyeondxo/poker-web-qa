@@ -32,7 +32,8 @@ final case class HandAction(
     street: String,
     action: String,
     amount: Int,
-    paid: Int
+    paid: Int,
+    auto: Option[String] = None
 )
 
 final case class HandRecord(summary: HandSummary, actions: Vector[HandAction])
@@ -56,7 +57,8 @@ object HandRecord:
             street.toString.toLowerCase(java.util.Locale.ROOT),
             Codec.action(act)("action").str,
             total,
-            paid
+            paid,
+            room.autoActions.get(actions.size + 1)
           )
         case (Event.BetReturned(seat, amount), _) =>
           refunds = refunds.updated(seat, refunds.getOrElse(seat, 0) + amount)
@@ -129,7 +131,8 @@ object HandRecord:
       "street" -> a.street,
       "action" -> a.action,
       "amount" -> a.amount,
-      "paid" -> a.paid
+      "paid" -> a.paid,
+      "auto" -> a.auto.fold[ujson.Value](ujson.Null)(ujson.Str(_))
     )
 
 /** 분석용 표. 같은 핸드를 두 번 써도 결과가 같다. */
@@ -187,6 +190,8 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
           "seat int, bot boolean, street text, action text, amount int, paid int, " +
           "PRIMARY KEY ((tournament, hand), seq))"
       )
+      // 서버가 대신한 행동의 이유. 앞 버전이 만든 표에는 없다.
+      _ <- session.executeDDL("ALTER TABLE poker.hand_actions ADD IF NOT EXISTS auto text")
     yield Done
 
   def write(code: String, record: HandRecord): Future[Done] =
@@ -202,7 +207,7 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
         done.flatMap(_ =>
           session.executeWrite(
             "INSERT INTO poker.hand_actions (tournament, hand, seq, seat, bot, street, action, " +
-              "amount, paid) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+              "amount, paid, auto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             code,
             hand,
             Integer.valueOf(a.seq),
@@ -211,7 +216,8 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
             a.street,
             a.action,
             Integer.valueOf(a.amount),
-            Integer.valueOf(a.paid)
+            Integer.valueOf(a.paid),
+            a.auto.orNull
           )
         )
       }
@@ -228,7 +234,7 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
     ready()
       .flatMap(_ =>
         session.selectAll(
-          "SELECT seq, seat, bot, street, action, amount, paid FROM poker.hand_actions " +
+          "SELECT seq, seat, bot, street, action, amount, paid, auto FROM poker.hand_actions " +
             "WHERE tournament = ? AND hand = ?",
           code,
           Integer.valueOf(hand)
@@ -244,7 +250,8 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
               row.getString("street"),
               row.getString("action"),
               row.getInt("amount"),
-              row.getInt("paid")
+              row.getInt("paid"),
+              Option(row.getString("auto"))
             )
           )
         ).toVector

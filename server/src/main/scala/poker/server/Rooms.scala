@@ -62,6 +62,9 @@ final class RoomService(rooms: ActorRef[Rooms.Deliver], dice: Dice, handLog: Han
   ): Future[Either[RoomError, Unit]] =
     existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _)))
 
+  def comeBack(code: String, token: String): Future[Either[RoomError, Unit]] =
+    existing(code)(c => ask(c, Msg.Return(token, _)))
+
   def subscribe(
       code: String,
       token: String,

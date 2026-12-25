@@ -27,15 +27,24 @@ final case class Ticket(code: String, seat: Int, token: String)
   * @param botDelayMillis
   *   봇이 행동하기 전에 기다리는 시간의 범위
   * @param now
-  *   지금 시각(밀리초). 레벨 시간은 이것으로만 잰다.
+  *   지금 시각(밀리초). 서버가 시간을 재는 것은 모두 이것으로 한다. 저장해 두고 비교하므로 1970년부터의 시각이다.
+  * @param tickMillis
+  *   시간이 다 됐는지 살피는 간격. 0이면 스스로 살피지 않고 `Msg.Tick`을 받을 때만 살핀다(시계를 직접 움직일 때).
   */
 final case class Env(
     dice: Dice,
     handLog: HandLog,
     handPauseMillis: Long = 4000,
     botDelayMillis: (Long, Long) = (1000, 2000),
-    now: () => Long = () => System.nanoTime() / 1_000_000
+    now: () => Long = Env.systemClock,
+    tickMillis: Long = 200
 )
+
+object Env:
+  /** 켠 때의 시각에서 뒤로 가지 않는 시계로 잰다. */
+  val systemClock: () => Long =
+    val started = System.currentTimeMillis() - System.nanoTime() / 1_000_000
+    () => started + System.nanoTime() / 1_000_000
 
 object TournamentActor:
   enum Msg:
@@ -55,6 +64,12 @@ object TournamentActor:
         replyTo: ActorRef[Either[RoomError, Unit]]
     )
     case Get(replyTo: ActorRef[Either[RoomError, Room]])
+
+    /** 자리 비움에서 "돌아오기"를 누름 */
+    case Return(token: String, replyTo: ActorRef[Either[RoomError, Unit]])
+
+    /** 시간이 다 됐는지 살핀다 */
+    case Tick
 
     /** 화면 하나를 붙인다. 붙으면 지금 상태를 곧바로 보낸다. */
     case Subscribe(
@@ -88,6 +103,7 @@ object TournamentActor:
     private var screens = Map.empty[ActorRef[String], String]
 
     def behavior: Behavior[Msg] =
+      if env.tickMillis > 0 then timers.startTimerWithFixedDelay(Msg.Tick, env.tickMillis.millis)
       EventSourcedBehavior[Msg, RoomEvent, Room](
         PersistenceId("tournament", code),
         Room.empty,
@@ -141,13 +157,30 @@ object TournamentActor:
             case Right(events) => save(events).thenReply(replyTo)(_ => Right(()))
 
         case Msg.Act(token, hand, turn, action, replyTo) =>
-          seatOf(room, token).flatMap { seat =>
-            Room.act(room, seat, hand, turn, action)
-          } match
-            case Left(error)   => Effect.reply(replyTo)(Left(error))
-            case Right(events) =>
-              val time = elapsed(room)
-              save(time ++ events).thenReply(replyTo)(_ => Right(()))
+          val time = elapsed(room)
+          val timed = time.foldLeft(room)(_.apply(_))
+          seatOf(room, token) match
+            case Left(error) => Effect.reply(replyTo)(Left(error))
+            // 받은 때에 시간이 다 됐으면 늦은 행동이다(ON09).
+            case Right(seat) if due(timed, 0).contains(seat) =>
+              save(time ++ Room.forced(timed, seat))
+                .thenReply(replyTo)(_ => Left(RoomError.TooLate))
+            case Right(seat) =>
+              Room.act(timed, seat, hand, turn, action) match
+                case Left(error)   => Effect.reply(replyTo)(Left(error))
+                case Right(events) => save(time ++ events).thenReply(replyTo)(_ => Right(()))
+
+        case Msg.Return(token, replyTo) =>
+          seatOf(room, token) match
+            case Left(error) => Effect.reply(replyTo)(Left(error))
+            case Right(seat) =>
+              save(Room.comeBack(room, seat)).thenReply(replyTo)(_ => Right(()))
+
+        case Msg.Tick =>
+          due(room, env.now() - since).fold(Effect.none[RoomEvent, Room]) { seat =>
+            val time = elapsed(room)
+            save(time ++ Room.forced(time.foldLeft(room)(_.apply(_)), seat))
+          }
 
         case Msg.Subscribe(token, screen, replyTo) =>
           seatOf(room, token) match
@@ -155,8 +188,11 @@ object TournamentActor:
             case Right(seat) =>
               screens = screens.updated(screen, hashToken(token))
               context.watchWith(screen, Msg.Unsubscribe(screen))
-              screen ! viewOf(room, seat)
-              Effect.reply(replyTo)(Right(seat))
+              val back = Room.comeBack(room, seat)
+              if back.isEmpty then
+                screen ! viewOf(room, seat)
+                Effect.reply(replyTo)(Right(seat))
+              else save(back).thenReply(replyTo)(_ => Right(seat))
 
         case Msg.Unsubscribe(screen) =>
           screens = screens.removed(screen)
@@ -208,7 +244,18 @@ object TournamentActor:
       event match
         case RoomEvent.Started(_)                               => true
         case RoomEvent.Game(_: poker.engine.Event.TimeAdvanced) => true
+        case RoomEvent.TurnSpent(_)                             => true
         case _                                                  => false
+
+    /** 서버가 대신 행동해야 하는 자리. 자리 비움이면 바로, 아니면 30초와 추가 시간을 다 썼을 때다(ON02, ON03).
+      *
+      * @param passed
+      *   `room`에 아직 넣지 않은 시간
+      */
+    private def due(room: Room, passed: Long): Option[Int] =
+      room.humanToAct.filter(seat =>
+        room.away(seat) || passed >= room.turnRemainingMillis + room.extraMillis(seat)
+      )
 
     private def elapsed(room: Room): Vector[RoomEvent] =
       Room.advance(room, (env.now() - since).max(0))

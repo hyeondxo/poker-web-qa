@@ -82,3 +82,19 @@ test('내 차례가 아니면 버튼이 없다', () => {
 
   expect(screen.queryByTestId('action-call')).toBeNull();
 });
+
+test('자리 비움이면 돌아오기 버튼이 있고, 누르면 return을 보낸다', () => {
+  const send = vi.fn();
+  const state = playingState({ legal: null, toAct: 2 });
+  render(
+    <ActionBar
+      state={{ ...state, seats: state.seats.map((s) => ({ ...s, away: s.seat === 1 })) }}
+      receivedAt={1}
+      rejection={null}
+      send={send}
+    />,
+  );
+
+  fireEvent.click(screen.getByTestId('return-button'));
+  expect(send).toHaveBeenCalledWith({ type: 'return' });
+});

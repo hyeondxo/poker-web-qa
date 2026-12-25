@@ -10,7 +10,8 @@ import poker.engine.*
   * `Version`을 올리고 옛 버전을 읽는 길을 남긴다.
   */
 object Codec:
-  val Version = 1
+  /** 2: 차례의 시간, 추가 시간, 자리 비움. 1의 기록은 그 값이 처음 값인 것으로 읽는다. */
+  val Version = 2
 
   def event(value: RoomEvent): ujson.Obj =
     val json = value match
@@ -20,18 +21,29 @@ object Codec:
       case RoomEvent.Unseated(seat) => ujson.Obj("type" -> "unseated", "seat" -> seat)
       case RoomEvent.Started(seed)  => ujson.Obj("type" -> "started", "botSeed" -> seed.toString)
       case RoomEvent.Game(happened) => ujson.Obj("type" -> "game", "event" -> gameEvent(happened))
+      case RoomEvent.TurnSpent(millis) =>
+        ujson.Obj("type" -> "turnSpent", "millis" -> millis.toDouble)
+      case RoomEvent.TimedOut(seat)  => ujson.Obj("type" -> "timedOut", "seat" -> seat)
+      case RoomEvent.AwayActed(seat) => ujson.Obj("type" -> "awayActed", "seat" -> seat)
+      case RoomEvent.Chose(seat)     => ujson.Obj("type" -> "chose", "seat" -> seat)
+      case RoomEvent.Returned(seat)  => ujson.Obj("type" -> "returned", "seat" -> seat)
     json("v") = Version
     json
 
   def readEvent(json: ujson.Value): RoomEvent =
     checkVersion(json)
     json("type").str match
-      case "created"  => RoomEvent.Created(int(json("levelSec")))
-      case "seated"   => RoomEvent.Seated(int(json("seat")), readPlayer(json("player")))
-      case "unseated" => RoomEvent.Unseated(int(json("seat")))
-      case "started"  => RoomEvent.Started(json("botSeed").str.toLong)
-      case "game"     => RoomEvent.Game(readGameEvent(json("event")))
-      case other      => sys.error(s"모르는 기록 $other")
+      case "created"   => RoomEvent.Created(int(json("levelSec")))
+      case "seated"    => RoomEvent.Seated(int(json("seat")), readPlayer(json("player")))
+      case "unseated"  => RoomEvent.Unseated(int(json("seat")))
+      case "started"   => RoomEvent.Started(json("botSeed").str.toLong)
+      case "game"      => RoomEvent.Game(readGameEvent(json("event")))
+      case "turnSpent" => RoomEvent.TurnSpent(json("millis").num.toLong)
+      case "timedOut"  => RoomEvent.TimedOut(int(json("seat")))
+      case "awayActed" => RoomEvent.AwayActed(int(json("seat")))
+      case "chose"     => RoomEvent.Chose(int(json("seat")))
+      case "returned"  => RoomEvent.Returned(int(json("seat")))
+      case other       => sys.error(s"모르는 기록 $other")
 
   /** 스냅샷 */
   def room(value: Room): ujson.Obj =
@@ -44,23 +56,38 @@ object Codec:
       "host" -> optional(value.host)(ujson.Num(_)),
       "botSeed" -> optional(value.botSeed)(seed => ujson.Str(seed.toString)),
       "game" -> gameState(value.game),
-      "handEvents" -> ujson.Arr.from(value.handEvents.map(gameEvent))
+      "handEvents" -> ujson.Arr.from(value.handEvents.map(gameEvent)),
+      "turnMs" -> value.turnRemainingMillis.toDouble,
+      "extraSpentMs" -> longMap(value.extraSpentMillis),
+      "timeouts" -> intMap(value.timeouts),
+      "away" -> ints(value.away.toVector.sorted),
+      "auto" -> stringMap(value.autoActions)
     )
 
   def readRoom(json: ujson.Value): Room =
     checkVersion(json)
+    val fields = json.obj
+    def added[A](name: String, fallback: A)(read: ujson.Value => A): A =
+      fields.get(name).fold(fallback)(read)
     Room(
       int(json("levelSec")),
       SortedMap.from(json("seats").arr.map(e => int(e(0)) -> readPlayer(e(1)))),
       json("host").numOpt.map(_.toInt),
       json("botSeed").strOpt.map(_.toLong),
       readGameState(json("game")),
-      json("handEvents").arr.map(readGameEvent).toVector
+      json("handEvents").arr.map(readGameEvent).toVector,
+      added("turnMs", Room.TurnMillis)(_.num.toLong),
+      added("extraSpentMs", Map.empty[Int, Long])(
+        _.obj.map((k, v) => k.toInt -> v.num.toLong).toMap
+      ),
+      added("timeouts", Map.empty[Int, Int])(readIntMap),
+      added("away", Set.empty[Int])(readInts(_).toSet),
+      added("auto", Map.empty[Int, String])(_.obj.map((k, v) => k.toInt -> v.str).toMap)
     )
 
   private def checkVersion(json: ujson.Value): Unit =
     val version = int(json("v"))
-    require(version == Version, s"읽을 수 없는 기록 버전 $version")
+    require(version >= 1 && version <= Version, s"읽을 수 없는 기록 버전 $version")
 
   private def playerJson(player: Player): ujson.Obj =
     ujson.Obj(
@@ -88,6 +115,16 @@ object Codec:
   private def readInts(json: ujson.Value): Vector[Int] = json.arr.map(int).toVector
 
   private def intMap(values: Map[Int, Int]): ujson.Obj =
+    val json = ujson.Obj()
+    values.toVector.sortBy(_._1).foreach((key, value) => json(key.toString) = value)
+    json
+
+  private def longMap(values: Map[Int, Long]): ujson.Obj =
+    val json = ujson.Obj()
+    values.toVector.sortBy(_._1).foreach((key, value) => json(key.toString) = value.toDouble)
+    json
+
+  private def stringMap(values: Map[Int, String]): ujson.Obj =
     val json = ujson.Obj()
     values.toVector.sortBy(_._1).foreach((key, value) => json(key.toString) = value)
     json
