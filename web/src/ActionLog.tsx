@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cardText, type Money } from './format';
 import type { GameState, HandEvent } from './types';
 
@@ -46,16 +46,33 @@ function lines(event: HandEvent, name: (seat: number) => string, money: Money): 
 /** 지금 핸드의 행동 기록. 상태에 든 사건만 그리므로 건너뛴 핸드가 있어도 틀린 내용이 남지 않는다. */
 export function ActionLog({ state, money }: { state: GameState; money: Money }) {
   const list = useRef<HTMLOListElement>(null);
+  // 좁은 화면에서는 접어 둔다. 넓은 화면은 이 값과 관계없이 늘 보인다(styles.scss).
+  const [open, setOpen] = useState(false);
   const events = state.hand?.events ?? [];
   useEffect(() => {
     if (list.current) list.current.scrollTop = list.current.scrollHeight;
-  }, [events.length]);
+  }, [events.length, open]);
   if (!state.hand) return null;
   const name = (seat: number) =>
     state.seats.find((s) => s.seat === seat)?.nickname ?? `${String(seat)}번`;
   return (
-    <section className="log" data-testid="action-log" data-hand={state.hand.number}>
-      <h2>핸드 #{state.hand.number} 기록</h2>
+    <section
+      className={open ? 'log open' : 'log'}
+      data-testid="action-log"
+      data-hand={state.hand.number}
+    >
+      <h2>
+        <button
+          type="button"
+          data-testid="action-log-toggle"
+          aria-expanded={open}
+          onClick={() => {
+            setOpen(!open);
+          }}
+        >
+          핸드 #{state.hand.number} 기록
+        </button>
+      </h2>
       <ol ref={list}>
         {events.flatMap((event, index) =>
           lines(event, name, money).map((line, part) => (
