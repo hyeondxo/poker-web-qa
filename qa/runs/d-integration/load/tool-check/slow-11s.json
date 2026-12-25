@@ -1,0 +1,72 @@
+{
+ "표시": "로컬 결과. 봇도 같은 컴퓨터에서 돈다",
+ "started": "2026-12-25T09:01:31.681Z",
+ "measuredFrom": "2026-12-25T09:01:34.826Z",
+ "tables": 2,
+ "seconds": 35,
+ "prepareMs": 145,
+ "warmSeconds": 3,
+ "maxSockets": 12,
+ "all": {
+  "count": 48,
+  "p50": 10.2,
+  "p95": 13.7,
+  "p99": 17.6,
+  "max": 17.6
+ },
+ "perMinute": [
+  {
+   "count": 48,
+   "p50": 10.2,
+   "p95": 13.7,
+   "p99": 17.6,
+   "max": 17.6
+  }
+ ],
+ "warmup": {
+  "count": 8,
+  "p50": 10.4,
+  "p95": 22.4,
+  "p99": 22.4,
+  "max": 22.4
+ },
+ "choice": {
+  "call": 27,
+  "raise": 1,
+  "fold": 2,
+  "check": 25,
+  "bet": 3
+ },
+ "roomsMade": 2,
+ "roomsFinished": 0,
+ "belowTargetMs": 0,
+ "errors": 2,
+ "errorKinds": {
+  "응답 없음": 2
+ },
+ "errorList": [
+  {
+   "kind": "응답 없음",
+   "at": 30864,
+   "action": "check"
+  },
+  {
+   "kind": "응답 없음",
+   "at": 45943,
+   "action": "call"
+  }
+ ],
+ "hands": 2,
+ "missing": 0,
+ "extra": 0,
+ "wrongSum": 0,
+ "autoActions": 0,
+ "tool": {
+  "cpuPercent": 1,
+  "eventLoopDelayMs": {
+   "p95": 6.3,
+   "p99": 6.5,
+   "max": 9
+  }
+ }
+}

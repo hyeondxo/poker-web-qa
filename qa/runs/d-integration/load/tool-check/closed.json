@@ -1,0 +1,67 @@
+{
+ "표시": "로컬 결과. 봇도 같은 컴퓨터에서 돈다",
+ "started": "2026-12-25T09:01:31.687Z",
+ "measuredFrom": "2026-12-25T09:01:34.830Z",
+ "tables": 2,
+ "seconds": 35,
+ "prepareMs": 142,
+ "warmSeconds": 3,
+ "maxSockets": 12,
+ "all": {
+  "count": 45,
+  "p50": 8.5,
+  "p95": 12.7,
+  "p99": 16.5,
+  "max": 16.5
+ },
+ "perMinute": [
+  {
+   "count": 45,
+   "p50": 8.5,
+   "p95": 12.7,
+   "p99": 16.5,
+   "max": 16.5
+  }
+ ],
+ "warmup": {
+  "count": 8,
+  "p50": 7.7,
+  "p95": 9,
+  "p99": 9,
+  "max": 9
+ },
+ "choice": {
+  "call": 27,
+  "raise": 2,
+  "fold": 3,
+  "check": 18,
+  "bet": 3
+ },
+ "roomsMade": 2,
+ "roomsFinished": 0,
+ "belowTargetMs": 0,
+ "errors": 1,
+ "errorKinds": {
+  "연결 끊김": 1
+ },
+ "errorList": [
+  {
+   "kind": "연결 끊김",
+   "at": 8088,
+   "code": 1006
+  }
+ ],
+ "hands": 2,
+ "missing": 0,
+ "extra": 0,
+ "wrongSum": 0,
+ "autoActions": 0,
+ "tool": {
+  "cpuPercent": 1,
+  "eventLoopDelayMs": {
+   "p95": 6.3,
+   "p99": 6.4,
+   "max": 10.1
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "표시": "로컬 결과. 봇도 같은 컴퓨터에서 돈다",
+ "started": "2026-12-25T09:03:20.031Z",
+ "measuredFrom": "2026-12-25T09:03:51.185Z",
+ "tables": 50,
+ "seconds": 300,
+ "prepareMs": 1153,
+ "warmSeconds": 30,
+ "maxSockets": 312,
+ "all": {
+  "count": 13656,
+  "p50": 4.5,
+  "p95": 8.6,
+  "p99": 14.2,
+  "max": 30.4
+ },
+ "perMinute": [
+  {
+   "count": 2894,
+   "p50": 4.4,
+   "p95": 8.8,
+   "p99": 14.2,
+   "max": 24.5
+  },
+  {
+   "count": 2651,
+   "p50": 4.7,
+   "p95": 8.7,
+   "p99": 14.1,
+   "max": 22.9
+  },
+  {
+   "count": 2673,
+   "p50": 4.6,
+   "p95": 8.6,
+   "p99": 14.4,
+   "max": 30.4
+  },
+  {
+   "count": 2740,
+   "p50": 4.5,
+   "p95": 8.3,
+   "p99": 14.4,
+   "max": 20.9
+  },
+  {
+   "count": 2698,
+   "p50": 4.5,
+   "p95": 8.4,
+   "p99": 14.2,
+   "max": 26.3
+  }
+ ],
+ "warmup": {
+  "count": 1602,
+  "p50": 3.8,
+  "p95": 8.5,
+  "p99": 14.6,
+  "max": 68
+ },
+ "choice": {
+  "call": 4461,
+  "fold": 875,
+  "raise": 558,
+  "check": 8618,
+  "bet": 746
+ },
+ "roomsMade": 72,
+ "roomsFinished": 22,
+ "belowTargetMs": 895,
+ "errors": 0,
+ "errorKinds": {},
+ "errorList": [],
+ "hands": 1204,
+ "missing": 0,
+ "extra": 0,
+ "wrongSum": 0,
+ "autoActions": 0,
+ "tool": {
+  "cpuPercent": 5,
+  "eventLoopDelayMs": {
+   "p95": 6.4,
+   "p99": 6.7,
+   "max": 15.7
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "attempts": {
+  "old": {
+   "accepted": false,
+   "reason": "REPLACED_TAB"
+  }
+ },
+ "marks": {
+  "after": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 180
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2d",
+     "2s"
+    ],
+    "2": [
+     "2c",
+     "2h"
+    ]
+   },
+   "stacks": {
+    "1": 2950,
+    "2": 2900
+   },
+   "potTotal": 150,
+   "toAct": 1,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 100,
+    "bet": null,
+    "raiseTo": {
+     "min": 200,
+     "max": 3000
+    }
+   },
+   "turnRemainingSec": 30,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "flop": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 180
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "flop",
+   "board": [
+    "3c",
+    "3d",
+    "3h"
+   ],
+   "hole": {
+    "1": [
+     "2d",
+     "2s"
+    ],
+    "2": [
+     "2c",
+     "2h"
+    ]
+   },
+   "stacks": {
+    "1": 2900,
+    "2": 2900
+   },
+   "potTotal": 200,
+   "toAct": 2,
+   "legal": {
+    "fold": false,
+    "check": true,
+    "callTo": null,
+    "bet": {
+     "min": 100,
+     "max": 2900
+    },
+    "raiseTo": null
+   },
+   "turnRemainingSec": 30,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "end": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 180
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "flop",
+   "board": [
+    "3c",
+    "3d",
+    "3h"
+   ],
+   "hole": {
+    "1": [
+     "2d",
+     "2s"
+    ],
+    "2": [
+     "2c",
+     "2h"
+    ]
+   },
+   "stacks": {
+    "1": 2900,
+    "2": 2900
+   },
+   "potTotal": 200,
+   "toAct": 2,
+   "legal": {
+    "fold": false,
+    "check": true,
+    "callTo": null,
+    "bet": {
+     "min": 100,
+     "max": 2900
+    },
+    "raiseTo": null
+   },
+   "turnRemainingSec": 30,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  }
+ },
+ "hands": []
+}

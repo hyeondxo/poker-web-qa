@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>판정 표</title>
+<style>
+:root { color-scheme: light dark; --line: light-dark(#d5d9e0, #3a3f4a); --soft: light-dark(#f4f6f9, #1d2026); --on: light-dark(#1f5fbf, #7db0ff); --onText: light-dark(#fff, #10131a); --warn: light-dark(#a33c00, #ffb38a); }
+* { box-sizing: border-box; }
+body { font: 15px/1.55 system-ui, sans-serif; margin: 0; background: light-dark(#fff, #14161b); color: light-dark(#1c2027, #e6e9ef); }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 20px 80px; }
+h1 { font-size: 24px; margin: 0 0 8px; } h2 { font-size: 18px; margin: 32px 0 8px; }
+.bar { position: sticky; top: 0; z-index: 1; background: light-dark(#fff, #14161b); border-bottom: 1px solid var(--line); padding: 10px 0; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.count { font-variant-numeric: tabular-nums; }
+button { font: inherit; padding: 4px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); color: inherit; cursor: pointer; }
+button[aria-pressed=true] { background: var(--on); border-color: var(--on); color: var(--onText); font-weight: 600; }
+button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+article { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin: 12px 0; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 8px 28px; }
+article h3 { margin: 0; font-size: 16px; grid-column: 1 / -1; } article h3 small { font-weight: 400; opacity: .75; margin-left: 8px; }
+p, ul, ol { margin: 4px 0; } ul, ol { padding-left: 20px; } summary { cursor: pointer; }
+.pick { margin: 0 0 10px; } .pick > span { display: block; font-size: 13px; opacity: .8; margin-bottom: 3px; } .pick button { margin-right: 4px; }
+textarea { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; background: var(--soft); color: inherit; }
+.path { font: 12px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; opacity: .8; } .warn { color: var(--warn); } .warn:empty { display: none; }
+@media (max-width: 800px) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>테스트 케이스 51개의 검수와 최종 판정</h1>
+<p>케이스마다 두 가지를 고릅니다. 상황을 읽고 답을 먼저 떠올린 뒤 "기대 결과"를 펴는 것을 권합니다. 헷갈리는 것부터 놓았습니다.</p>
+<ul>
+<li><b>케이스 검수:</b> 상황과 기대 결과가 룰북에 맞는지. 맞으면 채택, 고칠 것이 있으면 수정(무엇을 바꿀지 메모), 필요 없으면 삭제(이유를 메모)</li>
+<li><b>최종 판정:</b> 게임의 결과가 기대 결과와 같은지. 근거가 모자라거나 룰이 헷갈리면 확인 필요</li>
+</ul>
+<p>고른 것은 이 브라우저에 저장됩니다. 고른 단추를 다시 누르면 취소됩니다. ★은 순서표로 직접 실행할 10개입니다. AI의 결과는 커밋 <code id="commit"></code>(QA 빌드 <code>qa-1</code>)에서 통합 QA의 전체 회귀로 나온 것입니다.</p>
+<p class="warn" id="storage" role="alert"></p>
+<div class="bar">
+<span class="count" id="count"></span>
+<button type="button" id="left" aria-pressed="false">안 고른 것만 보기</button>
+<button type="button" id="open">기대 결과 모두 펴기</button>
+<button type="button" id="copy">전체를 글로 복사</button>
+<span id="copied" role="status"></span>
+</div>
+<div id="list"></div>
+<h2>글로 옮기기</h2>
+<p>복사가 막히면 아래 칸의 글을 직접 골라 복사합니다. 다른 브라우저나 옮긴 파일에서 이어 하려면 복사해 둔 글을 이 칸에 붙여 넣고 "글에서 불러오기"를 누릅니다.</p>
+<textarea id="text" rows="12" aria-label="전체를 글로 옮긴 것" spellcheck="false"></textarea>
+<p><button type="button" id="load">글에서 불러오기</button> <span id="loaded" role="status"></span></p>
+</main>
+<script>
+const data = /*DATA*/null;
+const KEY = 'poker-web-qa.verdict.v1', NONE = '미선택';
+const kinds = { review: ['케이스 검수', ['채택', '수정', '삭제']], verdict: ['최종 판정', ['Pass', 'Fail', '확인 필요']] };
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const list = (tag, items) => el(tag, {}, ...items.map((x) => el('li', { textContent: x })));
+let picks = {}, onlyLeft = false;
+const blocked = '이 브라우저가 저장을 막았습니다. 창을 닫으면 고른 것이 사라지니 닫기 전에 글로 복사해 두세요.';
+try { picks = JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { $('storage').textContent = blocked; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch { $('storage').textContent = blocked; } refresh(); };
+const of = (id) => (picks[id] ??= {});
+$('commit').textContent = data.commit;
+
+const views = data.rows.map((r) => {
+  const buttons = [], changed = el('p', { className: 'warn' });
+  const picker = (kind) => el('div', { className: 'pick', role: 'group', ariaLabel: `${r.id} ${kinds[kind][0]}` }, el('span', { textContent: kinds[kind][0] }), ...kinds[kind][1].map((value) => {
+    const b = el('button', { type: 'button', textContent: value }); buttons.push([b, kind, value]);
+    b.onclick = () => { const p = of(r.id); p[kind] = p[kind] === value ? undefined : value; if (kind === 'verdict') p.seen = p.verdict && r.ai.status; save(); };
+    return b;
+  }));
+  const memo = el('textarea', { rows: 2, placeholder: '메모', ariaLabel: `${r.id} 메모` }); memo.oninput = () => { of(r.id).memo = memo.value; save(); };
+  const expected = el('details', { className: 'expected' }, el('summary', { textContent: '기대 결과' }), list('ul', r.expected), ...(r.why ? [el('p', { textContent: `왜 봐야 하는지: ${r.why}` })] : []));
+  const node = el('article', { id: r.id },
+    el('h3', {}, `${r.star ? '★ ' : ''}${r.id} ${r.title}`, el('small', { textContent: `${r.priority} · 근거 ${r.rules.join(', ')}` })),
+    el('div', {}, el('p', { textContent: r.situation }), el('details', {}, el('summary', { textContent: '패, 칩, 절차' }), list('ul', r.pre), list('ol', r.steps)), expected,
+      el('p', {}, el('b', { textContent: `AI의 결과: ${r.ai.status}` }), ` ${r.ai.reason}`), ...r.ai.notes.map((x) => el('p', { textContent: x })), ...r.ai.evidence.map((x) => el('div', { className: 'path', textContent: x }))),
+    el('div', {}, picker('review'), picker('verdict'), memo, changed));
+  return { r, node, memo, buttons, changed, expected };
+});
+for (const [first, title] of [[true, '먼저 볼 것'], [false, '나머지']]) $('list').append(el('h2', { textContent: `${title} (${views.filter((v) => v.r.first === first).length}개)` }), ...views.filter((v) => v.r.first === first).map((v) => v.node));
+
+const tally = (kind) => [...kinds[kind][1], NONE].map((v) => `${v} ${data.rows.filter((r) => (picks[r.id]?.[kind] ?? NONE) === v).length}`).join(' · ');
+const asText = () => [`판정 표 (케이스 ${data.rows.length}개, AI 결과의 커밋 ${data.commit})`, `케이스 검수: ${tally('review')}`, `최종 판정: ${tally('verdict')}`, '',
+  ...data.rows.map(({ id }) => { const p = picks[id] ?? {}, memo = (p.memo ?? '').replace(/\s*\n\s*/g, ' / ').trim(); return `${id} | 검수: ${p.review ?? NONE} | 판정: ${p.verdict ?? NONE}${memo ? ` | 메모: ${memo}` : ''}`; })].join('\n');
+function refresh() {
+  for (const { r, node, memo, buttons, changed } of views) {
+    const p = picks[r.id] ?? {}; for (const [b, kind, value] of buttons) b.ariaPressed = String(p[kind] === value);
+    if (memo.value !== (p.memo ?? '')) memo.value = p.memo ?? '';
+    node.hidden = onlyLeft && !!p.review && !!p.verdict; node.style.display = node.hidden ? 'none' : '';
+    changed.textContent = p.verdict && p.seen && p.seen !== r.ai.status ? `판정을 고른 뒤 AI의 결과가 "${p.seen}"에서 "${r.ai.status}"(으)로 바뀌었습니다.` : '';
+  }
+  $('count').textContent = `검수 ${data.rows.filter((r) => picks[r.id]?.review).length}/${data.rows.length} · 판정 ${data.rows.filter((r) => picks[r.id]?.verdict).length}/${data.rows.length}`;
+  $('copied').textContent = ''; $('text').value = asText();
+}
+$('left').onclick = () => { onlyLeft = !onlyLeft; $('left').ariaPressed = String(onlyLeft); refresh(); };
+$('open').onclick = () => { const open = !views.every((v) => v.expected.open); for (const v of views) v.expected.open = open; $('open').textContent = open ? '기대 결과 모두 접기' : '기대 결과 모두 펴기'; };
+$('copy').onclick = async () => {
+  const box = $('text'); box.value = asText(); let done = false;
+  try { await navigator.clipboard.writeText(box.value); done = true; } catch { box.focus(); box.select(); try { done = document.execCommand('copy'); } catch { done = false; } }
+  if (!done) { box.scrollIntoView({ block: 'center' }); box.focus(); box.select(); }
+  $('copied').textContent = done ? '복사했습니다.' : '복사가 막혔습니다. 아래 칸에 골라 둔 글을 Cmd+C로 복사하세요.';
+};
+$('load').onclick = () => {
+  const found = {}, bad = [];
+  for (const line of $('text').value.split('\n')) {
+    const m = /^(\S+) \| 검수: (.+?) \| 판정: (.+?)(?: \| 메모: (.*))?$/.exec(line.trim()); if (!m) continue;
+    const row = data.rows.find((r) => r.id === m[1]), ok = (kind, v) => v === NONE || kinds[kind][1].includes(v);
+    if (!row || !ok('review', m[2]) || !ok('verdict', m[3])) { bad.push(m[1]); continue; }
+    found[m[1]] = { review: m[2] === NONE ? undefined : m[2], verdict: m[3] === NONE ? undefined : m[3], memo: m[4], seen: m[3] === NONE ? undefined : row.ai.status };
+  }
+  const n = Object.keys(found).length;
+  if (!n || bad.length) { $('loaded').textContent = bad.length ? `읽지 못한 줄이 있어 바꾸지 않았습니다: ${bad.join(', ')}` : '불러올 줄이 없습니다.'; return; }
+  if (Object.values(picks).some((p) => p.review || p.verdict || p.memo) && !confirm(`지금 고른 것을 글의 ${n}개로 바꿀까요?`)) return;
+  picks = { ...picks, ...found }; save(); $('loaded').textContent = `${n}개를 불러왔습니다.`;
+};
+refresh();
+</script>
+</body>
+</html>

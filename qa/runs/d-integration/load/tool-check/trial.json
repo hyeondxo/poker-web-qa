@@ -1,0 +1,59 @@
+{
+ "표시": "로컬 결과. 봇도 같은 컴퓨터에서 돈다",
+ "started": "2026-12-25T09:00:32.806Z",
+ "measuredFrom": "2026-12-25T09:00:38.168Z",
+ "tables": 3,
+ "seconds": 30,
+ "prepareMs": 363,
+ "warmSeconds": 5,
+ "maxSockets": 18,
+ "all": {
+  "count": 95,
+  "p50": 9.8,
+  "p95": 15.8,
+  "p99": 33.4,
+  "max": 33.4
+ },
+ "perMinute": [
+  {
+   "count": 95,
+   "p50": 9.8,
+   "p95": 15.8,
+   "p99": 33.4,
+   "max": 33.4
+  }
+ ],
+ "warmup": {
+  "count": 19,
+  "p50": 11.1,
+  "p95": 21.9,
+  "p99": 21.9,
+  "max": 21.9
+ },
+ "choice": {
+  "call": 52,
+  "fold": 6,
+  "check": 47,
+  "bet": 5,
+  "raise": 4
+ },
+ "roomsMade": 3,
+ "roomsFinished": 0,
+ "belowTargetMs": 0,
+ "errors": 0,
+ "errorKinds": {},
+ "errorList": [],
+ "hands": 6,
+ "missing": 0,
+ "extra": 0,
+ "wrongSum": 0,
+ "autoActions": 0,
+ "tool": {
+  "cpuPercent": 1,
+  "eventLoopDelayMs": {
+   "p95": 6.3,
+   "p99": 6.6,
+   "max": 19.6
+  }
+ }
+}

@@ -1,0 +1,130 @@
+== 방의 규칙과 잘못된 요청
+## 닉네임
+[같음] 만들기 "가" (기대 200 ok) → 200 ok
+[같음] 만들기 "1234567890" (기대 200 ok) → 200 ok
+[같음] 만들기 "가나다라마바사아자차" (기대 200 ok) → 200 ok
+[같음] 만들기 "12345678901" (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 "" (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 "   " (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 "  홍길동  " (기대 200 ok) → 200 ok
+[같음] 만들기 " 1234567890 " (기대 200 ok) → 200 ok
+[같음] 만들기 "😀" (기대 200 ok) → 200 ok
+[같음] 만들기 "😀😀😀😀😀😀😀😀😀😀" (기대 200 ok) → 200 ok
+[같음] 만들기 "😀😀😀😀😀😀😀😀😀😀😀" (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 "👨‍👩‍👧‍👦" (기대 200 ok) → 200 ok
+[같음] 만들기 "👨‍👩‍👧‍👦👨‍👩‍👧‍👦" (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 "　" (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 "​" (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[같음] 만들기 " " (기대 400 INVALID_NICKNAME) → 400 INVALID_NICKNAME
+[정해지지 않음] "a\nb" → 400 INVALID_NICKNAME
+[같음] 만들기 "<b>x</b>" (기대 200 ok) → 200 ok
+[같음] 만들기 5 (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] 만들기 null (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] 앞뒤 빈칸을 뺀 이름 → [{"seat":1,"nickname":"Kim","bot":false}]
+[같음] 겹침 "Kim" (기대 409 DUPLICATE_NICKNAME) → 409 DUPLICATE_NICKNAME
+[같음] 겹침 "kim" (기대 409 DUPLICATE_NICKNAME) → 409 DUPLICATE_NICKNAME
+[같음] 겹침 "KIM " (기대 409 DUPLICATE_NICKNAME) → 409 DUPLICATE_NICKNAME
+[같음] 겹침 " kIm" (기대 409 DUPLICATE_NICKNAME) → 409 DUPLICATE_NICKNAME
+[같음] 소문자 방 코드 (기대 200 ok) → 200 ok
+[같음] 봇과 같은 이름 (기대 409 DUPLICATE_NICKNAME) → 409 DUPLICATE_NICKNAME
+[같음] 사람이 "봇1"인 방에 봇 추가: 이름이 겹치지 않음 → ["봇1","봇2"]
+## 레벨과 만들기
+[같음] {"levelMinutes":1} (기대 200 ok) → 200 ok
+[같음] {"levelMinutes":5} (기대 200 ok) → 200 ok
+[같음] {"levelMinutes":2} (기대 400 INVALID_LEVEL) → 400 INVALID_LEVEL
+[같음] {"levelMinutes":0} (기대 400 INVALID_LEVEL) → 400 INVALID_LEVEL
+[같음] {"levelMinutes":"3"} (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] {"levelMinutes":1.5} (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] {"quick":"yes"} (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] 기본 레벨 3분, 코드 6자, 토큰 32자 → <방>
+[같음] 없는 방 조회 (기대 404 ROOM_NOT_FOUND) → 404 ROOM_NOT_FOUND
+[같음] 없는 방 입장 (기대 404 ROOM_NOT_FOUND) → 404 ROOM_NOT_FOUND
+[같음] 이상한 방 코드 ABC → 404 ROOM_NOT_FOUND
+[같음] 이상한 방 코드 ABCDEFG → 404 ROOM_NOT_FOUND
+[같음] 이상한 방 코드 %00%00 → 404 ROOM_NOT_FOUND
+[같음] 이상한 방 코드 000000 → 404 ROOM_NOT_FOUND
+[같음] 이상한 방 코드 A';--1 → 404 ROOM_NOT_FOUND
+## 입장, 방장, 시작
+[같음] 1명일 때 시작 (기대 409 NOT_ENOUGH_PLAYERS) → 409 NOT_ENOUGH_PLAYERS
+[같음] 자리 2~6 → [2,3,4,5,6]
+[같음] 7번째 입장 (기대 409 ROOM_FULL) → 409 ROOM_FULL
+[같음] 꽉 찬 방에 봇 (기대 409 ROOM_FULL) → 409 ROOM_FULL
+[같음] 방장이 아닌 사람의 addBot (기대 403 NOT_HOST) → 403 NOT_HOST
+[같음] 방장이 아닌 사람의 removeBot (기대 403 NOT_HOST) → 403 NOT_HOST
+[같음] 방장이 아닌 사람의 start (기대 403 NOT_HOST) → 403 NOT_HOST
+[같음] 사람을 removeBot (기대 409 NOT_BOT) → 409 NOT_BOT
+[같음] 빈칸 토큰 (기대 401 INVALID_TOKEN) → 401 INVALID_TOKEN
+[같음] 가짜 토큰 (기대 401 INVALID_TOKEN) → 401 INVALID_TOKEN
+[같음] 다른 방의 토큰 (기대 401 INVALID_TOKEN) → 401 INVALID_TOKEN
+[같음] 모르는 type (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] seat 없는 removeBot (기대 400 BAD_REQUEST) → 400 BAD_REQUEST
+[같음] 방장 나가기 (기대 200 ok) → 200 ok
+[같음] 다음 자리(2번)가 방장 → {"code":"<방>","started":false,"levelMinutes":3,"host":2,"seats":[{"seat":2,"nickname":"p2","bot":false},{"seat":3,"nickname":"p3","bot":false},{"seat":4,"nickname":"p4","bot":false},{"seat":5,"nickname":"p5","bot":false},{"seat":6,"nickname":"p6","bot":fals
+[같음] 나간 사람의 토큰 (기대 401 INVALID_TOKEN) → 401 INVALID_TOKEN
+[같음] 2번이 나가면 4번이 방장(3번은 먼저 나감) → 4
+[같음] 빈자리에 다시 입장 → {"code":"<방>","seat":1}
+[같음] 새 방장의 시작 (기대 200 ok) → 200 ok
+[같음] 시작 뒤 입장 (기대 409 ALREADY_STARTED) → 409 ALREADY_STARTED
+[같음] 시작 뒤 봇 추가 (기대 409 ALREADY_STARTED) → 409 ALREADY_STARTED
+[같음] 두 번 시작 (기대 409 ALREADY_STARTED) → 409 ALREADY_STARTED
+[같음] 시작 뒤 나가기 (기대 200 ok) → 200 ok
+[같음] 봇을 뺀 3번 자리에 입장 → 3
+[같음] 방장이 나가면 봇이 아닌 3번이 방장 → 3
+[정해지지 않음] 마지막 사람이 나간 방 → 200 ok {"code":"<방>","started":false,"levelMinutes":3,"host":null,"seats":[{"seat":2,"nickname":"봇1","bot":true},{"seat":4,"nickname":"봇3","bot":true},{"seat":5,"ni
+[같음] 12명이 동시에 입장: 5명만 → 200 ok, 200 ok, 200 ok, 409 ROOM_FULL, 409 ROOM_FULL, 409 ROOM_FULL, 200 ok, 409 ROOM_FULL, 409 ROOM_FULL, 409 ROOM_FULL, 409 ROOM_FULL, 200 ok
+[같음] 같은 이름 셋이 동시에: 1명만 → 200 ok, 409 DUPLICATE_NICKNAME, 409 DUPLICATE_NICKNAME
+## HTTP 형식
+[같음] 빈 본문 → 400 BAD_REQUEST
+[같음] 깨진 JSON → 400 BAD_REQUEST
+[같음] 배열 → 400 BAD_REQUEST
+[같음] 글자 → 400 BAD_REQUEST
+[같음] 깊은 JSON → 400 BAD_REQUEST
+[같음] 20MB 본문: 5xx가 아님 → 413 "The request content was malformed:\nEntityStreamSizeException: incoming entity 
+[같음] 핸드 번호 0: 5xx가 아님 → 200 ok
+[같음] 핸드 번호 -1: 5xx가 아님 → 404 "The requested resource could not be found."
+[같음] 핸드 번호 99999999999: 5xx가 아님 → 404 "The requested resource could not be found."
+[같음] 핸드 번호 x: 5xx가 아님 → 404 "The requested resource could not be found."
+## WebSocket 행동
+[같음] 차례가 아닌 사람의 콜 (기대 NOT_YOUR_TURN) → NOT_YOUR_TURN
+[같음] 차례가 아닌 사람이 칸 seat로 남의 자리를 적음 (기대 INVALID_TOKEN) → INVALID_TOKEN
+[같음] 스택보다 1 많은 금액 (기대 INSUFFICIENT_CHIPS) → INSUFFICIENT_CHIPS
+[같음] 아주 큰 금액 (기대 INSUFFICIENT_CHIPS|BAD_REQUEST) → INSUFFICIENT_CHIPS
+[같음] 32비트를 넘어 도는 금액 (기대 INSUFFICIENT_CHIPS|BAD_REQUEST) → INSUFFICIENT_CHIPS
+[같음] 음수 (기대 BELOW_MINIMUM|BAD_REQUEST|ILLEGAL_ACTION) → BELOW_MINIMUM
+[같음] 32비트 밖의 음수 (기대 BELOW_MINIMUM|BAD_REQUEST) → BELOW_MINIMUM
+[같음] 0 (기대 BELOW_MINIMUM|BAD_REQUEST) → BELOW_MINIMUM
+[같음] 최소보다 1 적음 (기대 BELOW_MINIMUM) → BELOW_MINIMUM
+[같음] 소수 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 글자 금액 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 금액 없는 raise (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 할 수 없는 체크 (기대 ILLEGAL_ACTION) → ILLEGAL_ACTION
+[같음] 할 수 없는 벳 (기대 ILLEGAL_ACTION) → ILLEGAL_ACTION
+[같음] 모르는 행동 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 지난 차례 번호 (기대 TOO_LATE|BAD_REQUEST) → TOO_LATE
+[같음] 앞으로의 차례 번호 (기대 TOO_LATE|BAD_REQUEST|NOT_YOUR_TURN|ILLEGAL_ACTION) → ILLEGAL_ACTION
+[같음] 다른 핸드 번호 (기대 TOO_LATE|BAD_REQUEST|NOT_YOUR_TURN|ILLEGAL_ACTION) → ILLEGAL_ACTION
+[같음] turn이 없음 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 깨진 JSON (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 글자 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 빈 메시지 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 배열 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] type 없음 (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 모르는 type (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] null (기대 BAD_REQUEST) → BAD_REQUEST
+[같음] 여기까지 상태가 그대로 → [[[2975,25,false],[2950,50,false],[3000,0,false]],1,3]
+[같음] 2KB 초과: 거절하거나 연결을 닫음 → {"closed":{"code":1011,"reason":"internal error"},"rejected":[]}
+[같음] 2KB 초과 뒤 다시 접속됨 → ok
+[같음] 2KB 안의 깨진 메시지: 연결은 유지 → ["BAD_REQUEST"]
+[정해지지 않음] 바이너리 메시지 → {"closed":{"code":1011,"reason":"internal error"},"rejected":1}
+[같음] hello 가짜 토큰: INVALID_TOKEN, 상태를 받지 않음 → {"errors":[{"type":"error","reason":"INVALID_TOKEN"}],"rejected":[]}
+[같음] hello 다른 방 토큰: INVALID_TOKEN, 상태를 받지 않음 → {"errors":[{"type":"error","reason":"INVALID_TOKEN"}],"rejected":[]}
+[같음] hello 짧은 토큰: INVALID_TOKEN, 상태를 받지 않음 → {"errors":[{"type":"error","reason":"INVALID_TOKEN"}],"rejected":[]}
+[같음] hello 빈 토큰: INVALID_TOKEN, 상태를 받지 않음 → {"errors":[{"type":"error","reason":"INVALID_TOKEN"}],"rejected":[]}
+[같음] hello 없이 행동: INVALID_TOKEN → [{"type":"rejected","reason":"INVALID_TOKEN","hand":1,"turn":1}]
+[같음] 없는 방: ROOM_NOT_FOUND → [{"type":"error","reason":"ROOM_NOT_FOUND"}]
+[정해지지 않음] 한 연결에서 다른 토큰으로 hello를 다시 보냄 → {"you":3,"원래":1,"rejected":[],"errors":[]}
+[같음] 모두 끝난 뒤에도 상태가 그대로 → [[[2975,25,false],[2950,50,false],[3000,0,false]],1,3]
+[같음] 같은 레이즈를 동시에 세 번(연결 둘), 20판: 한 번만 처리 → 칩이 틀린 판 0
+[같음] 앞 연결이 보낸 둘은 REPLACED_TAB(ON08) → 다른 판 0
+다른 것 0
+exit 0
