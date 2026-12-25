@@ -696,6 +696,14 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "compile",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "compile-internal",
@@ -1392,12 +1400,28 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "compile-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "docs",
     "dependencies": [{
       "organization": "poker",
       "name": "poker-engine_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "docs",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
       "version": "0.1.0-SNAPSHOT",
       "configuration": "docs",
       "tpe": "jar",
@@ -1414,12 +1438,28 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "optional",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "plugin",
     "dependencies": [{
       "organization": "poker",
       "name": "poker-engine_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "plugin",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
       "version": "0.1.0-SNAPSHOT",
       "configuration": "plugin",
       "tpe": "jar",
@@ -1436,12 +1476,28 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "pom",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "provided",
     "dependencies": [{
       "organization": "poker",
       "name": "poker-engine_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "provided",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
       "version": "0.1.0-SNAPSHOT",
       "configuration": "provided",
       "tpe": "jar",
@@ -2167,6 +2223,14 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "runtime",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "runtime-internal",
@@ -2887,6 +2951,14 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "runtime-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "scala-doc-tool",
@@ -3486,12 +3558,28 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "scala-doc-tool",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "scala-repl-tool",
     "dependencies": [{
       "organization": "poker",
       "name": "poker-engine_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "scala-repl-tool",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
       "version": "0.1.0-SNAPSHOT",
       "configuration": "scala-repl-tool",
       "tpe": "jar",
@@ -3652,12 +3740,28 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "scala-tool",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "sources",
     "dependencies": [{
       "organization": "poker",
       "name": "poker-engine_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "sources",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
       "version": "0.1.0-SNAPSHOT",
       "configuration": "sources",
       "tpe": "jar",
@@ -4503,6 +4607,14 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "test",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "test-internal",
@@ -5343,6 +5455,14 @@
       "tpe": "jar",
       "transitives": [],
       "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "test-internal",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
     }]
   }, {
     "name": "zinc-tool",
@@ -5373,6 +5493,14 @@
     }, {
       "organization": "poker",
       "name": "poker-engine_3",
+      "version": "0.1.0-SNAPSHOT",
+      "configuration": "zinc-tool",
+      "tpe": "jar",
+      "transitives": [],
+      "artifacts": []
+    }, {
+      "organization": "poker",
+      "name": "poker-scenario_3",
       "version": "0.1.0-SNAPSHOT",
       "configuration": "zinc-tool",
       "tpe": "jar",
