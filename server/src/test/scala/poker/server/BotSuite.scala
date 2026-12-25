@@ -53,14 +53,16 @@ class BotSuite extends munit.FunSuite:
     assertEquals(a.nextLong(), b.nextLong())
 
   test("사람이 탈락하면 봇끼리 끝까지 진행한다"):
-    // 시계를 읽을 때마다 5초가 흐른 것으로 해 블라인드가 오르게 한다. 그대로 두면 덱에 따라 수백 핸드가 걸린다.
+    // 사람이 탈락한 뒤에는 시계를 읽을 때마다 5초가 흐른 것으로 해 블라인드가 오르게 한다. 그대로 두면 덱에 따라 수백 핸드가 걸린다.
+    // 탈락하기 전에 흐르게 하면, 접속한 화면이 없는 이 테스트에서는 판이 멈춘다(ON11).
     val time = java.util.concurrent.atomic.AtomicLong()
+    val busted = java.util.concurrent.atomic.AtomicBoolean()
     val env = Env(
       Dice(),
       MemoryHandLog(),
       handPauseMillis = 0,
       botDelayMillis = (0, 0),
-      now = () => time.addAndGet(5000)
+      now = () => time.addAndGet(if busted.get() then 5000 else 0)
     )
     val kit = ActorTestKit("bot-test", TestConfig.memory)
     try
@@ -87,5 +89,6 @@ class BotSuite extends munit.FunSuite:
           )
         else Thread.sleep(10)
         state = ask[Either[RoomError, Room]](Msg.Get(_)).toOption.get
+        busted.set(state.game.ranks.contains(host.seat))
       assert(state.game.finished, s"${state.handNumber} 핸드에서 끝나지 않음")
     finally kit.shutdownTestKit()
