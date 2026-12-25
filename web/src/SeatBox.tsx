@@ -46,6 +46,11 @@ export function SeatBox({ seat, style, me, acting, button, rank, won }: Props) {
           <path d="M20 9a7 7 0 1 1 0 14a7 7 0 0 1 0-14M8 35c2-13 22-13 24 0z" fill="#ddd" />
         )}
       </svg>
+      {seat.connected === false && !out && (
+        <span className="offline-mark" data-testid={`seat-offline-${id}`}>
+          끊김
+        </span>
+      )}
       {seat.inHand && !seat.folded && (
         <span className="hole" data-testid={`seat-cards-${id}`}>
           {seat.cards ? (

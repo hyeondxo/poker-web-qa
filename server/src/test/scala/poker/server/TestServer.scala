@@ -34,16 +34,16 @@ final class TestServer(val port: Int):
 object TestServer:
   /** 방이 아무 답도 하지 않는 서버. 저장소가 멈춰 결과를 알 수 없는 상황이다. */
   def silent(body: TestServer => Unit): Unit =
-    start(_ => Behaviors.ignore[Rooms.Deliver], BrokenHandLog)(body)
+    start(_ => Behaviors.ignore[Rooms.Command], BrokenHandLog)(body)
 
   def using(body: TestServer => Unit): Unit =
-    start(env => Rooms(code => TournamentActor(code, env)), MemoryHandLog())(body)
+    start(env => Rooms(TournamentActor(_, env, _)), MemoryHandLog())(body)
 
-  private def start(rooms: Env => Behavior[Rooms.Deliver], handLog: HandLog)(
+  private def start(rooms: Env => Behavior[Rooms.Command], handLog: HandLog)(
       body: TestServer => Unit
   ): Unit =
     val env = Env(Dice(), handLog, handPauseMillis = 0, botDelayMillis = (0, 0))
-    given system: ActorSystem[Rooms.Deliver] = ActorSystem(
+    given system: ActorSystem[Rooms.Command] = ActorSystem(
       rooms(env),
       "server-test",
       TestConfig.memory

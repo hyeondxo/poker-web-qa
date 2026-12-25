@@ -12,22 +12,34 @@ object SeatView:
     *   보는 자리
     * @param elapsedMillis
     *   마지막으로 저장한 뒤 흐른 시간. 남은 레벨 시간과 차례의 시간을 보여 줄 때만 쓴다.
+    * @param connected
+    *   접속해 있는 사람의 자리. 저장하지 않는 값이라 밖에서 받는다.
     */
-  def of(code: String, room: Room, viewer: Int, elapsedMillis: Long): ujson.Obj =
+  def of(
+      code: String,
+      room: Room,
+      viewer: Int,
+      elapsedMillis: Long,
+      connected: Set[Int] = Set.empty
+  ): ujson.Obj =
+    val elapsed = if room.running then elapsedMillis else 0L
     val view = ujson.Obj(
       "type" -> "state",
       "code" -> code,
       "you" -> viewer,
       "started" -> room.started,
       "finished" -> room.game.finished,
+      "paused" -> room.pausedAt.isDefined,
+      "aborted" -> room.aborted,
       "host" -> optional(room.host)(ujson.Num(_)),
       "levelMinutes" -> room.levelDurationSec / 60,
       "seats" -> ujson.Arr.from(
-        room.seats.map((seat, player) => seatView(room, seat, player, viewer, elapsedMillis))
+        room.seats.map((seat, player) => seatView(room, seat, player, viewer, elapsed, connected))
       ),
-      "ranks" -> intMap(room.game.ranks),
-      "level" -> optional(room.game.clock)(levelView(_, elapsedMillis, room.game.finished)),
-      "hand" -> optional(room.game.hand)(handView(room, _, viewer, elapsedMillis))
+      // 중단되면 순위를 매기지 않는다(ON11).
+      "ranks" -> intMap(if room.aborted then Map.empty else room.game.ranks),
+      "level" -> optional(room.game.clock)(levelView(_, elapsed, room.game.finished)),
+      "hand" -> optional(room.game.hand)(handView(room, _, viewer, elapsed))
     )
     view
 
@@ -36,7 +48,8 @@ object SeatView:
       seat: Int,
       player: Player,
       viewer: Int,
-      elapsed: Long
+      elapsed: Long,
+      connected: Set[Int]
   ): ujson.Obj =
     val hand = room.game.hand
     val inHand = hand.exists(_.players.contains(seat))
@@ -53,6 +66,8 @@ object SeatView:
       "folded" -> hand.exists(_.folded(seat)),
       "cards" -> optional(cards)(cardList),
       "away" -> room.away(seat),
+      // 신호가 오는지(ON05). 봇은 `null`이다.
+      "connected" -> optional(Option.when(!player.bot)(connected(seat)))(ujson.Bool(_)),
       // 남은 추가 시간. 봇은 `null`이다.
       "extraMs" -> optional(Option.when(!player.bot)(extraLeft(room, seat, elapsed)))(ms =>
         ujson.Num(ms.toDouble)

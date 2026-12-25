@@ -10,7 +10,7 @@ import poker.engine.*
   * `Version`을 올리고 옛 버전을 읽는 길을 남긴다.
   */
 object Codec:
-  /** 2: 차례의 시간, 추가 시간, 자리 비움. 1의 기록은 그 값이 처음 값인 것으로 읽는다. */
+  /** 2: 차례의 시간, 추가 시간, 자리 비움, 멈춤과 중단. 1의 기록은 그 값이 처음 값인 것으로 읽는다. */
   val Version = 2
 
   def event(value: RoomEvent): ujson.Obj =
@@ -27,6 +27,11 @@ object Codec:
       case RoomEvent.AwayActed(seat) => ujson.Obj("type" -> "awayActed", "seat" -> seat)
       case RoomEvent.Chose(seat)     => ujson.Obj("type" -> "chose", "seat" -> seat)
       case RoomEvent.Returned(seat)  => ujson.Obj("type" -> "returned", "seat" -> seat)
+      case RoomEvent.WentAway(seat)  => ujson.Obj("type" -> "wentAway", "seat" -> seat)
+      case RoomEvent.Paused(at)      => ujson.Obj("type" -> "paused", "at" -> at.toDouble)
+      case RoomEvent.Resumed         => ujson.Obj("type" -> "resumed")
+      case RoomEvent.Aborted         => ujson.Obj("type" -> "aborted")
+      case RoomEvent.Closed          => ujson.Obj("type" -> "closed")
     json("v") = Version
     json
 
@@ -43,6 +48,11 @@ object Codec:
       case "awayActed" => RoomEvent.AwayActed(int(json("seat")))
       case "chose"     => RoomEvent.Chose(int(json("seat")))
       case "returned"  => RoomEvent.Returned(int(json("seat")))
+      case "wentAway"  => RoomEvent.WentAway(int(json("seat")))
+      case "paused"    => RoomEvent.Paused(json("at").num.toLong)
+      case "resumed"   => RoomEvent.Resumed
+      case "aborted"   => RoomEvent.Aborted
+      case "closed"    => RoomEvent.Closed
       case other       => sys.error(s"모르는 기록 $other")
 
   /** 스냅샷 */
@@ -61,7 +71,10 @@ object Codec:
       "extraSpentMs" -> longMap(value.extraSpentMillis),
       "timeouts" -> intMap(value.timeouts),
       "away" -> ints(value.away.toVector.sorted),
-      "auto" -> stringMap(value.autoActions)
+      "auto" -> stringMap(value.autoActions),
+      "pausedAt" -> optional(value.pausedAt)(at => ujson.Num(at.toDouble)),
+      "aborted" -> value.aborted,
+      "closed" -> value.closed
     )
 
   def readRoom(json: ujson.Value): Room =
@@ -82,7 +95,10 @@ object Codec:
       ),
       added("timeouts", Map.empty[Int, Int])(readIntMap),
       added("away", Set.empty[Int])(readInts(_).toSet),
-      added("auto", Map.empty[Int, String])(_.obj.map((k, v) => k.toInt -> v.str).toMap)
+      added("auto", Map.empty[Int, String])(_.obj.map((k, v) => k.toInt -> v.str).toMap),
+      added("pausedAt", Option.empty[Long])(_.numOpt.map(_.toLong)),
+      added("aborted", false)(_.bool),
+      added("closed", false)(_.bool)
     )
 
   private def checkVersion(json: ujson.Value): Unit =

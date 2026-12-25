@@ -16,6 +16,7 @@ const texts: Partial<Record<string, string>> = {
   ILLEGAL_ACTION: '지금 할 수 없는 행동입니다.',
   INSUFFICIENT_CHIPS: '가진 칩보다 많습니다.',
   BELOW_MINIMUM: '최소 금액보다 적습니다.',
+  REPLACED_TAB: '다른 탭에서 연 자리입니다.',
   RESULT_UNKNOWN:
     '서버가 처리 결과를 확인하지 못했습니다. 처리됐을 수도 있으니 잠시 뒤에 확인해 주세요.',
 };
