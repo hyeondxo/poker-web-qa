@@ -53,6 +53,7 @@ export function upTo(state: GameState, length: number): GameState {
       events: seen,
       over: false,
       toAct: null,
+      turnRemainingMs: null,
       legal: null,
       board: seen.flatMap((e) => (e.type === 'street' ? e.cards : [])),
       pot: awards.reduce((sum, e) => sum + e.amount, 0),

@@ -52,6 +52,12 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 - 되살린 방은 누군가 그 방 코드로 다시 물어볼 때 켜집니다. 레벨 시간은 마지막으로 저장한 값부터 이어 가고, 꺼져 있던 시간은 세지 않습니다.
 - 흐른 시간은 행동과 다음 핸드를 저장할 때 함께 넣습니다. 핸드의 레벨은 시작할 때 정합니다(R04).
 
+## 제한 시간과 자리 비움 (ON01~ON04)
+
+- 사람의 차례는 30초이고, 다 쓰면 그 사람의 추가 시간(토너먼트마다 60초)을 이어 씁니다. 둘 다 쓰면 체크할 수 있으면 체크, 아니면 폴드합니다. 시간은 서버의 시계로만 재고, 시간이 끝난 뒤에 받은 행동은 `TOO_LATE`입니다.
+- 시간 초과가 자기 차례에 두 번 이어지면 자리 비움이 됩니다. 사이에 직접 행동하면 0부터 다시 셉니다. 자리 비움이면 차례가 오는 즉시 체크나 폴드하고, `return`을 보내거나 다시 접속(`hello`)하면 풀립니다. 카드는 계속 받고 블라인드도 냅니다.
+- 흐른 시간(`turnSpent`), 서버가 대신한 행동(`timedOut`, `awayActed`), 직접 한 행동(`chose`), 복귀(`returned`)를 저장합니다. 저장 형식의 버전은 2이고 1의 기록은 새 값이 처음 값인 것으로 읽습니다.
+
 ## 핸드 기록
 
 끝난 핸드를 `poker.hand_summary`(핸드마다 한 줄)와 `poker.hand_actions`(행동마다 한 줄)에 씁니다. 같은 핸드를 두 번 써도 같습니다. 덱과 손패는 쓰지 않습니다.
@@ -59,7 +65,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | 요청 | 응답 |
 |---|---|
 | `GET /api/rooms/{code}/hands` | `hands`: `hand`, `level`, `button`, `smallBlind`, `bigBlind`, `board`, `startingStacks`, `stacks`, `bots`, `winners`, `refunds` |
-| `GET /api/rooms/{code}/hands/{번호}/actions` | `actions`: `seq`, `seat`, `bot`, `street`, `action`, `amount`(그 라운드에 낸 총액), `paid` |
+| `GET /api/rooms/{code}/hands/{번호}/actions` | `actions`: `seq`, `seat`, `bot`, `street`, `action`, `amount`(그 라운드에 낸 총액), `paid`, `auto`(서버가 대신한 행동이면 `timeout`·`away`, 아니면 `null`) |
 
 ## 실시간 연결 (WebSocket)
 
@@ -70,6 +76,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `type` | 칸 | 뜻 |
 |---|---|---|
 | `hello` | `token` | 이 연결을 자리에 붙임. 곧바로 `state`가 옴 |
+| `return` | 없음 | 자리 비움을 풂("돌아오기") |
 | `act` | `hand`, `turn`, `action`(`fold`·`check`·`call`·`bet`·`raise`), `amount`(`bet`·`raise`만) | 내 차례의 행동. `hand`와 `turn`은 마지막 `state`의 `hand.number`, `hand.turn`. `amount`는 그 라운드에 낸 총액 |
 
 대기실의 조작(봇 넣기, 시작 등)은 위의 HTTP `commands`로 하고, 결과는 `state`로 옵니다.
@@ -90,17 +97,17 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 |---|---|
 | `code`, `you` | 방 코드, 내 자리 |
 | `started`, `finished`, `host`, `levelMinutes` | 시작·끝 여부, 방장 자리, 레벨 시간 |
-| `seats` | 자리마다 `seat`, `nickname`, `bot`, `stack`, `bet`(이번 라운드에 낸 금액), `inHand`, `folded`, `cards`(내 손패나 공개한 패, 아니면 `null`) |
+| `seats` | 자리마다 `seat`, `nickname`, `bot`, `stack`, `bet`(이번 라운드에 낸 금액), `inHand`, `folded`, `cards`(내 손패나 공개한 패, 아니면 `null`), `away`(자리 비움), `extraMs`(남은 추가 시간. 봇은 `null`) |
 | `ranks` | 순위가 정해진 자리. `{"3": 4}`는 3번 자리가 4위 |
 | `level` | `number`, `remainingMs`(보낸 때 기준), `smallBlind`, `bigBlind`, `next`. 시작 전이면 `null` |
 | `hand` | 시작 전이면 `null`. 아래 |
 
-`hand`: `number`, `turn`, `level`, `smallBlind`, `bigBlind`, `button`, `smallBlindSeat`(없으면 `null`), `bigBlindSeat`, `street`, `board`, `pot`(이 핸드에 나온 칩, 끝났으면 0), `pots`(올인이 있을 때만. `amount`, `eligible`), `toAct`, `over`, `legal`, `replay`, `events`.
+`hand`: `number`, `turn`, `level`, `smallBlind`, `bigBlind`, `button`, `smallBlindSeat`(없으면 `null`), `bigBlindSeat`, `street`, `board`, `pot`(이 핸드에 나온 칩, 끝났으면 0), `pots`(올인이 있을 때만. `amount`, `eligible`), `toAct`, `turnRemainingMs`(차례인 사람의 30초 가운데 남은 시간. 봇의 차례면 `null`), `over`, `legal`, `replay`, `events`.
 
 - `replay`는 핸드가 끝났을 때만 `{"stepMs": 700, "cuts": [...]}`이고 아니면 `null`입니다. `cuts`의 값 `i`는 `events`의 앞 `i`개까지 보여 주고 `stepMs`를 쉰다는 뜻입니다. 다음 핸드는 `cuts`의 수 × `stepMs`에 `POKER_HAND_PAUSE_MS`(3500보다 작으면 3500)를 더한 시간이 지난 뒤에 시작합니다.
 
 - `legal`은 내 차례일 때만 `{"fold", "check", "callTo", "bet": {"min","max"} | null, "raiseTo": {...} | null}`이고 아니면 `null`입니다. 금액은 모두 그 라운드의 총액입니다.
-- `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`. `amount`는 핸드 기록 API처럼 그 행동 뒤에 그 라운드에 낸 총액이라 콜은 맞춘 총액, 폴드와 체크는 이미 낸 금액(없으면 0)), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.
+- `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`, `auto`(`timeout`·`away`·`null`). `amount`는 핸드 기록 API처럼 그 행동 뒤에 그 라운드에 낸 총액이라 콜은 맞춘 총액, 폴드와 체크는 이미 낸 금액(없으면 0)), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.
 - 올인 뒤의 공개, 남은 보드, 분배는 한 번의 `state`에 함께 옵니다. 화면은 `events`로 차례대로 보여 줍니다.
 - 덱, 남의 손패(공개 전이나 버린 패), 토큰은 어떤 메시지에도 없습니다. 보이는 정보를 고르는 곳은 `SeatView` 하나입니다.
 

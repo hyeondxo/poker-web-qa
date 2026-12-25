@@ -52,6 +52,8 @@ export function lobbyState(extra: Partial<GameState> = {}): GameState {
     inHand: false,
     folded: false,
     cards: null,
+    away: false,
+    extraMs: bot ? null : 60000,
   });
   return {
     type: 'state',
@@ -80,6 +82,8 @@ export function playingState(hand: Partial<Hand> = {}): GameState {
     inHand: true,
     folded: false,
     cards,
+    away: false,
+    extraMs: number === 1 ? 60_000 : null,
   });
   return lobbyState({
     started: true,
@@ -106,6 +110,7 @@ export function playingState(hand: Partial<Hand> = {}): GameState {
       pots: [],
       replay: null,
       toAct: 1,
+      turnRemainingMs: 30_000,
       over: false,
       legal: {
         fold: true,
@@ -142,13 +147,14 @@ export function allInState(): GameState {
       board: ['2c', '7d', '9h', 'Js', 'Ac'],
       pot: 0,
       toAct: null,
+      turnRemainingMs: null,
       over: true,
       legal: null,
       replay: { stepMs: 700, cuts: [5, 6, 7, 8] },
       events: [
         ...hand.events,
-        { type: 'action', seat: 1, action: 'raise', amount: 3000, paid: 2950 },
-        { type: 'action', seat: 2, action: 'call', amount: 3000, paid: 2900 },
+        { type: 'action', seat: 1, action: 'raise', amount: 3000, paid: 2950, auto: null },
+        { type: 'action', seat: 2, action: 'call', amount: 3000, paid: 2900, auto: null },
         {
           type: 'reveal',
           hands: [

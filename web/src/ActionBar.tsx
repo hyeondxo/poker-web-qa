@@ -233,6 +233,20 @@ export function ActionBar({ state, receivedAt, rejection, send }: Actions & { st
           {errorText(rejection.reason)}
         </p>
       )}
+      {state.seats.some((s) => s.seat === state.you && s.away) && !state.finished && (
+        <div className="away">
+          <p>자리 비움입니다. 차례가 오면 바로 체크하거나 폴드합니다.</p>
+          <button
+            type="button"
+            data-testid="return-button"
+            onClick={() => {
+              send({ type: 'return' });
+            }}
+          >
+            돌아오기
+          </button>
+        </div>
+      )}
       {hand && legal && (
         <Turn
           key={`${String(hand.number)}:${String(hand.turn)}`}

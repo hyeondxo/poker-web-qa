@@ -132,7 +132,7 @@ class PersistenceSuite extends munit.FunSuite:
     val stored = store.persistedInStorage("tournament|CODECA").map(_.asInstanceOf[RoomEvent])
     for event <- stored do
       val json = ujson.read(ujson.write(Codec.event(event)))
-      assertEquals(json("v").num, 1.0)
+      assertEquals(json("v").num, Codec.Version.toDouble)
       assertEquals(Codec.readEvent(json), event)
       rebuilt = rebuilt.apply(event)
     assertEquals(rebuilt, current)

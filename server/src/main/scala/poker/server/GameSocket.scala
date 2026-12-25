@@ -87,6 +87,17 @@ object GameSocket:
           case None =>
             reject("BAD_REQUEST")
             keep(token)
+      case Some("return") =>
+        token match
+          case None =>
+            reject("INVALID_TOKEN")
+            keep(token)
+          case Some(own) =>
+            rooms
+              .comeBack(code, own)
+              .map(_.left.foreach(error => reject(error.code)))
+              .recover { case _ => () }
+              .map(_ => token)
       case Some("act") =>
         (token, int("hand"), int("turn"), action(field("action"), field("amount"))) match
           case (None, _, _, _) =>

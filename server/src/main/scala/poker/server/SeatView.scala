@@ -11,7 +11,7 @@ object SeatView:
   /** @param viewer
     *   보는 자리
     * @param elapsedMillis
-    *   마지막으로 저장한 뒤 흐른 시간. 남은 레벨 시간을 보여 줄 때만 쓴다.
+    *   마지막으로 저장한 뒤 흐른 시간. 남은 레벨 시간과 차례의 시간을 보여 줄 때만 쓴다.
     */
   def of(code: String, room: Room, viewer: Int, elapsedMillis: Long): ujson.Obj =
     val view = ujson.Obj(
@@ -23,15 +23,21 @@ object SeatView:
       "host" -> optional(room.host)(ujson.Num(_)),
       "levelMinutes" -> room.levelDurationSec / 60,
       "seats" -> ujson.Arr.from(
-        room.seats.map((seat, player) => seatView(room, seat, player, viewer))
+        room.seats.map((seat, player) => seatView(room, seat, player, viewer, elapsedMillis))
       ),
       "ranks" -> intMap(room.game.ranks),
       "level" -> optional(room.game.clock)(levelView(_, elapsedMillis, room.game.finished)),
-      "hand" -> optional(room.game.hand)(handView(room, _, viewer))
+      "hand" -> optional(room.game.hand)(handView(room, _, viewer, elapsedMillis))
     )
     view
 
-  private def seatView(room: Room, seat: Int, player: Player, viewer: Int): ujson.Obj =
+  private def seatView(
+      room: Room,
+      seat: Int,
+      player: Player,
+      viewer: Int,
+      elapsed: Long
+  ): ujson.Obj =
     val hand = room.game.hand
     val inHand = hand.exists(_.players.contains(seat))
     val cards = hand.flatMap { h =>
@@ -45,8 +51,18 @@ object SeatView:
       "bet" -> hand.filterNot(_.over).fold(0)(_.streetBet(seat)),
       "inHand" -> inHand,
       "folded" -> hand.exists(_.folded(seat)),
-      "cards" -> optional(cards)(cardList)
+      "cards" -> optional(cards)(cardList),
+      "away" -> room.away(seat),
+      // 남은 추가 시간. 봇은 `null`이다.
+      "extraMs" -> optional(Option.when(!player.bot)(extraLeft(room, seat, elapsed)))(ms =>
+        ujson.Num(ms.toDouble)
+      )
     )
+
+  private def extraLeft(room: Room, seat: Int, elapsed: Long): Long =
+    val over =
+      if room.humanToAct.contains(seat) then (elapsed - room.turnRemainingMillis).max(0) else 0
+    (room.extraMillis(seat) - over).max(0)
 
   private def levelView(clock: LevelClock, elapsed: Long, finished: Boolean): ujson.Obj =
     val remaining =
@@ -61,7 +77,7 @@ object SeatView:
       "next" -> optional(next)(b => ujson.Obj("smallBlind" -> b.small, "bigBlind" -> b.big))
     )
 
-  private def handView(room: Room, hand: HandState, viewer: Int): ujson.Obj =
+  private def handView(room: Room, hand: HandState, viewer: Int, elapsed: Long): ujson.Obj =
     val game = room.game
     val committed = hand.committed.values.sum
     val toAct = Betting.toAct(game)
@@ -86,11 +102,28 @@ object SeatView:
         pots.map(p => ujson.Obj("amount" -> p.amount, "eligible" -> ints(p.eligible)))
       ),
       "toAct" -> optional(toAct)(ujson.Num(_)),
+      // 차례인 사람의 30초 가운데 남은 시간. 봇의 차례와 차례가 없을 때는 `null`이다.
+      "turnRemainingMs" -> optional(room.humanToAct)(_ =>
+        ujson.Num((room.turnRemainingMillis - elapsed).max(0).toDouble)
+      ),
       "over" -> hand.over,
       // 할 수 있는 행동은 차례인 사람에게만 준다.
       "legal" -> optional(Betting.legalActions(game, viewer))(legal),
       "replay" -> optional(Option.when(hand.over)(room.handEvents.filter(isPublic)))(replay),
-      "events" -> ujson.Arr.from(HandRecord.roundTotals(room.handEvents).flatMap(publicEvent))
+      "events" -> events(room)
+    )
+
+  /** 행동에는 서버가 대신한 것이면 그 이유(`auto`)를 붙인다. */
+  private def events(room: Room): ujson.Arr =
+    var turn = 0
+    ujson.Arr.from(
+      HandRecord.roundTotals(room.handEvents).flatMap { (event, total) =>
+        val json = publicEvent(event, total)
+        if event.isInstanceOf[Event.PlayerActed] then
+          turn += 1
+          json.foreach(_("auto") = optional(room.autoActions.get(turn))(ujson.Str(_)))
+        json
+      }
     )
 
   private def replay(shown: Vector[Event]): ujson.Obj =

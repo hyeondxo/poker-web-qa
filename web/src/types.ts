@@ -22,11 +22,22 @@ export interface Seat {
   inHand: boolean;
   folded: boolean;
   cards: string[] | null;
+  away: boolean;
+  /** 남은 추가 시간. 봇은 null */
+  extraMs: number | null;
 }
 
 export type HandEvent =
   | { type: 'blind'; seat: number; blind: string; amount: number }
-  | { type: 'action'; seat: number; action: string; amount: number; paid: number }
+  | {
+      type: 'action';
+      seat: number;
+      action: string;
+      amount: number;
+      paid: number;
+      /** 서버가 대신한 행동의 이유 */
+      auto: 'timeout' | 'away' | null;
+    }
   | { type: 'street'; street: string; cards: string[] }
   | { type: 'refund'; seat: number; amount: number }
   | { type: 'reveal'; hands: { seat: number; cards: string[] }[] }
@@ -49,6 +60,8 @@ export interface Hand {
   pot: number;
   pots: { amount: number; eligible: number[] }[];
   toAct: number | null;
+  /** 차례인 사람의 30초 가운데 남은 시간. 봇의 차례면 null */
+  turnRemainingMs: number | null;
   over: boolean;
   legal: Legal | null;
   events: HandEvent[];

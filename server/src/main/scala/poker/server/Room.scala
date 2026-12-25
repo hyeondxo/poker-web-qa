@@ -22,6 +22,21 @@ enum RoomEvent:
   /** 엔진의 이벤트. 덱과 손패가 들어 있으므로 밖에 그대로 보내지 않는다. */
   case Game(event: Event)
 
+  /** 차례인 사람이 쓴 시간. 30초에서 먼저 빼고 남으면 그 사람의 추가 시간에서 뺀다(ON01). */
+  case TurnSpent(millis: Long)
+
+  /** 시간이 다 돼 다음에 오는 행동을 서버가 했다(ON02). 두 번 이어지면 자리 비움이 된다(ON03). */
+  case TimedOut(seat: Int)
+
+  /** 다음에 오는 행동은 자리 비움이라 서버가 바로 한 것이다(ON03) */
+  case AwayActed(seat: Int)
+
+  /** 다음에 오는 행동은 그 사람이 직접 한 것이다. 연속 초과를 0부터 다시 센다(ON03). */
+  case Chose(seat: Int)
+
+  /** 자리 비움이 풀림 */
+  case Returned(seat: Int)
+
 /** 방의 거절 이유. 이름이 곧 밖에 보내는 코드의 바탕이다. */
 enum RoomError(val code: String):
   case RoomNotFound extends RoomError("ROOM_NOT_FOUND")
@@ -49,6 +64,16 @@ enum RoomError(val code: String):
   *   시작했으면 값이 있다.
   * @param handEvents
   *   진행 중이거나 마지막으로 끝난 핸드의 엔진 이벤트. 덱과 손패가 들어 있다.
+  * @param turnRemainingMillis
+  *   지금 차례의 30초 가운데 남은 시간
+  * @param extraSpentMillis
+  *   자리마다 지금까지 쓴 추가 시간
+  * @param timeouts
+  *   자리마다 이어진 시간 초과의 수
+  * @param away
+  *   자리 비움인 자리
+  * @param autoActions
+  *   이 핸드에서 서버가 대신한 행동의 차례 번호와 이유(`timeout`, `away`)
   */
 final case class Room(
     levelDurationSec: Int,
@@ -56,8 +81,18 @@ final case class Room(
     host: Option[Int],
     botSeed: Option[Long],
     game: GameState,
-    handEvents: Vector[Event]
+    handEvents: Vector[Event],
+    turnRemainingMillis: Long = Room.TurnMillis,
+    extraSpentMillis: Map[Int, Long] = Map.empty,
+    timeouts: Map[Int, Int] = Map.empty,
+    away: Set[Int] = Set.empty,
+    autoActions: Map[Int, String] = Map.empty
 ):
+  def extraMillis(seat: Int): Long =
+    (Room.ExtraMillis - extraSpentMillis.getOrElse(seat, 0L)).max(0)
+
+  /** 지금 차례의 사람(봇 아님) */
+  def humanToAct: Option[Int] = Betting.toAct(game).filter(seats.get(_).exists(!_.bot))
   def created: Boolean = levelDurationSec > 0
   def started: Boolean = botSeed.isDefined
 
@@ -95,7 +130,32 @@ final case class Room(
           case _: Event.HandStarted  => Vector(happened)
           case _: Event.TimeAdvanced => handEvents
           case _ => if handEvents.isEmpty then handEvents else handEvents :+ happened
-        copy(game = Engine.apply(game, happened), handEvents = kept)
+        val next = copy(game = Engine.apply(game, happened), handEvents = kept)
+        happened match
+          case _: Event.HandStarted =>
+            next.copy(turnRemainingMillis = Room.TurnMillis, autoActions = Map.empty)
+          case _: Event.PlayerActed | _: Event.StreetDealt =>
+            next.copy(turnRemainingMillis = Room.TurnMillis)
+          case _ => next
+      case RoomEvent.TurnSpent(millis) =>
+        humanToAct.fold(this) { seat =>
+          val over = (millis - turnRemainingMillis).max(0).min(extraMillis(seat))
+          copy(
+            turnRemainingMillis = (turnRemainingMillis - millis).max(0),
+            extraSpentMillis =
+              extraSpentMillis.updated(seat, extraSpentMillis.getOrElse(seat, 0L) + over)
+          )
+        }
+      case RoomEvent.TimedOut(seat) =>
+        val count = timeouts.getOrElse(seat, 0) + 1
+        copy(
+          timeouts = timeouts.updated(seat, count),
+          away = if count >= Room.TimeoutsToAway then away + seat else away,
+          autoActions = autoActions.updated(turnNumber, "timeout")
+        )
+      case RoomEvent.AwayActed(_)   => copy(autoActions = autoActions.updated(turnNumber, "away"))
+      case RoomEvent.Chose(seat)    => copy(timeouts = timeouts - seat)
+      case RoomEvent.Returned(seat) => copy(away = away - seat, timeouts = timeouts - seat)
 
 object Room:
   val MaxSeats = 6
@@ -103,6 +163,9 @@ object Room:
   val NicknameMax = 10
   val LevelMinutes: Set[Int] = Set(1, 3, 5)
   val DefaultLevelMinutes = 3
+  val TurnMillis = 30_000L
+  val ExtraMillis = 60_000L
+  val TimeoutsToAway = 2
 
   val empty: Room = Room(0, SortedMap.empty, None, None, GameState.empty, Vector.empty)
 
@@ -198,7 +261,7 @@ object Room:
     else
       Engine
         .decide(room.game, Command.Act(seat, action))
-        .map(_.map(RoomEvent.Game(_)))
+        .map(RoomEvent.Chose(seat) +: _.map(RoomEvent.Game(_)))
         .left
         .map {
           case Rejection.NotYourTurn       => RoomError.NotYourTurn
@@ -207,9 +270,22 @@ object Room:
           case _                           => RoomError.IllegalAction
         }
 
-  /** 흐른 시간을 넣는다. 핸드의 레벨은 다음 핸드를 시작할 때 읽는다(R04). */
+  /** 흐른 시간을 레벨과 차례의 시간에 넣는다. 핸드의 레벨은 다음 핸드를 시작할 때 읽는다(R04). */
   def advance(room: Room, millis: Long): Vector[RoomEvent] =
-    decideGame(room.game, Command.Advance(millis)).map(RoomEvent.Game(_))
+    decideGame(room.game, Command.Advance(millis)).map(RoomEvent.Game(_)) ++
+      room.humanToAct.map(_ => RoomEvent.TurnSpent(millis))
+
+  /** 차례인 자리를 대신해 체크할 수 있으면 체크, 아니면 폴드한다(ON02, ON03). */
+  def forced(room: Room, seat: Int): Vector[RoomEvent] =
+    val why =
+      if room.away(seat) then RoomEvent.AwayActed(seat) else RoomEvent.TimedOut(seat)
+    val action =
+      if Betting.legalActions(room.game, seat).exists(_.check) then Action.Check else Action.Fold
+    why +: decideGame(room.game, Command.Act(seat, action)).map(RoomEvent.Game(_))
+
+  /** "돌아오기"나 다시 접속(ON03). 자리 비움이 아니면 아무 일도 없다. */
+  def comeBack(room: Room, seat: Int): Vector[RoomEvent] =
+    Vector(RoomEvent.Returned(seat)).filter(_ => room.away(seat))
 
   def nextHand(room: Room, deck: Vector[Card]): Vector[RoomEvent] =
     decideGame(room.game, Command.StartHand(deck, None)).map(RoomEvent.Game(_))
