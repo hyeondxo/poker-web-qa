@@ -1,0 +1,19 @@
+  ✓   3 [chromium] › ui-checks.spec.ts:33:1 › 비율 버튼과 버튼의 금액 (2.2s)
+  ✓   1 [chromium] › ui-checks.spec.ts:57:1 › F1, F2, F3 키 (2.8s)
+  ✓   2 [chromium] › ui-checks.spec.ts:41:1 › 슬라이더와 직접 입력의 경계 (2.8s)
+  ✓   4 [chromium] › ui-checks.spec.ts:68:1 › 거절 메시지 (420ms)
+빈칸 이름 → 닉네임은 보이는 글자가 있는 1~10자입니다. /
+  ✓   6 [chromium] › ui-checks.spec.ts:94:1 › 첫 화면과 초대 링크 (1.2s)
+  ✓   5 [chromium] › ui-checks.spec.ts:76:1 › 내 자리는 아래 가운데, 무늬 색, 새로고침, 노출 (2.4s)
+  ✓   8 [webkit] › ui-checks.spec.ts:33:1 › 비율 버튼과 버튼의 금액 (2.3s)
+  ✓   9 [webkit] › ui-checks.spec.ts:41:1 › 슬라이더와 직접 입력의 경계 (2.2s)
+  ✓  11 [webkit] › ui-checks.spec.ts:68:1 › 거절 메시지 (444ms)
+  ✓  10 [webkit] › ui-checks.spec.ts:57:1 › F1, F2, F3 키 (2.3s)
+빈칸 이름 → 닉네임은 보이는 글자가 있는 1~10자입니다. /
+  ✓  13 [webkit] › ui-checks.spec.ts:94:1 › 첫 화면과 초대 링크 (1.4s)
+  ✓  12 [webkit] › ui-checks.spec.ts:76:1 › 내 자리는 아래 가운데, 무늬 색, 새로고침, 노출 (3.8s)
+탈락한 핸드 5: 순위가 보인 뒤 같은 핸드의 승자 표시가 3456ms 동안 보임
+  ✓   7 [chromium] › ui-checks.spec.ts:107:1 › 마지막 사람이 탈락한 핸드의 결과를 보여 주는 시간 (26.9s)
+탈락한 핸드 10: 순위가 보인 뒤 같은 핸드의 승자 표시가 3487ms 동안 보임
+  ✓  14 [webkit] › ui-checks.spec.ts:107:1 › 마지막 사람이 탈락한 핸드의 결과를 보여 주는 시간 (1.8m)
+  14 passed (2.0m)

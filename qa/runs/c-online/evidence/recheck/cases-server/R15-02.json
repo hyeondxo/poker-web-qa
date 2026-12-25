@@ -1,0 +1,159 @@
+{
+ "attempts": {},
+ "marks": {
+  "end": {
+   "status": "running",
+   "level": {
+    "number": 1,
+    "remainingSec": 180
+   },
+   "handLevel": 1,
+   "positions": {
+    "button": 3,
+    "smallBlind": 4,
+    "bigBlind": 5
+   },
+   "street": "river",
+   "board": [
+    "8s",
+    "8h",
+    "8d",
+    "8c",
+    "Ah"
+   ],
+   "hole": {
+    "1": [
+     "2s",
+     "3c"
+    ],
+    "2": [
+     "Kd",
+     "Kc"
+    ],
+    "3": [
+     "Qd",
+     "7c"
+    ],
+    "4": [
+     "2c",
+     "2d"
+    ],
+    "5": [
+     "3d",
+     "2h"
+    ]
+   },
+   "stacks": {
+    "1": 2865,
+    "2": 158,
+    "3": 3056,
+    "4": 2975,
+    "5": 3058
+   },
+   "potTotal": 0,
+   "toAct": null,
+   "legal": null,
+   "turnRemainingSec": null,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60
+   },
+   "folded": [
+    1,
+    4
+   ],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "shown": [
+    2,
+    3,
+    5
+   ],
+   "ranks": {},
+   "handOver": true
+  }
+ },
+ "hands": [
+  {
+   "number": 1,
+   "level": 1,
+   "positions": {
+    "button": 3,
+    "smallBlind": 4,
+    "bigBlind": 5
+   },
+   "board": [
+    "8s",
+    "8h",
+    "8d",
+    "8c",
+    "Ah"
+   ],
+   "refunds": [],
+   "pots": [
+    {
+     "amount": 473,
+     "eligible": [
+      2,
+      3,
+      5
+     ],
+     "winners": [
+      {
+       "seat": 2,
+       "amount": 158
+      },
+      {
+       "seat": 3,
+       "amount": 157
+      },
+      {
+       "seat": 5,
+       "amount": 158
+      }
+     ]
+    },
+    {
+     "amount": 399,
+     "eligible": [
+      3,
+      5
+     ],
+     "winners": [
+      {
+       "seat": 3,
+       "amount": 199
+      },
+      {
+       "seat": 5,
+       "amount": 200
+      }
+     ]
+    }
+   ],
+   "shown": [
+    2,
+    3,
+    5
+   ],
+   "mucked": [],
+   "showOrder": [],
+   "stacks": {
+    "1": 2865,
+    "2": 158,
+    "3": 3056,
+    "4": 2975,
+    "5": 3058
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+멈춘 동안 핸드 목록: 500 {"error":"RESULT_UNKNOWN"}
+다시 켠 뒤 방 만들기 200: 0초
+핸드 1이 끝남(게임은 진행됨): 0초
+핸드 목록 0초~58초: 500 {"error":"RESULT_UNKNOWN"}
+새로 만든 방의 핸드 목록: 500 {"error":"RESULT_UNKNOWN"} / 행동 목록: 500 {"error":"RESULT_UNKNOWN"}
+방 코드 DJJ8WE

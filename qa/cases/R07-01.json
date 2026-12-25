@@ -1,0 +1,70 @@
+{
+  "id": "R07-01",
+  "title": "이어지는 레이즈의 최소 금액",
+  "rules": ["R07", "R12"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [4],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 5,000, 2번 5,000, 3번 5,000"],
+  "scenario": "qa/scenarios/R07-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번이 250으로 레이즈한다.", "2번이 399와 400을, 3번이 900을, 1번이 1,399와 1,400을 차례로 시도한다."],
+  "expected": {
+    "text": [
+      "250 다음은 400부터, 400 다음은 550부터, 900 다음은 1,400부터다.",
+      "1 적은 399와 1,399는 거절되고, 딱 맞는 400과 1,400은 된다.",
+      "모두 폴드하면 1번은 500을 돌려받고 팟 2,200을 받는다."
+    ],
+    "check": {
+      "attempts": {
+        "x399": {"accepted": false, "reason": "BELOW_MINIMUM"},
+        "x1399": {"accepted": false, "reason": "BELOW_MINIMUM"}
+      },
+      "marks": {
+        "a": {
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 250,
+            "bet": null,
+            "raiseTo": {"min": 400, "max": 5000}
+          }
+        },
+        "b": {
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 400,
+            "bet": null,
+            "raiseTo": {"min": 550, "max": 5000}
+          }
+        },
+        "c": {
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 900,
+            "bet": null,
+            "raiseTo": {"min": 1400, "max": 5000}
+          }
+        },
+        "end": {"stacks": {"1": 6300, "2": 4600, "3": 4100}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [{"seat": 1, "amount": 500}],
+          "pots": [
+            {
+              "amount": 2200,
+              "eligible": [1],
+              "winners": [{"seat": 1, "amount": 2200}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

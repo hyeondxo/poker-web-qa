@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1,
+  "name": "R10-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 500}, {"seat": 3, "stack": 800}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["As", "8d", "Ks", "Ah", "7c", "Kh", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "raise", "amount": 500},
+        {"type": "action", "seat": 3, "action": "raise", "amount": 800},
+        {"type": "mark", "name": "a"},
+        {"type": "attempt", "id": "r1200", "seat": 1, "action": "raise", "amount": 1200},
+        {"type": "attempt", "id": "shove", "seat": 1, "action": "raise", "amount": 3000},
+        {"type": "action", "seat": 1, "action": "call"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "name": "R15-01",
+  "seats": [
+    {"seat": 1, "stack": 3000},
+    {"seat": 2, "stack": 3000},
+    {"seat": 3, "stack": 3000},
+    {"seat": 4, "stack": 3000}
+  ],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["2d", "As", "Ah", "Ad", "2h", "3d", "4c", "5s", "Kc", "Qh", "9d", "7s", "2c"],
+      "events": [
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "fold"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 4, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 4, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 4, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"}
+      ]
+    }
+  ]
+}

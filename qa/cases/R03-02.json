@@ -1,0 +1,59 @@
+{
+  "id": "R03-02",
+  "title": "상대가 모두 올인이면 가장 큰 금액까지만 냄",
+  "rules": ["R03", "R10", "R13"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [3, 4, 5],
+  "preconditions": [
+    "블라인드 75/150, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 40, 2번 1,000, 3번 110",
+    "1번째 핸드의 패: 1번 A♠ A♥, 2번 K♠ K♥, 3번 8♦ 7♣. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/R03-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": [
+    "블라인드 75/150에서 칩이 110인 3번이 BB가 된다.",
+    "칩이 40인 1번이 콜해 올인이 된다.",
+    "2번(SB, 75를 이미 냄)이 레이즈를 시도한 뒤 콜한다."
+  ],
+  "expected": {
+    "text": [
+      "1번은 콜(올인 40)이나 폴드만 할 수 있다.",
+      "2번이 맞출 금액은 150이 아니라 110이다. 35만 더 낸다.",
+      "남은 상대가 모두 올인이라 2번의 레이즈는 거절된다.",
+      "메인팟 120은 1번, 사이드팟 140은 2번이 받고 3번은 탈락한다."
+    ],
+    "check": {
+      "attempts": {"over": {"accepted": false, "reason": "ILLEGAL_ACTION"}},
+      "marks": {
+        "btn": {"legal": {"fold": true, "check": false, "callTo": 40, "bet": null, "raiseTo": null}},
+        "sb": {
+          "toAct": 2,
+          "legal": {"fold": true, "check": false, "callTo": 110, "bet": null, "raiseTo": null}
+        },
+        "end": {"stacks": {"1": 120, "2": 1030, "3": 0}, "ranks": {"3": 3}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [],
+          "pots": [
+            {
+              "amount": 120,
+              "eligible": [1, 2, 3],
+              "winners": [{"seat": 1, "amount": 120}]
+            },
+            {
+              "amount": 140,
+              "eligible": [2, 3],
+              "winners": [{"seat": 2, "amount": 140}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

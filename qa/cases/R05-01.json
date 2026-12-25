@@ -1,0 +1,64 @@
+{
+  "id": "R05-01",
+  "title": "빅 블라인드의 선택권과 건너뛰는 차례",
+  "rules": ["R05", "R11", "R12"],
+  "priority": "P2",
+  "runsOn": ["engine"],
+  "features": [3, 4],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000, 4번 250",
+    "1번째 핸드의 패: 1번 8♦ 7♣, 4번 A♠ A♥. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/R05-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": [
+    "레이즈 없이 3번(BB)까지 차례가 온다. 3번이 폴드를 시도한 뒤 250으로 레이즈한다.",
+    "4번은 올인으로, 1번은 칩이 남은 채 콜한다. 2번은 이미 폴드했다.",
+    "플랍과 턴을 진행한다."
+  ],
+  "expected": {
+    "text": [
+      "3번은 체크하거나 200 이상으로 레이즈할 수 있고, 폴드는 거절된다.",
+      "플랍의 첫 차례는 폴드한 2번을 건너뛴 3번이다. 이때도 폴드는 거절된다.",
+      "턴에서 올인한 4번에게는 차례가 오지 않는다.",
+      "1번의 300은 아무도 맞추지 않아 돌아가고, 팟 800은 4번이 받는다."
+    ],
+    "check": {
+      "attempts": {
+        "fold1": {"accepted": false, "reason": "ILLEGAL_ACTION"},
+        "fold2": {"accepted": false, "reason": "ILLEGAL_ACTION"}
+      },
+      "marks": {
+        "bb": {
+          "toAct": 3,
+          "legal": {
+            "fold": false,
+            "check": true,
+            "callTo": null,
+            "bet": null,
+            "raiseTo": {"min": 200, "max": 3000}
+          }
+        },
+        "flop": {"toAct": 3, "folded": [2]},
+        "turn": {"toAct": 3, "street": "turn"},
+        "end": {"stacks": {"1": 2750, "2": 2950, "3": 2750, "4": 800}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [{"seat": 1, "amount": 300}],
+          "pots": [
+            {
+              "amount": 800,
+              "eligible": [1, 4],
+              "winners": [{"seat": 4, "amount": 800}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

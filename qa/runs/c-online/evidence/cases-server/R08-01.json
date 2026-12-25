@@ -1,0 +1,285 @@
+{
+ "attempts": {
+  "shove": {
+   "accepted": false,
+   "reason": "ILLEGAL_ACTION"
+  }
+ },
+ "marks": {
+  "a": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 180
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 4,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "flop",
+   "board": [
+    "2c",
+    "9h",
+    "Jd"
+   ],
+   "hole": {
+    "1": [
+     "8d",
+     "7c"
+    ],
+    "2": [
+     "As",
+     "Ah"
+    ],
+    "3": [
+     "Td",
+     "6s"
+    ],
+    "4": [
+     "Ks",
+     "Kh"
+    ]
+   },
+   "stacks": {
+    "1": 2700,
+    "2": 0,
+    "3": 2600,
+    "4": 0
+   },
+   "potTotal": 1599,
+   "toAct": 1,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 399,
+    "bet": null,
+    "raiseTo": null
+   },
+   "turnRemainingSec": 30,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "c": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 180
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 4,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "flop",
+   "board": [
+    "2c",
+    "9h",
+    "Jd"
+   ],
+   "hole": {
+    "1": [
+     "8d",
+     "7c"
+    ],
+    "2": [
+     "As",
+     "Ah"
+    ],
+    "3": [
+     "Td",
+     "6s"
+    ],
+    "4": [
+     "Ks",
+     "Kh"
+    ]
+   },
+   "stacks": {
+    "1": 2501,
+    "2": 0,
+    "3": 2600,
+    "4": 0
+   },
+   "potTotal": 1798,
+   "toAct": 3,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 399,
+    "bet": null,
+    "raiseTo": null
+   },
+   "turnRemainingSec": 30,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "end": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 180
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 4,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "river",
+   "board": [
+    "2c",
+    "9h",
+    "Jd",
+    "4s",
+    "5c"
+   ],
+   "hole": {
+    "1": [
+     "8d",
+     "7c"
+    ],
+    "2": [
+     "As",
+     "Ah"
+    ],
+    "3": [
+     "Td",
+     "6s"
+    ],
+    "4": [
+     "Ks",
+     "Kh"
+    ]
+   },
+   "stacks": {
+    "1": 2501,
+    "2": 1600,
+    "3": 2501,
+    "4": 297
+   },
+   "potTotal": 0,
+   "toAct": null,
+   "legal": null,
+   "turnRemainingSec": null,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "shown": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ranks": {},
+   "handOver": true
+  }
+ },
+ "hands": [
+  {
+   "number": 1,
+   "level": 2,
+   "positions": {
+    "button": 4,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "board": [
+    "2c",
+    "9h",
+    "Jd",
+    "4s",
+    "5c"
+   ],
+   "refunds": [],
+   "pots": [
+    {
+     "amount": 1600,
+     "eligible": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "winners": [
+      {
+       "seat": 2,
+       "amount": 1600
+      }
+     ]
+    },
+    {
+     "amount": 297,
+     "eligible": [
+      1,
+      3,
+      4
+     ],
+     "winners": [
+      {
+       "seat": 4,
+       "amount": 297
+      }
+     ]
+    }
+   ],
+   "shown": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "mucked": [],
+   "showOrder": [],
+   "stacks": {
+    "1": 2501,
+    "2": 1600,
+    "3": 2501,
+    "4": 297
+   }
+  }
+ ]
+}

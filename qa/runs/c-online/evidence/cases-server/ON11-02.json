@@ -1,0 +1,236 @@
+{
+ "attempts": {},
+ "marks": {
+  "paused": {
+   "status": "paused",
+   "level": {
+    "number": 2,
+    "remainingSec": 165
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 2,
+    "bigBlind": 3
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2h",
+     "3d"
+    ],
+    "2": [
+     "2c",
+     "2s"
+    ],
+    "3": [
+     "2d",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 3000,
+    "2": 2950,
+    "3": 2900,
+    "4": 0
+   },
+   "potTotal": 150,
+   "toAct": 1,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 100,
+    "bet": null,
+    "raiseTo": {
+     "min": 200,
+     "max": 3000
+    }
+   },
+   "turnRemainingSec": 15,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    4
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "before": {
+   "status": "paused",
+   "level": {
+    "number": 2,
+    "remainingSec": 165
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 2,
+    "bigBlind": 3
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2h",
+     "3d"
+    ],
+    "2": [
+     "2c",
+     "2s"
+    ],
+    "3": [
+     "2d",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 3000,
+    "2": 2950,
+    "3": 2900,
+    "4": 0
+   },
+   "potTotal": 150,
+   "toAct": 1,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 100,
+    "bet": null,
+    "raiseTo": {
+     "min": 200,
+     "max": 3000
+    }
+   },
+   "turnRemainingSec": 15,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    4
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "after": {
+   "status": "aborted",
+   "level": {
+    "number": 2,
+    "remainingSec": 165
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 2,
+    "bigBlind": 3
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2h",
+     "3d"
+    ],
+    "2": [
+     "2c",
+     "2s"
+    ],
+    "3": [
+     "2d",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 3000,
+    "2": 2950,
+    "3": 2900,
+    "4": 0
+   },
+   "potTotal": 150,
+   "toAct": null,
+   "legal": null,
+   "turnRemainingSec": null,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    4
+   ],
+   "shown": [],
+   "ranks": null,
+   "handOver": false
+  },
+  "end": {
+   "status": "aborted",
+   "level": {
+    "number": 2,
+    "remainingSec": 165
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 1,
+    "smallBlind": 2,
+    "bigBlind": 3
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2h",
+     "3d"
+    ],
+    "2": [
+     "2c",
+     "2s"
+    ],
+    "3": [
+     "2d",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 3000,
+    "2": 2950,
+    "3": 2900,
+    "4": 0
+   },
+   "potTotal": 150,
+   "toAct": null,
+   "legal": null,
+   "turnRemainingSec": null,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    4
+   ],
+   "shown": [],
+   "ranks": null,
+   "handOver": false
+  }
+ },
+ "hands": []
+}

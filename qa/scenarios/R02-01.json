@@ -1,0 +1,36 @@
+{
+  "formatVersion": 1,
+  "name": "R02-01",
+  "seats": [{"seat": 1, "stack": 2000}, {"seat": 2, "stack": 300}, {"seat": 3, "stack": 2000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["8d", "2d", "As", "7c", "2h", "Ah", "2c", "9h", "Jd", "4s", "Kc"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "raise", "amount": 300},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 3, "action": "fold"}
+      ]
+    },
+    {
+      "deck": ["8d", "As", "7c", "Ah", "2c", "9h", "Jd", "4s", "Kc"],
+      "events": [
+        {"type": "mark", "name": "h2"},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "mark", "name": "flop"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"}
+      ]
+    },
+    {
+      "deck": [],
+      "events": [{"type": "mark", "name": "h3"}]
+    }
+  ]
+}

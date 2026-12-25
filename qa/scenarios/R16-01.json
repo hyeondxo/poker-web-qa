@@ -1,0 +1,74 @@
+{
+  "formatVersion": 1,
+  "name": "R16-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["6s", "Ah", "7d", "2h", "3c", "4d", "5h", "9s", "Kc"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"}
+      ]
+    },
+    {
+      "deck": ["Ac", "2c", "4s", "7h", "Qs", "Kd", "2h", "3c", "8d"],
+      "events": [
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"}
+      ]
+    },
+    {
+      "deck": ["Qh", "Kh", "8c", "Kd", "Ah", "Jh", "8h", "4h", "2c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"}
+      ]
+    },
+    {
+      "deck": ["Qd", "4c", "Jd", "4s", "Ks", "Kd", "9c", "9h", "As"],
+      "events": [
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"}
+      ]
+    },
+    {
+      "deck": ["Qd", "7h", "3d", "2c", "7s", "7d", "Qc", "Qh", "5c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"}
+      ]
+    }
+  ]
+}

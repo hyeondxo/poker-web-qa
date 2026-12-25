@@ -1,0 +1,2686 @@
+Running 336 tests using 8 workers
+chromium blinds 1024x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 701x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1280x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1024x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1280x680: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1280x640: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1280x720: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 800x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1366x650: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1440x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 375x667: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium blinds 1024x768: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 390x844: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium blinds 1280x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium blinds 700x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium blinds 700x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium blinds 701x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 701x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 899x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 899x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 900x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 900x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium blinds 1024x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium blinds 1024x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium bets 701x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 800x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1024x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1024x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1280x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1280x680: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1366x650: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1280x640: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1280x720: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1440x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 375x667: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium bets 390x844: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium bets 1024x768: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 700x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium bets 700x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium bets 1280x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium bets 701x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 701x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 899x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 899x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 900x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 900x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium bets 1024x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 701x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium bets 1024x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fourpots 800x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1024x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1024x700: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1280x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1280x640: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1280x680: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1280x720: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 375x667: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fourpots 1366x650: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 390x844: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fourpots 1440x700: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1024x768: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 1280x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fourpots 700x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fourpots 701x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 700x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fourpots 701x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 899x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 900x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 899x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fourpots 900x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fourpots 1024x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium flopbets 701x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium fourpots 1024x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium flopbets 800x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1024x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1280x640: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1280x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1024x700: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1280x680: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1280x720: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1366x650: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 1440x700: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 375x667: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium flopbets 390x844: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium flopbets 1280x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium flopbets 1024x768: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 700x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium flopbets 700x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium flopbets 701x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 701x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 899x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 899x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 900x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium flopbets 900x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium flopbets 1024x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+chromium fivepots 701x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium flopbets 1024x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fivepots 800x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1024x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1024x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1280x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1280x640: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1280x680: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1280x720: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1366x650: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 390x844: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fivepots 375x667: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fivepots 1440x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1024x768: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1280x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fivepots 700x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fivepots 700x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium fivepots 701x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 701x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 899x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 900x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fivepots 900x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 899x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1024x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium fivepots 1024x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium sixpots 701x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 800x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1024x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1024x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1280x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1280x680: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1280x640: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1280x720: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1440x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 1366x650: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 375x667: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 390x844: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 1280x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 1024x768: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 700x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 700x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 701x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 701x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 899x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 899x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 900x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium sixpots 900x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 1024x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium sixpots 1024x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 701x600: 팟 5개, 공개된 카드 최대 10장, 표본 78, 행동 버튼 2개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+chromium reveal 800x600: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium reveal 1024x700: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium reveal 1024x600: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium reveal 1280x600: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium reveal 1280x640: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium reveal 1280x720: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium reveal 1280x680: 팟 5개, 공개된 카드 최대 10장, 표본 77, 행동 버튼 2개 모두 보임, 겹친 쌍 2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+chromium reveal 1366x650: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 1440x700: 팟 5개, 공개된 카드 최대 10장, 표본 75, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 375x667: 팟 5개, 공개된 카드 최대 10장, 표본 75, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium reveal 390x844: 팟 5개, 공개된 카드 최대 10장, 표본 75, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium reveal 1024x768: 팟 5개, 공개된 카드 최대 10장, 표본 75, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 1280x800: 팟 5개, 공개된 카드 최대 10장, 표본 75, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium reveal 700x799: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium reveal 700x800: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+chromium reveal 701x799: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 701x800: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 899x799: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 899x800: 팟 5개, 공개된 카드 최대 10장, 표본 73, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 900x799: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 900x800: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+chromium reveal 1024x799: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+chromium reveal 1024x800: 팟 5개, 공개된 카드 최대 10장, 표본 74, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit blinds 701x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 800x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1024x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1024x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1280x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1280x720: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1366x650: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1280x640: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1280x680: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1440x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 375x667: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit blinds 390x844: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit blinds 1280x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit blinds 1024x768: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 700x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit blinds 701x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 701x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 899x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 700x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit blinds 899x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 900x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit blinds 900x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit blinds 1024x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+webkit bets 701x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit blinds 1024x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit bets 800x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1024x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1024x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1280x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1280x640: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1280x680: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1280x720: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1366x650: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 375x667: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit bets 1440x700: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 390x844: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit bets 1024x768: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1280x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit bets 700x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit bets 700x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit bets 701x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 701x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 899x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 899x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 900x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 900x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit fourpots 701x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 800x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit bets 1024x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit bets 1024x799: 팟 0개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1024x700: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1024x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1280x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1280x640: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1280x680: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1280x720: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1366x650: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1440x700: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 375x667: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fourpots 390x844: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fourpots 1024x768: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1280x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit fourpots 700x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fourpots 700x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fourpots 701x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 701x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 899x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 899x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 900x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 900x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit fourpots 1024x799: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 27×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 27×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fourpots 1024x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit flopbets 701x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 800x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1024x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1024x700: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1280x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1280x640: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1280x720: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1280x680: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1366x650: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1440x700: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 375x667: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit flopbets 390x844: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit flopbets 1024x768: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1280x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit flopbets 700x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit flopbets 700x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit flopbets 701x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 701x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 899x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 899x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 900x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit flopbets 900x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit flopbets 1024x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit flopbets 1024x799: 팟 3개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+webkit fivepots 701x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 800x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1024x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1024x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1280x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1280x680: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1280x720: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1280x640: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1366x650: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1440x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 375x667: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fivepots 390x844: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fivepots 1024x768: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 700x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fivepots 700x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit fivepots 1280x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit fivepots 701x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 701x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 899x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 899x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 900x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 900x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit fivepots 1024x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 32×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 32×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit fivepots 1024x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+webkit sixpots 701x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 800x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1024x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1024x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1280x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1280x640: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1280x680: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1280x720: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1366x650: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1440x700: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 375x667: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 390x844: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 1024x768: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 1280x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 700x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 701x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 700x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 701x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 899x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 899x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 900x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit sixpots 900x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 1024x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit sixpots 1024x799: 팟 5개, 공개된 카드 최대 2장, 표본 1, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 800x600: 팟 5개, 공개된 카드 최대 10장, 표본 71, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 701x600: 팟 5개, 공개된 카드 최대 10장, 표본 72, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1024x600: 팟 5개, 공개된 카드 최대 10장, 표본 72, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1024x700: 팟 5개, 공개된 카드 최대 10장, 표본 69, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1280x600: 팟 5개, 공개된 카드 최대 10장, 표본 69, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1280x680: 팟 5개, 공개된 카드 최대 10장, 표본 69, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1280x640: 팟 5개, 공개된 카드 최대 10장, 표본 70, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1280x720: 팟 5개, 공개된 카드 최대 10장, 표본 67, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1366x650: 팟 5개, 공개된 카드 최대 10장, 표본 68, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 1440x700: 팟 5개, 공개된 카드 최대 10장, 표본 68, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 375x667: 팟 5개, 공개된 카드 최대 10장, 표본 72, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit reveal 390x844: 팟 5개, 공개된 카드 최대 10장, 표본 73, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit reveal 1024x768: 팟 5개, 공개된 카드 최대 10장, 표본 69, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 700x799: 팟 5개, 공개된 카드 최대 10장, 표본 71, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit reveal 1280x800: 팟 5개, 공개된 카드 최대 10장, 표본 70, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit reveal 700x800: 팟 5개, 공개된 카드 최대 10장, 표본 69, 행동 버튼 2개 모두 보임, 겹친 쌍 1
+   extra-time-6 × dealer-button: 6번 시점 22×4
+webkit reveal 701x799: 팟 5개, 공개된 카드 최대 10장, 표본 68, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 701x800: 팟 5개, 공개된 카드 최대 10장, 표본 71, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 899x799: 팟 5개, 공개된 카드 최대 10장, 표본 71, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 899x800: 팟 5개, 공개된 카드 최대 10장, 표본 71, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 900x799: 팟 5개, 공개된 카드 최대 10장, 표본 69, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+webkit reveal 900x800: 팟 5개, 공개된 카드 최대 10장, 표본 72, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit reveal 1024x800: 팟 5개, 공개된 카드 최대 10장, 표본 73, 행동 버튼 2개 모두 보임, 겹친 쌍 0
+webkit reveal 1024x799: 팟 5개, 공개된 카드 최대 10장, 표본 73, 행동 버튼 2개 모두 보임, 겹친 쌍 12
+   seat-cards-1.0 × seat-bet-1: 1번 시점 32×2
+   seat-cards-1.1 × seat-bet-1: 1번 시점 32×2
+   seat-cards-2.0 × seat-bet-2: 2번 시점 27×2
+   seat-cards-2.1 × seat-bet-2: 2번 시점 27×2
+   seat-cards-3.0 × seat-bet-3: 3번 시점 32×2
+   seat-cards-3.1 × seat-bet-3: 3번 시점 32×2
+   seat-cards-4.0 × seat-bet-4: 4번 시점 32×2
+   seat-cards-4.1 × seat-bet-4: 4번 시점 32×2
+   seat-cards-5.0 × seat-bet-5: 5번 시점 32×2
+   seat-cards-5.1 × seat-bet-5: 5번 시점 32×2
+   seat-cards-6.0 × seat-bet-6: 6번 시점 32×2
+   seat-cards-6.1 × seat-bet-6: 6번 시점 32×2
+  336 passed (2.3m)

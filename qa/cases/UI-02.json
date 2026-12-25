@@ -1,0 +1,42 @@
+{
+  "id": "UI-02",
+  "title": "비율 버튼의 금액",
+  "rules": ["UI-비율버튼", "R03", "R07"],
+  "priority": "P2",
+  "runsOn": ["screen"],
+  "features": [15],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 30, 4번 270"],
+  "scenario": "qa/scenarios/UI-02.json",
+  "scenarioNote": "시나리오는 시작 상태만 만든다. 버튼은 화면에서 누른다.",
+  "steps": [
+    "칩이 30인 3번이 BB로 올인이고, 칩이 270인 4번이 첫 차례인 화면을 연다.",
+    "4번 화면에서 최소, 1/2, 3/4, 팟, 올인 버튼을 차례로 누르고 금액 칸을 읽는다."
+  ],
+  "expected": {
+    "text": [
+      "지금 팟은 80이고 콜은 100이라, 콜한 뒤의 팟은 180이다.",
+      "1/2은 190이지만 최소 레이즈 200보다 작으므로 200이 된다.",
+      "3/4은 235다.",
+      "팟은 280이지만 가진 칩보다 크므로 올인 270이 된다.",
+      "최소는 200, 올인은 270이다."
+    ],
+    "check": {
+      "marks": {
+        "start": {
+          "toAct": 4,
+          "potTotal": 80,
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 100,
+            "bet": null,
+            "raiseTo": {"min": 200, "max": 270}
+          }
+        }
+      },
+      "ui": {"buttons": {"min": 200, "half": 200, "threeQuarters": 235, "pot": 270, "allIn": 270}}
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

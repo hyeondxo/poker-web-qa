@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "name": "SEC-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["As", "8d", "Qs", "Ah", "7c", "Jh", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "fold"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 100},
+        {"type": "action", "seat": 3, "action": "call"}
+      ]
+    },
+    {
+      "deck": ["6d", "Tc", "Kh", "3s", "4h", "Kd"],
+      "events": [
+        {"type": "action", "seat": 2, "action": "raise", "amount": 300},
+        {"type": "action", "seat": 3, "action": "fold"},
+        {"type": "action", "seat": 1, "action": "fold"}
+      ]
+    }
+  ]
+}

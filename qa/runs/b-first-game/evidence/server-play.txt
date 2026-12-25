@@ -1,0 +1,15 @@
+무작위로 진행한 판과 다시 계산한 결과
+
+사람 3명, 40판, 시드 11
+{"rooms":40,"hands":525,"messages":11475,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":8329}
+
+사람 2명과 봇 4명, 30판, 시드 12
+{"rooms":30,"hands":13528,"messages":151480,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":12360}
+
+사람 6명, 20판, 시드 13
+{"rooms":20,"hands":302,"messages":15120,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":7809}
+
+늘 올인하는 사람 1명과 봇 5명, 30판, 시드 14
+{"rooms":30,"hands":13175,"messages":79441,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":3243}
+
+네 가지 모두 verify_records.py의 어긋남 0. 버린 패 4,645개, 봇만 남은 판 26개(그 핸드 12,526개).

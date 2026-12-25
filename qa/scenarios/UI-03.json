@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "name": "UI-03",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 1730}, {"seat": 3, "stack": 3000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "action", "seat": 1, "action": "raise", "amount": 300},
+        {"type": "mark", "name": "start"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+ "attempts": {},
+ "marks": {
+  "s14": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 166
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 3,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2d",
+     "2h"
+    ],
+    "2": [
+     "8d",
+     "7c"
+    ],
+    "3": [
+     "2s",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 2950,
+    "2": 2900,
+    "3": 3000
+   },
+   "potTotal": 150,
+   "toAct": 3,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 100,
+    "bet": null,
+    "raiseTo": {
+     "min": 200,
+     "max": 3000
+    }
+   },
+   "turnRemainingSec": 16,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "s16": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 164
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 3,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2d",
+     "2h"
+    ],
+    "2": [
+     "8d",
+     "7c"
+    ],
+    "3": [
+     "2s",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 2950,
+    "2": 2900,
+    "3": 3000
+   },
+   "potTotal": 150,
+   "toAct": 3,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 100,
+    "bet": null,
+    "raiseTo": {
+     "min": 200,
+     "max": 3000
+    }
+   },
+   "turnRemainingSec": 14,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    3
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "back": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 146
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 3,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "preflop",
+   "board": [],
+   "hole": {
+    "1": [
+     "2d",
+     "2h"
+    ],
+    "2": [
+     "8d",
+     "7c"
+    ],
+    "3": [
+     "2s",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 2700,
+    "2": 2900,
+    "3": 2900
+   },
+   "potTotal": 500,
+   "toAct": 2,
+   "legal": {
+    "fold": true,
+    "check": false,
+    "callTo": 300,
+    "bet": null,
+    "raiseTo": {
+     "min": 500,
+     "max": 3000
+    }
+   },
+   "turnRemainingSec": 12,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60
+   },
+   "folded": [],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": false
+  },
+  "end": {
+   "status": "running",
+   "level": {
+    "number": 2,
+    "remainingSec": 146
+   },
+   "handLevel": 2,
+   "positions": {
+    "button": 3,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "street": "flop",
+   "board": [
+    "2c",
+    "9h",
+    "Jd"
+   ],
+   "hole": {
+    "1": [
+     "2d",
+     "2h"
+    ],
+    "2": [
+     "8d",
+     "7c"
+    ],
+    "3": [
+     "2s",
+     "3c"
+    ]
+   },
+   "stacks": {
+    "1": 2700,
+    "2": 3600,
+    "3": 2700
+   },
+   "potTotal": 0,
+   "toAct": null,
+   "legal": null,
+   "turnRemainingSec": null,
+   "extraTimeSec": {
+    "1": 60,
+    "2": 60,
+    "3": 60
+   },
+   "folded": [
+    1,
+    3
+   ],
+   "away": [],
+   "connected": [
+    1,
+    2,
+    3
+   ],
+   "shown": [],
+   "ranks": {},
+   "handOver": true
+  }
+ },
+ "hands": [
+  {
+   "number": 1,
+   "level": 2,
+   "positions": {
+    "button": 3,
+    "smallBlind": 1,
+    "bigBlind": 2
+   },
+   "board": [
+    "2c",
+    "9h",
+    "Jd"
+   ],
+   "refunds": [
+    {
+     "seat": 2,
+     "amount": 500
+    }
+   ],
+   "pots": [
+    {
+     "amount": 900,
+     "eligible": [
+      2
+     ],
+     "winners": [
+      {
+       "seat": 2,
+       "amount": 900
+      }
+     ]
+    }
+   ],
+   "shown": [],
+   "mucked": [],
+   "showOrder": [],
+   "stacks": {
+    "1": 2700,
+    "2": 3600,
+    "3": 2700
+   }
+  }
+ ]
+}

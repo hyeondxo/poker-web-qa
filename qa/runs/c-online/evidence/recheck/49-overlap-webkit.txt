@@ -1,0 +1,132 @@
+Running 25 tests using 5 workers
+webkit bets 800x600: 팟 0개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 6
+   pot × seat-bet-1: 1번 시점 62×10
+   pot × seat-bet-2: 2번 시점 63×10
+   pot × seat-bet-3: 3번 시점 75×10
+   pot × seat-bet-4: 4번 시점 77×10
+   pot × seat-bet-5: 5번 시점 76×10
+   pot × seat-bet-6: 6번 시점 85×10
+webkit bets 1280x800: 팟 0개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit bets 375x667: 팟 0개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit bets 390x844: 팟 0개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit bets 1024x768: 팟 0개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fourpots 375x667: 팟 4개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fourpots 800x600: 팟 4개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 26
+   side-pot-1 × seat-bet-1: 1번 시점 62×11
+   side-pot-2 × dealer-button: 1번 시점 22×18
+   side-pot-3 × seat-cards-1.0: 1번 시점 40×7
+   side-pot-3 × seat-cards-1.1: 1번 시점 40×7
+   side-pot-3 × seat-bet-1: 1번 시점 62×3
+   side-pot-1 × seat-bet-2: 2번 시점 63×11
+   side-pot-3 × seat-cards-2.0: 2번 시점 40×4
+   side-pot-3 × seat-cards-2.1: 2번 시점 40×4
+   side-pot-3 × seat-bet-2: 2번 시점 63×3
+   side-pot-1 × seat-bet-3: 3번 시점 73×11
+   side-pot-3 × seat-cards-3.0: 3번 시점 40×12
+   side-pot-3 × seat-cards-3.1: 3번 시점 40×12
+   side-pot-3 × seat-bet-3: 3번 시점 73×3
+   side-pot-1 × seat-bet-4: 4번 시점 77×11
+   side-pot-3 × seat-cards-4.0: 4번 시점 40×12
+   side-pot-3 × seat-cards-4.1: 4번 시점 40×12
+   side-pot-3 × seat-bet-4: 4번 시점 77×3
+   side-pot-0 × dealer-button: 5번 시점 22×18
+   side-pot-1 × seat-bet-5: 5번 시점 76×11
+   side-pot-3 × seat-cards-5.0: 5번 시점 40×12
+   side-pot-3 × seat-cards-5.1: 5번 시점 40×12
+   side-pot-3 × seat-bet-5: 5번 시점 76×3
+   side-pot-1 × seat-bet-6: 6번 시점 81×11
+   side-pot-3 × seat-cards-6.0: 6번 시점 40×4
+   side-pot-3 × seat-cards-6.1: 6번 시점 40×4
+   side-pot-3 × seat-bet-6: 6번 시점 82×3
+webkit fourpots 390x844: 팟 4개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fourpots 1280x800: 팟 4개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fourpots 1024x768: 팟 4개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit flopbets 375x667: 팟 3개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 1
+   board-card-0 × dealer-button: 4번 시점 22×5
+webkit flopbets 390x844: 팟 3개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit flopbets 1280x800: 팟 3개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit flopbets 800x600: 팟 3개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 8
+   side-pot-1 × seat-bet-1: 1번 시점 74×15
+   side-pot-2 × dealer-button: 1번 시점 21×10
+   side-pot-1 × seat-bet-2: 2번 시점 77×15
+   board-card-0 × seat-bet-5: 3번 시점 35×20
+   board-card-0 × seat-bet-1: 5번 시점 34×20
+   side-pot-0 × dealer-button: 5번 시점 21×10
+   side-pot-1 × seat-bet-5: 5번 시점 77×15
+   board-card-0 × seat-bet-2: 6번 시점 35×20
+webkit flopbets 1024x768: 팟 3개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fivepots 375x667: 팟 5개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fivepots 390x844: 팟 5개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fivepots 1280x800: 팟 5개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fivepots 1024x768: 팟 5개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 0
+webkit fivepots 800x600: 팟 5개, 공개된 카드 최대 2장, 표본 1, 겹친 쌍 32
+   side-pot-1 × seat-bet-1: 1번 시점 76×11
+   side-pot-2 × dealer-button: 1번 시점 22×18
+   side-pot-3 × seat-cards-1.0: 1번 시점 39×12
+   side-pot-3 × seat-bet-1: 1번 시점 36×3
+   side-pot-4 × seat-cards-1.1: 1번 시점 39×12
+   side-pot-4 × seat-bet-1: 1번 시점 35×3
+   side-pot-1 × seat-bet-2: 2번 시점 80×11
+   side-pot-3 × seat-cards-2.0: 2번 시점 39×4
+   side-pot-3 × seat-bet-2: 2번 시점 40×3
+   side-pot-4 × seat-cards-2.1: 2번 시점 39×4
+   side-pot-4 × seat-bet-2: 2번 시점 39×3
+   side-pot-1 × seat-bet-3: 3번 시점 73×11
+   side-pot-3 × seat-cards-3.0: 3번 시점 39×12
+   side-pot-3 × seat-bet-3: 3번 시점 34×3
+   side-pot-4 × seat-cards-3.1: 3번 시점 39×12
+   side-pot-4 × seat-bet-3: 3번 시점 33×3
+   side-pot-1 × seat-bet-4: 4번 시점 76×11
+   side-pot-3 × seat-cards-4.0: 4번 시점 39×12
+   side-pot-3 × seat-bet-4: 4번 시점 36×3
+   side-pot-4 × seat-cards-4.1: 4번 시점 39×12
+   side-pot-4 × seat-bet-4: 4번 시점 35×3
+   side-pot-0 × dealer-button: 5번 시점 22×18
+   side-pot-1 × seat-bet-5: 5번 시점 75×11
+   side-pot-3 × seat-cards-5.0: 5번 시점 39×12
+   side-pot-3 × seat-bet-5: 5번 시점 35×3
+   side-pot-4 × seat-cards-5.1: 5번 시점 39×12
+   side-pot-4 × seat-bet-5: 5번 시점 34×3
+   side-pot-1 × seat-bet-6: 6번 시점 75×11
+   side-pot-3 × seat-cards-6.0: 6번 시점 39×7
+   side-pot-3 × seat-bet-6: 6번 시점 35×3
+   side-pot-4 × seat-cards-6.1: 6번 시점 39×7
+   side-pot-4 × seat-bet-6: 6번 시점 34×3
+webkit reveal 375x667: 팟 5개, 공개된 카드 최대 10장, 표본 73, 겹친 쌍 0
+webkit reveal 390x844: 팟 5개, 공개된 카드 최대 10장, 표본 72, 겹친 쌍 0
+webkit reveal 1024x768: 팟 5개, 공개된 카드 최대 10장, 표본 76, 겹친 쌍 0
+webkit reveal 800x600: 팟 5개, 공개된 카드 최대 10장, 표본 77, 겹친 쌍 32
+   side-pot-1 × seat-bet-1: 1번 시점 77×11
+   side-pot-2 × dealer-button: 1번 시점 22×18
+   side-pot-3 × seat-cards-1.0: 1번 시점 40×12
+   side-pot-3 × seat-bet-1: 1번 시점 37×3
+   side-pot-4 × seat-cards-1.1: 1번 시점 38×12
+   side-pot-4 × seat-bet-1: 1번 시점 35×3
+   side-pot-1 × seat-bet-2: 2번 시점 63×11
+   side-pot-3 × seat-cards-2.0: 2번 시점 40×7
+   side-pot-3 × seat-bet-2: 2번 시점 30×3
+   side-pot-4 × seat-cards-2.1: 2번 시점 38×7
+   side-pot-4 × seat-bet-2: 2번 시점 27×3
+   side-pot-1 × seat-bet-3: 3번 시점 73×11
+   side-pot-3 × seat-cards-3.0: 3번 시점 40×12
+   side-pot-3 × seat-bet-3: 3번 시점 35×3
+   side-pot-4 × seat-cards-3.1: 3번 시점 38×12
+   side-pot-4 × seat-bet-3: 3번 시점 33×3
+   side-pot-1 × seat-bet-4: 4번 시점 77×11
+   side-pot-3 × seat-cards-4.0: 4번 시점 40×12
+   side-pot-3 × seat-bet-4: 4번 시점 37×3
+   side-pot-4 × seat-cards-4.1: 4번 시점 38×12
+   side-pot-4 × seat-bet-4: 4번 시점 34×3
+   side-pot-0 × dealer-button: 5번 시점 22×18
+   side-pot-1 × seat-bet-5: 5번 시점 76×11
+   side-pot-3 × seat-cards-5.0: 5번 시점 40×12
+   side-pot-3 × seat-bet-5: 5번 시점 36×3
+   side-pot-4 × seat-cards-5.1: 5번 시점 38×12
+   side-pot-4 × seat-bet-5: 5번 시점 34×3
+   side-pot-1 × seat-bet-6: 6번 시점 82×11
+   side-pot-3 × seat-cards-6.0: 6번 시점 40×12
+   side-pot-3 × seat-bet-6: 6번 시점 41×3
+   side-pot-4 × seat-cards-6.1: 6번 시점 38×12
+   side-pot-4 × seat-bet-6: 6번 시점 39×3
+webkit reveal 1280x800: 팟 5개, 공개된 카드 최대 10장, 표본 76, 겹친 쌍 0
+  25 passed (24.9s)

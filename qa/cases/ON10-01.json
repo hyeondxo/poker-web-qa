@@ -1,0 +1,41 @@
+{
+  "id": "ON10-01",
+  "title": "나간 사람의 블라인드와 돌아오기",
+  "rules": ["ON10", "ON03"],
+  "priority": "P2",
+  "runsOn": ["server"],
+  "features": [9, 16, 17],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000"],
+  "scenario": "qa/scenarios/ON10-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["3번(BB)이 \"나가기\"를 누른다. 1번과 2번이 콜하고 플랍에서 2번이 베팅한다.", "다음 핸드가 끝난 뒤 3번이 자기 자리 링크로 돌아온다."],
+  "expected": {
+    "text": [
+      "나간 3번은 자리 비움과 같다. 바로 체크하고, 베팅에는 바로 폴드한다.",
+      "다음 핸드에서 SB 50을 낸다.",
+      "돌아오면 같은 자리와 칩 2,850을 되찾고, 다음 핸드는 직접 행동한다."
+    ],
+    "check": {
+      "marks": {
+        "flop": {"street": "flop", "toAct": 2, "away": [3], "folded": []},
+        "h2": {
+          "positions": {"button": 2, "smallBlind": 3, "bigBlind": 1},
+          "stacks": {"1": 2800, "2": 3200, "3": 2850}
+        },
+        "back": {
+          "handOver": true,
+          "away": [],
+          "connected": [1, 2, 3],
+          "stacks": {"1": 2950, "2": 3200, "3": 2850}
+        },
+        "h3": {
+          "positions": {"button": 3, "smallBlind": 1, "bigBlind": 2},
+          "toAct": 3,
+          "turnRemainingSec": 30
+        }
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

@@ -1,0 +1,19 @@
+{
+  "formatVersion": 1,
+  "name": "R03-02",
+  "seats": [{"seat": 1, "stack": 40}, {"seat": 2, "stack": 1000}, {"seat": 3, "stack": 110}],
+  "button": 1,
+  "level": 3,
+  "hands": [
+    {
+      "deck": ["Ks", "8d", "As", "Kh", "7c", "Ah", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "mark", "name": "btn"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "mark", "name": "sb"},
+        {"type": "attempt", "id": "over", "seat": 2, "action": "raise", "amount": 260},
+        {"type": "action", "seat": 2, "action": "call"}
+      ]
+    }
+  ]
+}

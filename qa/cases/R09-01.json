@@ -1,0 +1,74 @@
+{
+  "id": "R09-01",
+  "title": "빅 블라인드보다 적은 첫 올인과 체크한 사람",
+  "rules": ["R09", "R08", "R13", "R15"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [4, 5, 6],
+  "preconditions": [
+    "블라인드 100/200, 첫 핸드의 버튼은 4번",
+    "시작 칩: 1번 3,000, 2번 330, 3번 3,000, 4번 399",
+    "1번째 핸드의 패: 1번 K♥ 3♣, 2번 A♠ A♣, 3번 K♠ 3♦, 4번 8♦ 7♦. 보드 2♣ 9♥ J♦ 4♠ Q♣"
+  ],
+  "scenario": "qa/scenarios/R09-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": [
+    "블라인드 100/200의 플랍에서 1번이 체크하고 2번이 올인 130을 한다.",
+    "3번이 329로 레이즈해 본 뒤 콜한다. 4번이 올인 199를 한다.",
+    "1번이 399로 레이즈해 본 뒤 콜한다."
+  ],
+  "expected": {
+    "text": [
+      "3번은 130에 콜하거나 330부터 레이즈할 수 있다. 329는 거절된다.",
+      "체크했던 1번은 199를 더 내야 한다. 200보다 적어 콜이나 폴드만 된다.",
+      "메인팟 1,320은 2번이 받는다.",
+      "사이드팟 207은 1번과 3번이 나눈다. 버튼 왼쪽에서 가까운 1번이 104, 3번이 103이다."
+    ],
+    "check": {
+      "attempts": {
+        "x329": {"accepted": false, "reason": "BELOW_MINIMUM"},
+        "re": {"accepted": false, "reason": "ILLEGAL_ACTION"}
+      },
+      "marks": {
+        "c": {
+          "toAct": 3,
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 130,
+            "bet": null,
+            "raiseTo": {"min": 330, "max": 2800}
+          }
+        },
+        "a": {
+          "toAct": 1,
+          "legal": {"fold": true, "check": false, "callTo": 199, "bet": null, "raiseTo": null}
+        },
+        "c2": {
+          "toAct": 3,
+          "legal": {"fold": true, "check": false, "callTo": 199, "bet": null, "raiseTo": null}
+        },
+        "end": {"stacks": {"1": 2705, "2": 1320, "3": 2704, "4": 0}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "pots": [
+            {
+              "amount": 1320,
+              "eligible": [1, 2, 3, 4],
+              "winners": [{"seat": 2, "amount": 1320}]
+            },
+            {
+              "amount": 207,
+              "eligible": [1, 3, 4],
+              "winners": [{"seat": 1, "amount": 104}, {"seat": 3, "amount": 103}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

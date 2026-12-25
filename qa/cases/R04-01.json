@@ -1,0 +1,54 @@
+{
+  "id": "R04-01",
+  "title": "한 핸드 동안 두 레벨이 지남",
+  "rules": ["R04", "R06"],
+  "priority": "P2",
+  "runsOn": ["engine"],
+  "features": [7],
+  "preconditions": ["블라인드 25/50, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000"],
+  "scenario": "qa/scenarios/R04-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": [
+    "레벨 시간 60초, 남은 시간 10초로 25/50 핸드를 시작한다.",
+    "프리플랍에서 75초를 보내 레벨이 두 번 바뀌게 한다.",
+    "리버에서 49와 50을 베팅해 본 뒤 다음 핸드를 시작한다."
+  ],
+  "expected": {
+    "text": [
+      "진행 중인 핸드는 끝까지 25/50이다. 리버에서 49는 거절되고 50은 된다.",
+      "다음 핸드는 50/100을 거치지 않고 75/150이다.",
+      "다음 레벨까지 남은 시간은 55초다."
+    ],
+    "check": {
+      "attempts": {"low": {"accepted": false, "reason": "BELOW_MINIMUM"}},
+      "marks": {
+        "river": {
+          "handLevel": 1,
+          "toAct": 2,
+          "legal": {
+            "fold": false,
+            "check": true,
+            "callTo": null,
+            "bet": {"min": 50, "max": 2950},
+            "raiseTo": null
+          }
+        },
+        "next": {
+          "handLevel": 3,
+          "level": {"number": 3, "remainingSec": 55},
+          "positions": {"button": 2, "smallBlind": 3, "bigBlind": 1},
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 150,
+            "bet": null,
+            "raiseTo": {"min": 300, "max": 3100}
+          },
+          "stacks": {"1": 2800, "2": 3100, "3": 2875}
+        }
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

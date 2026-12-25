@@ -1,0 +1,182 @@
+== 10px 간격, Chromium
+크기        blinds    bets      fourpots  flopbets  fivepots  sixpots   reveal    (chromium/webkit)
+375x520    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x500    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x530    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x510    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x550    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x540    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x560    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x600    1/-       1/-       7/-       1/-       7/-       -/-       -/-      
+375x580    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x590    1/-       1/-       7/-       1/-       7/-       -/-       -/-      
+375x570    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x610    1/-       1/-       1/-       1/-       7/-       -/-       -/-      
+375x630    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+375x620    1/-       1/-       1/-       1/-       7/-       -/-       -/-      
+375x640    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+390x500    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+375x660    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+375x650    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+390x510    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x520    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x540    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x530    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x560    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x550    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x570    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x580    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+390x620    1/-       1/-       1/-       1/-       7/-       -/-       -/-      
+390x610    1/-       1/-       1/-       1/-       7/-       -/-       -/-      
+390x590    1/-       1/-       7/-       1/-       7/-       -/-       -/-      
+390x600    1/-       1/-       7/-       1/-       7/-       -/-       -/-      
+390x630    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+390x640    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+390x650    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+390x660    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+700x500    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x510    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x520    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x530    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x540    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x560    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x550    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x570    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x580    1/-       1/-       7/-       4/-       13/-      -/-       -/-      
+700x590    1/-       1/-       7/-       1/-       7/-       -/-       -/-      
+700x600    1/-       1/-       7/-       1/-       7/-       -/-       -/-      
+700x610    1/-       1/-       1/-       1/-       7/-       -/-       -/-      
+700x620    1/-       1/-       1/-       1/-       7/-       -/-       -/-      
+700x630    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+700x640    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+700x650    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+700x660    1/-       1/-       1/-       1/-       1/-       -/-       -/-      
+안 보이는 버튼 105
+---
+== 내 차례
+chromium blinds 375x561: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 3px, action-call 아래로 3px, action-raise 아래로 3px, 겹친 쌍 1
+chromium blinds 375x562: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 2px, action-call 아래로 2px, action-raise 아래로 2px, 겹친 쌍 1
+chromium blinds 375x563: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 1px, action-call 아래로 1px, action-raise 아래로 1px, 겹친 쌍 1
+chromium blinds 375x564: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium blinds 375x565: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium blinds 375x566: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium blinds 375x567: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium blinds 375x568: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium blinds 375x569: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium blinds 375x570: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x561: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x562: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x563: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x564: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x565: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x566: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x567: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x568: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x569: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 375x570: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+== 팟 세 개
+chromium flopbets 375x581: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+chromium flopbets 375x582: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+chromium flopbets 375x583: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+chromium flopbets 375x584: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+chromium flopbets 375x585: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+chromium flopbets 375x586: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium flopbets 375x587: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium flopbets 375x588: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium flopbets 375x589: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium flopbets 375x590: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x581: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+webkit flopbets 375x582: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x583: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x584: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x585: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x586: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x587: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x588: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x589: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 375x590: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+== 팟 네 개
+chromium fourpots 375x601: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fourpots 375x602: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fourpots 375x603: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fourpots 375x604: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fourpots 375x605: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fourpots 375x606: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fourpots 375x607: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium fourpots 375x608: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium fourpots 375x609: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium fourpots 375x610: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x601: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fourpots 375x602: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fourpots 375x603: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x604: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x605: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x606: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x607: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x608: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x609: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x610: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+== 팟 다섯 개
+chromium fivepots 375x621: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x622: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x623: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x624: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x625: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x626: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x627: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+chromium fivepots 375x628: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium fivepots 375x629: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium fivepots 375x630: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x621: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fivepots 375x622: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fivepots 375x623: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fivepots 375x624: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x625: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x626: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x627: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x628: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x629: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x630: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+== 내 차례, WebKit
+webkit blinds 375x557: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 3px, action-call 아래로 3px, action-raise 아래로 3px, 겹친 쌍 1
+webkit blinds 375x558: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 2px, action-call 아래로 2px, action-raise 아래로 2px, 겹친 쌍 1
+webkit blinds 375x559: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 1px, action-call 아래로 1px, action-raise 아래로 1px, 겹친 쌍 1
+webkit blinds 375x560: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+== WebKit
+webkit blinds 375x550: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 10px, action-call 아래로 10px, action-raise 아래로 10px, 겹친 쌍 1
+webkit blinds 375x600: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 390x600: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit blinds 700x600: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fivepots 375x550: 팟 5개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 10px, action-call 아래로 10px, action-raise 아래로 10px, 겹친 쌍 13
+webkit fivepots 375x600: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fivepots 390x600: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fivepots 700x600: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit flopbets 375x550: 팟 3개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 10px, action-call 아래로 10px, action-raise 아래로 10px, 겹친 쌍 4
+webkit flopbets 375x600: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 390x600: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit flopbets 700x600: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+webkit fourpots 375x550: 팟 4개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 10px, action-call 아래로 10px, action-raise 아래로 10px, 겹친 쌍 7
+webkit fourpots 375x600: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fourpots 390x600: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit fourpots 700x600: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 7
+webkit reveal 375x550: 팟 5개, 행동 버튼 2개 모두 보임, 겹친 쌍 13
+webkit reveal 375x600: 팟 5개, 행동 버튼 2개 모두 보임, 겹친 쌍 7
+webkit reveal 390x600: 팟 5개, 행동 버튼 2개 모두 보임, 겹친 쌍 7
+webkit reveal 700x600: 팟 5개, 행동 버튼 2개 모두 보임, 겹친 쌍 7
+== 앞 커밋 3fc49eb의 화면
+chromium bets 375x560: 팟 0개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 4px, action-call 아래로 4px, action-raise 아래로 4px, 겹친 쌍 0
+chromium bets 375x600: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium bets 375x640: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium bets 700x600: 팟 0개, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fivepots 375x560: 팟 5개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 4px, action-call 아래로 4px, action-raise 아래로 4px, 겹친 쌍 22
+chromium fivepots 375x600: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+chromium fivepots 375x640: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+chromium fivepots 700x600: 팟 5개, 행동 버튼 7개 모두 보임, 겹친 쌍 12
+chromium flopbets 375x560: 팟 3개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 4px, action-call 아래로 4px, action-raise 아래로 4px, 겹친 쌍 4
+chromium flopbets 375x600: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 4
+chromium flopbets 375x640: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 1
+chromium flopbets 700x600: 팟 3개, 행동 버튼 7개 모두 보임, 겹친 쌍 3
+chromium fourpots 375x560: 팟 4개, 행동 버튼 7개 가운데 안 보임: action-fold 아래로 4px, action-call 아래로 4px, action-raise 아래로 4px, 겹친 쌍 12
+chromium fourpots 375x600: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 6
+chromium fourpots 375x640: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 0
+chromium fourpots 700x600: 팟 4개, 행동 버튼 7개 모두 보임, 겹친 쌍 6

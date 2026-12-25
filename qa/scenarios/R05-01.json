@@ -1,0 +1,35 @@
+{
+  "formatVersion": 1,
+  "name": "R05-01",
+  "seats": [
+    {"seat": 1, "stack": 3000},
+    {"seat": 2, "stack": 3000},
+    {"seat": 3, "stack": 3000},
+    {"seat": 4, "stack": 250}
+  ],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["2d", "2s", "As", "8d", "2h", "3c", "Ah", "7c", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "fold"},
+        {"type": "mark", "name": "bb"},
+        {"type": "attempt", "id": "fold1", "seat": 3, "action": "fold"},
+        {"type": "action", "seat": 3, "action": "raise", "amount": 250},
+        {"type": "action", "seat": 4, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "mark", "name": "flop"},
+        {"type": "attempt", "id": "fold2", "seat": 3, "action": "fold"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "mark", "name": "turn"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "bet", "amount": 300},
+        {"type": "action", "seat": 3, "action": "fold"}
+      ]
+    }
+  ]
+}

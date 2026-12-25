@@ -1,0 +1,28 @@
+요청 336 상태별 {"404":48,"405":288}
+POST /api/test 405 HTTP method not allowed, supported methods: GET
+PUT /api/test 405 HTTP method not allowed, supported methods: GET
+DELETE /api/test 405 HTTP method not allowed, supported methods: GET
+PATCH /api/test 405 HTTP method not allowed, supported methods: GET
+HEAD /api/test 405 
+OPTIONS /api/test 405 HTTP method not allowed, supported methods: GET
+POST /api/test/ 405 HTTP method not allowed, supported methods: GET
+PUT /api/test/ 405 HTTP method not allowed, supported methods: GET
+DELETE /api/test/ 405 HTTP method not allowed, supported methods: GET
+PATCH /api/test/ 405 HTTP method not allowed, supported methods: GET
+HEAD /api/test/ 405 
+OPTIONS /api/test/ 405 HTTP method not allowed, supported methods: GET
+POST /api/test/scenarios 405 HTTP method not allowed, supported methods: GET
+PUT /api/test/scenarios 405 HTTP method not allowed, supported methods: GET
+DELETE /api/test/scenarios 405 HTTP method not allowed, supported methods: GET
+PATCH /api/test/scenarios 405 HTTP method not allowed, supported methods: GET
+HEAD /api/test/scenarios 405 
+OPTIONS /api/test/scenarios 405 HTTP method not allowed, supported methods: GET
+POST /api/test/scenarios/ 405 HTTP method not allowed, supported methods: GET
+PUT /api/test/scenarios/ 405 HTTP method not allowed, supported methods: GET
+설정 {"testMode":false,"publicUrl":null}
+파일 /../server.args 404 "The requested resource could not be foun"
+파일 /assets/../../etc/passwd 404 "The requested resource could not be foun"
+파일 /assets/%2e%2e/%2e%2e/etc/passwd 404 "The requested resource could not be foun"
+파일 /assets/..%2f..%2fetc%2fpasswd 404 "The requested resource could not be foun"
+파일 /server/test-mode.conf 404 "The requested resource could not be foun"
+파일 /assets/ 404 "The requested resource could not be foun"
