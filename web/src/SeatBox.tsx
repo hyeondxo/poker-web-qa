@@ -11,10 +11,18 @@ interface Props {
   button: boolean;
   rank: number | undefined;
   won: number;
+  /** 차례인 사람의 30초 가운데 남은 시간. 시간 막대를 그리지 않으면 null */
+  turnMs: number | null;
+  /** 남은 추가 시간. 초록 원을 그리지 않으면 null */
+  extraMs: number | null;
 }
 
+/** 서버의 차례 시간(30초)과 추가 시간(60초). 막대의 길이를 정할 때만 쓴다. */
+const TURN_MS = 30_000;
+const EXTRA_MS = 60_000;
+
 /** 자리 하나: 아바타, 카드, 이름표, 그 앞의 칩 */
-export function SeatBox({ seat, style, me, acting, button, rank, won }: Props) {
+export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, extraMs }: Props) {
   const id = String(seat.seat);
   // 순위가 정해졌으면 마지막 핸드에 카드를 받았어도 탈락한 자리다.
   const out = seat.stack === 0 && (!seat.inHand || rank !== undefined);
@@ -77,6 +85,12 @@ export function SeatBox({ seat, style, me, acting, button, rank, won }: Props) {
           {seat.stack === null ? '' : chips(seat.stack)}
         </span>
       </span>
+      {turnMs !== null && <TimeBar seat={id} turnMs={turnMs} extraMs={extraMs ?? 0} />}
+      {extraMs !== null && (
+        <span className="extra-time" data-testid={`extra-time-${id}`} title="추가 시간">
+          {Math.ceil(extraMs / 1000)}
+        </span>
+      )}
       {button && (
         <span className="dealer" data-testid="dealer-button" data-seat={id}>
           D
@@ -93,5 +107,20 @@ export function SeatBox({ seat, style, me, acting, button, rank, won }: Props) {
         </span>
       )}
     </div>
+  );
+}
+
+/** 이름표 아래의 막대. 30초가 줄고, 다 쓰면 남은 추가 시간이 초록색으로 줄어든다. */
+function TimeBar({ seat, turnMs, extraMs }: { seat: string; turnMs: number; extraMs: number }) {
+  const extra = turnMs === 0;
+  const left = extra ? extraMs : turnMs;
+  return (
+    <span
+      className={extra ? 'time-bar extra' : 'time-bar'}
+      data-testid={`time-bar-${seat}`}
+      data-seconds={Math.ceil(left / 1000)}
+    >
+      <i style={{ width: `${((100 * left) / (extra ? EXTRA_MS : TURN_MS)).toFixed(1)}%` }} />
+    </span>
   );
 }

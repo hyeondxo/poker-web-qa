@@ -445,6 +445,21 @@ button.primary {
   }
 }
 
+@media (width <= 700px) {
+  .bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .log {
+    max-width: none;
+
+    ol {
+      height: 60px;
+    }
+  }
+}
+
 // 좁은 화면: 세로로 긴 테이블과 작은 자리. 휴대폰 전용 배치는 기능 21이다.
 @media (width <= 700px) {
   .table-screen {
@@ -518,6 +533,14 @@ button.primary {
       height: 40px;
     }
 
+    .extra-time {
+      width: 30px;
+      height: 30px;
+      right: calc(100% - 4px);
+      font-size: 0.75rem;
+      line-height: 24px;
+    }
+
     .dealer {
       left: calc(50% + var(--side) * 54px - 11px);
     }
@@ -529,10 +552,74 @@ button.primary {
   }
 }
 
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.log {
+  flex: 1;
+  min-width: 0;
+  max-width: 300px;
+  padding: 6px 10px;
+  background: #000;
+  border: 1px solid #23252a;
+  font-size: 0.8rem;
+
+  h2 {
+    margin: 0 0 4px;
+    color: #a68cff;
+    font-size: inherit;
+  }
+
+  ol {
+    height: 130px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+}
+
+.time-bar {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 5px;
+  background: #23252a;
+
+  i {
+    display: block;
+    height: 100%;
+    background: #8f6bff;
+    transition: width 0.25s linear;
+  }
+
+  &.extra i {
+    background: $green;
+  }
+}
+
+.extra-time {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 4px);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  background: $green;
+  border: 3px solid #e8f5ec;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: center;
+}
+
 .actions {
   display: flex;
   flex-direction: column;
-  align-self: flex-end;
+  margin-left: auto;
   gap: 6px;
   width: min(100%, 440px);
   // 내 차례가 아닐 때도 자리를 남겨 테이블이 움직이지 않게 한다.
