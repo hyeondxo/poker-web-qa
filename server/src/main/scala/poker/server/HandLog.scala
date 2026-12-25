@@ -169,7 +169,10 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
   private val session = CassandraSessionRegistry(system.classicSystem)
     .sessionFor(CassandraSessionSettings())
 
-  private lazy val ready: Future[Done] =
+  // 첫 시도 때 저장소가 답하지 않았어도 다음 쓰기와 조회에서 다시 만든다(Issue 34).
+  private val ready = UntilSuccess(() => createTables())
+
+  private def createTables(): Future[Done] =
     for
       _ <- session.executeDDL(
         "CREATE KEYSPACE IF NOT EXISTS poker WITH replication = " +
@@ -188,7 +191,7 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
 
   def write(code: String, record: HandRecord): Future[Done] =
     val hand = Integer.valueOf(record.summary.hand)
-    ready.flatMap { _ =>
+    ready().flatMap { _ =>
       val summary = session.executeWrite(
         "INSERT INTO poker.hand_summary (tournament, hand, summary) VALUES (?, ?, ?)",
         code,
@@ -215,14 +218,14 @@ final class CassandraHandLog(system: ActorSystem[?]) extends HandLog:
     }
 
   def hands(code: String): Future[Vector[ujson.Value]] =
-    ready
+    ready()
       .flatMap(_ =>
         session.selectAll("SELECT summary FROM poker.hand_summary WHERE tournament = ?", code)
       )
       .map(_.map(row => ujson.read(row.getString("summary"))).toVector)
 
   def actions(code: String, hand: Int): Future[Vector[ujson.Value]] =
-    ready
+    ready()
       .flatMap(_ =>
         session.selectAll(
           "SELECT seq, seat, bot, street, action, amount, paid FROM poker.hand_actions " +
