@@ -1,0 +1,35 @@
+{
+ "attempts": {
+  "steal": {
+   "accepted": false,
+   "reason": "NOT_YOUR_TURN"
+  },
+  "forged": {
+   "accepted": false,
+   "reason": "INVALID_TOKEN"
+  }
+ },
+ "marks": {
+  "same": {
+   "toAct": 1,
+   "stacks": {
+    "1": 3000,
+    "2": 2950,
+    "3": 2900
+   },
+   "folded": [],
+   "handOver": false
+  },
+  "after": {
+   "toAct": 2,
+   "stacks": {
+    "1": 2900,
+    "2": 2950,
+    "3": 2900
+   },
+   "folded": [],
+   "handOver": false
+  }
+ },
+ "hands": []
+}

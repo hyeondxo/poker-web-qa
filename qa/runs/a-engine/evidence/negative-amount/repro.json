@@ -1,0 +1,15 @@
+{
+  "formatVersion": 1,
+  "name": "attempt-very-negative-amount",
+  "seats": [{ "seat": 1, "stack": 500 }, { "seat": 2, "stack": 500 }],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        { "type": "attempt", "id": "a", "seat": 1, "action": "raise", "amount": -2147483649 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Cassandra를 멈춘 채 두 번
+[같음] 방 만들기 500 {"error":"RESULT_UNKNOWN"}
+[같음] 입장 500 {"error":"RESULT_UNKNOWN"}
+[같음] 방 조회 500 {"error":"RESULT_UNKNOWN"}
+[같음] 방장의 조작 500 {"error":"RESULT_UNKNOWN"}
+[같음] 핸드 목록 500 {"error":"RESULT_UNKNOWN"}
+[같음] 행동 목록 500 {"error":"RESULT_UNKNOWN"}
+[같음] 방 만들기 500 {"error":"RESULT_UNKNOWN"}
+[같음] 입장 500 {"error":"RESULT_UNKNOWN"}
+[같음] 방 조회 500 {"error":"RESULT_UNKNOWN"}
+[같음] 방장의 조작 500 {"error":"RESULT_UNKNOWN"}
+[같음] 핸드 목록 500 {"error":"RESULT_UNKNOWN"}
+[같음] 행동 목록 500 {"error":"RESULT_UNKNOWN"}

@@ -1,0 +1,42 @@
+{
+  "id": "R19-01",
+  "title": "턴에서 모두 폴드",
+  "rules": ["R19", "R12"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [5, 6],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000",
+    "1번째 핸드의 패: 2번 8♦ 7♣. 보드 2♣ 9♥ J♦ 4♠ K♣"
+  ],
+  "scenario": "qa/scenarios/R19-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["턴에서 2번이 450을 베팅하고 모두 폴드한다."],
+  "expected": {
+    "text": ["2번은 450을 돌려받고 팟 300을 받는다.", "아무 패도 공개하지 않는다.", "보드는 4장에서 끝나고 리버 카드는 나오지 않는다."],
+    "check": {
+      "marks": {
+        "end": {"stacks": {"1": 2900, "2": 3200, "3": 2900}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [{"seat": 2, "amount": 450}],
+          "pots": [
+            {
+              "amount": 300,
+              "eligible": [2],
+              "winners": [{"seat": 2, "amount": 300}]
+            }
+          ],
+          "shown": [],
+          "mucked": [],
+          "board": ["2c", "9h", "Jd", "4s"]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

@@ -1,0 +1,26 @@
+{
+  "formatVersion": 1,
+  "name": "ON11-02",
+  "seats": [
+    {"seat": 1, "stack": 3000},
+    {"seat": 2, "stack": 3000, "kind": "bot"},
+    {"seat": 3, "stack": 3000, "kind": "bot"},
+    {"seat": 4, "stack": 0}
+  ],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "disconnect", "seat": 1},
+        {"type": "advance", "seconds": 16},
+        {"type": "mark", "name": "paused"},
+        {"type": "advance", "seconds": 1780},
+        {"type": "mark", "name": "before"},
+        {"type": "advance", "seconds": 25},
+        {"type": "mark", "name": "after"}
+      ]
+    }
+  ]
+}

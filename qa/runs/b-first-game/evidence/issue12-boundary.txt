@@ -1,0 +1,14 @@
+action_-1 읽기: hands[0].events[0]: amount는 1 이상입니다
+action_-2147483649 읽기: hands[0].events[0]: amount는 1 이상입니다
+action_0 읽기: hands[0].events[0]: amount는 1 이상입니다
+action_1 재생: hands[0].events[0]: 거절됨 (BELOW_MINIMUM)
+action_2147483648 재생: hands[0].events[0]: 거절됨 (INSUFFICIENT_CHIPS)
+attempt_-1 {'a': {'accepted': False, 'reason': 'BELOW_MINIMUM'}}
+attempt_-1000000000000000000 {'a': {'accepted': False, 'reason': 'BELOW_MINIMUM'}}
+attempt_-2147483648 {'a': {'accepted': False, 'reason': 'BELOW_MINIMUM'}}
+attempt_-2147483649 {'a': {'accepted': False, 'reason': 'BELOW_MINIMUM'}}
+attempt_-3000000000 {'a': {'accepted': False, 'reason': 'BELOW_MINIMUM'}}
+attempt_0 {'a': {'accepted': False, 'reason': 'BELOW_MINIMUM'}}
+attempt_1000000000000000000 {'a': {'accepted': False, 'reason': 'INSUFFICIENT_CHIPS'}}
+attempt_2147483647 {'a': {'accepted': False, 'reason': 'INSUFFICIENT_CHIPS'}}
+attempt_2147483648 {'a': {'accepted': False, 'reason': 'INSUFFICIENT_CHIPS'}}

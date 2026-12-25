@@ -1,0 +1,67 @@
+{
+  "id": "R06-01",
+  "title": "최소 베팅의 경계와 짧은 스택",
+  "rules": ["R06", "R12"],
+  "priority": "P2",
+  "runsOn": ["engine"],
+  "features": [4],
+  "preconditions": [
+    "블라인드 100/200, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 2,000, 2번 350, 3번 2,000",
+    "1번째 핸드의 패: 2번 8♦ 7♣, 3번 A♠ A♥. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/R06-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["블라인드 100/200의 플랍에서 칩이 150 남은 2번이 149를 베팅해 본다.", "2번이 체크한 뒤 3번이 199와 200을 베팅해 본다."],
+  "expected": {
+    "text": [
+      "2번은 체크하거나 올인 150만 베팅할 수 있다. 149는 거절된다.",
+      "3번의 199는 거절되고 200은 된다.",
+      "2번이 올인 150으로 콜하면 3번은 50을 돌려받고 팟은 900이다."
+    ],
+    "check": {
+      "attempts": {
+        "s149": {"accepted": false, "reason": "BELOW_MINIMUM"},
+        "b199": {"accepted": false, "reason": "BELOW_MINIMUM"}
+      },
+      "marks": {
+        "short": {
+          "toAct": 2,
+          "legal": {
+            "fold": false,
+            "check": true,
+            "callTo": null,
+            "bet": {"min": 150, "max": 150},
+            "raiseTo": null
+          }
+        },
+        "bb": {
+          "toAct": 3,
+          "legal": {
+            "fold": false,
+            "check": true,
+            "callTo": null,
+            "bet": {"min": 200, "max": 1800},
+            "raiseTo": null
+          }
+        },
+        "end": {"stacks": {"1": 1800, "2": 0, "3": 2550}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [{"seat": 3, "amount": 50}],
+          "pots": [
+            {
+              "amount": 900,
+              "eligible": [2, 3],
+              "winners": [{"seat": 3, "amount": 900}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

@@ -1,0 +1,9 @@
+DJJ8WE {"hands":[]}
+2P2UEX {"hands":[]}
+QUAY9F {"hands":[{"hand":1,"level":1,"button":1,"smallBlind":1,"bigBlind":2,"board":[],"startingS
+
+ tournament | hand
+------------+------
+     QUAY9F |    1
+
+(1 rows)

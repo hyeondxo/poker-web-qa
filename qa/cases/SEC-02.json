@@ -1,0 +1,28 @@
+{
+  "id": "SEC-02",
+  "title": "차례가 아닌 사람의 행동",
+  "rules": ["SEC-차례", "R05"],
+  "priority": "P1",
+  "runsOn": ["server"],
+  "features": [11],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000"],
+  "scenario": "qa/scenarios/SEC-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번의 차례에 3번이 레이즈를, 2번이 콜을 보낸다.", "1번이 폴드한 뒤 지금 차례의 번호로 콜을 보낸다."],
+  "expected": {
+    "text": ["세 행동 모두 \"차례 아님\"으로 거절된다.", "칩과 차례는 바뀌지 않는다."],
+    "check": {
+      "attempts": {
+        "a": {"accepted": false, "reason": "NOT_YOUR_TURN"},
+        "b": {"accepted": false, "reason": "NOT_YOUR_TURN"},
+        "c": {"accepted": false, "reason": "NOT_YOUR_TURN"}
+      },
+      "marks": {
+        "same": {"toAct": 1, "stacks": {"1": 3000, "2": 2950, "3": 2900}, "folded": []},
+        "after": {"toAct": 2, "folded": [1], "stacks": {"1": 3000, "2": 2950, "3": 2900}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

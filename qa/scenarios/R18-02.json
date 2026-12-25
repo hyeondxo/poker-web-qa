@@ -1,0 +1,27 @@
+{
+  "formatVersion": 1,
+  "name": "R18-02",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 3,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["Ks", "8h", "Kh", "Jh", "7h", "Jc", "Kd", "8c", "5h", "3s", "2d"],
+      "events": [
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 200},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"}
+      ]
+    }
+  ]
+}

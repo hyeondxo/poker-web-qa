@@ -1,0 +1,34 @@
+{
+  "id": "ON03-02",
+  "title": "자리 비움인 사람의 블라인드와 돌아오기",
+  "rules": ["ON03", "R05"],
+  "priority": "P2",
+  "runsOn": ["server"],
+  "features": [16],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000, 자리 비움"],
+  "scenario": "qa/scenarios/ON03-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["자리 비움인 3번이 BB인 핸드를 진행한다.", "다음 핸드에서 3번이 자기 차례 전에 \"돌아오기\"를 누르고 콜한다."],
+  "expected": {
+    "text": [
+      "레이즈가 없으면 3번은 바로 체크로 플랍을 본다.",
+      "플랍의 100에는 바로 폴드한다.",
+      "다음 핸드에서도 SB 50을 낸다.",
+      "돌아온 뒤에는 30초를 받고 직접 행동한다."
+    ],
+    "check": {
+      "marks": {
+        "flop": {"street": "flop", "toAct": 2, "folded": [], "away": [3]},
+        "h2": {
+          "positions": {"button": 2, "smallBlind": 3, "bigBlind": 1},
+          "stacks": {"1": 2800, "2": 3200, "3": 2850},
+          "away": [3]
+        },
+        "back": {"toAct": 3, "away": [], "turnRemainingSec": 30, "folded": []},
+        "end2": {"street": "flop", "toAct": 3, "stacks": {"1": 2800, "2": 3100, "3": 2800}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

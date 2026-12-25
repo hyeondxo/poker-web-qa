@@ -1,0 +1,47 @@
+{
+  "id": "SEC-04",
+  "title": "가진 칩보다 많은 금액과 음수 금액",
+  "rules": ["SEC-초과", "R07"],
+  "priority": "P1",
+  "runsOn": ["server"],
+  "features": [4, 11],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000"],
+  "scenario": "qa/scenarios/SEC-04.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["칩이 3,000인 1번이 3,001, -200, 3,000으로 레이즈해 본다."],
+  "expected": {
+    "text": [
+      "3,001은 \"금액 부족\"으로 거절된다. 올인으로 고쳐서 처리하지 않는다.",
+      "-200은 거절되고 칩이 늘지 않는다.",
+      "딱 맞는 3,000은 올인으로 처리된다.",
+      "모두 폴드하면 1번은 2,900을 돌려받고 팟 250을 받는다."
+    ],
+    "check": {
+      "attempts": {
+        "over": {"accepted": false, "reason": "INSUFFICIENT_CHIPS"},
+        "minus": {"accepted": false},
+        "exact": {"accepted": true, "reason": null}
+      },
+      "marks": {
+        "same": {"toAct": 1, "stacks": {"1": 3000, "2": 2950, "3": 2900}},
+        "after": {"toAct": 2, "stacks": {"1": 0}},
+        "end": {"stacks": {"1": 3150, "2": 2950, "3": 2900}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [{"seat": 1, "amount": 2900}],
+          "pots": [
+            {
+              "amount": 250,
+              "eligible": [1],
+              "winners": [{"seat": 1, "amount": 250}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

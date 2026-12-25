@@ -1,0 +1,45 @@
+{
+  "id": "UI-03",
+  "title": "슬라이더와 금액 입력의 경계",
+  "rules": ["UI-슬라이더", "R07"],
+  "priority": "P2",
+  "runsOn": ["screen"],
+  "features": [15],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 1,730, 3번 3,000"],
+  "scenario": "qa/scenarios/UI-03.json",
+  "scenarioNote": "시나리오는 2번의 차례까지 만든다. 슬라이더와 입력은 화면에서 한다.",
+  "steps": [
+    "1번이 300으로 레이즈한 뒤 2번 화면에서 슬라이더를 왼쪽 끝과 오른쪽 끝으로 옮긴다.",
+    "왼쪽 끝에서 −, 오른쪽 끝에서 +를 누른다.",
+    "499와 1731을 직접 입력해 보내 보고, 500을 보낸다."
+  ],
+  "expected": {
+    "text": [
+      "왼쪽 끝은 500, 오른쪽 끝은 1,730(올인)이다.",
+      "양 끝에서 −와 +를 눌러도 범위를 벗어나지 않는다.",
+      "499와 1,731은 레이즈로 처리되지 않는다.",
+      "500은 처리되고 2번의 칩은 1,230이 된다."
+    ],
+    "check": {
+      "marks": {
+        "start": {
+          "toAct": 2,
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 300,
+            "bet": null,
+            "raiseTo": {"min": 500, "max": 1730}
+          }
+        }
+      },
+      "ui": {
+        "slider": {"min": 500, "max": 1730, "afterMinusAtMin": 500, "afterPlusAtMax": 1730},
+        "typed": {"499": false, "1731": false, "500": true},
+        "seat2StackAfter": 1230
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

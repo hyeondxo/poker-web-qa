@@ -1,0 +1,28 @@
+{
+  "formatVersion": 1,
+  "name": "ON06-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 1000}],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["Td", "As", "8d", "6s", "Ah", "7c", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "bet", "amount": 900},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "disconnect", "seat": 3},
+        {"type": "advance", "seconds": 16},
+        {"type": "mark", "name": "off"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"}
+      ]
+    }
+  ]
+}

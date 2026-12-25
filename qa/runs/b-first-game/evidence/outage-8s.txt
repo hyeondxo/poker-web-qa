@@ -1,0 +1,13 @@
+pause 0.6초
+멈춘 동안 방 만들기 → 500 There was an internal server error. 5.6초
+멈춘 동안 방 조회 → 500 There was an internal server error. 5.6초
+멈춘 동안 raise 받은 것: 없음 연결 유지
+멈춘 동안 call 받은 것: 없음 연결 유지
+멈춘 동안 fold 받은 것: 없음 연결 유지
+멈춘 동안 raise 받은 것: 없음 연결 유지
+다시 켬 8.7초
+[같음] raise 저절로 다시 옴 true 이미 처리됨, 다시 보냄 → TOO_LATE 그 자리의 행동 1번, 스택 3000 → 2800, 칩 합 9000 거절 [{"type":"rejected","reason":"TOO_LATE","hand":1,"turn":1}]
+[같음] call 저절로 다시 옴 false 이미 처리됨, 다시 보냄 → TOO_LATE 그 자리의 행동 1번, 스택 3000 → 2950, 칩 합 9000 거절 [{"type":"rejected","reason":"TOO_LATE","hand":1,"turn":1}]
+[같음] fold 저절로 다시 옴 false 이미 처리됨, 다시 보냄 → TOO_LATE 그 자리의 행동 1번, 스택 3000 → 3000, 칩 합 9000 거절 [{"type":"rejected","reason":"TOO_LATE","hand":1,"turn":1}]
+[같음] raise 저절로 다시 옴 false 이미 처리됨, 다시 보냄 → TOO_LATE 그 자리의 행동 1번, 스택 3000 → 0, 칩 합 9000 거절 [{"type":"rejected","reason":"TOO_LATE","hand":1,"turn":1}]
+다른 것 0

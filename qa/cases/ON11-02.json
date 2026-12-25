@@ -1,0 +1,28 @@
+{
+  "id": "ON11-02",
+  "title": "구경하는 사람만 남고 30분이 지남",
+  "rules": ["ON11"],
+  "priority": "P2",
+  "runsOn": ["server"],
+  "features": [17, 19],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 봇, 3번 3,000, 봇, 4번 0"],
+  "scenario": "qa/scenarios/ON11-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번은 사람, 2번과 3번은 봇, 4번은 이미 탈락해 구경하는 사람이다.", "1번의 연결이 끊긴 뒤 30분을 넘긴다."],
+  "expected": {
+    "text": [
+      "4번이 접속해 있어도 멈춘다. 탈락한 사람은 세지 않는다.",
+      "멈춘 지 30분이 되기 전에는 멈춤 그대로다.",
+      "30분이 지나면 순위 없이 \"중단됨\"으로 끝난다."
+    ],
+    "check": {
+      "marks": {
+        "paused": {"status": "paused", "connected": [4]},
+        "before": {"status": "paused"},
+        "after": {"status": "aborted", "ranks": null}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

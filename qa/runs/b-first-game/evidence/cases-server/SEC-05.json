@@ -1,0 +1,43 @@
+{
+ "attempts": {
+  "r1": {
+   "accepted": false,
+   "reason": "TOO_LATE"
+  },
+  "r2": {
+   "accepted": false,
+   "reason": "TOO_LATE"
+  },
+  "r3": {
+   "accepted": false,
+   "reason": "TOO_LATE"
+  }
+ },
+ "marks": {
+  "same": {
+   "toAct": 2,
+   "stacks": {
+    "1": 2700,
+    "2": 2900
+   },
+   "folded": [],
+   "handOver": false
+  },
+  "again": {
+   "toAct": 1,
+   "stacks": {
+    "1": 2700,
+    "2": 2100
+   },
+   "folded": [],
+   "handOver": false
+  },
+  "end": {
+   "stacks": {
+    "1": 2700,
+    "2": 3300
+   }
+  }
+ },
+ "hands": []
+}

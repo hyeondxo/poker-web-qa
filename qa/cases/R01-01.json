@@ -1,0 +1,32 @@
+{
+  "id": "R01-01",
+  "title": "스몰 블라인드가 탈락한 뒤의 데드 버튼",
+  "rules": ["R01"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [3, 7],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 2번",
+    "시작 칩: 1번 3,000, 2번 3,000, 3번 500, 4번 3,000, 6번 3,000",
+    "1번째 핸드의 패: 2번 A♠ A♥, 3번 8♦ 7♣. 보드 2♣ 9♥ J♦ 4♠ K♣"
+  ],
+  "scenario": "qa/scenarios/R01-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["첫 핸드에서 스몰 블라인드인 3번을 탈락시킨다.", "다음 두 핸드의 버튼과 블라인드 자리를 본다."],
+  "expected": {
+    "text": [
+      "두 번째 핸드는 버튼이 빈자리인 3번, SB 4번, BB 6번이다. 빈 5번 자리는 건너뛴다.",
+      "세 번째 핸드는 버튼 4번, SB 6번, BB 1번이다.",
+      "같은 사람이 BB를 두 번 이어서 내거나 건너뛰지 않는다."
+    ],
+    "check": {
+      "marks": {
+        "h2": {"positions": {"button": 3, "smallBlind": 4, "bigBlind": 6}, "toAct": 1},
+        "h3": {"positions": {"button": 4, "smallBlind": 6, "bigBlind": 1}, "toAct": 2},
+        "end": {"stacks": {"1": 3050, "2": 3600, "3": 0, "4": 2850, "6": 3000}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

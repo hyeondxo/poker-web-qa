@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "name": "ON11-01",
+  "seats": [
+    {"seat": 1, "stack": 3000, "extraTimeSec": 40},
+    {"seat": 2, "stack": 3000, "kind": "bot"},
+    {"seat": 3, "stack": 3000, "kind": "bot"}
+  ],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "advance", "seconds": 10},
+        {"type": "disconnect", "seat": 1},
+        {"type": "advance", "seconds": 14},
+        {"type": "mark", "name": "s14"},
+        {"type": "advance", "seconds": 2},
+        {"type": "mark", "name": "paused"},
+        {"type": "serverRestart"},
+        {"type": "advance", "seconds": 1200},
+        {"type": "mark", "name": "still"},
+        {"type": "connect", "seat": 1},
+        {"type": "mark", "name": "back"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "action", "seat": 3, "action": "check"}
+      ]
+    }
+  ]
+}

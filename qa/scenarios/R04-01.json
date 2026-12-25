@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "name": "R04-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 1,
+  "level": 1,
+  "levelDurationSec": 60,
+  "levelRemainingSec": 10,
+  "hands": [
+    {
+      "deck": [],
+      "events": [
+        {"type": "advance", "seconds": 25},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "advance", "seconds": 25},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "advance", "seconds": 25},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 3, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "mark", "name": "river"},
+        {"type": "attempt", "id": "low", "seat": 2, "action": "bet", "amount": 49},
+        {"type": "action", "seat": 2, "action": "bet", "amount": 50},
+        {"type": "action", "seat": 3, "action": "fold"},
+        {"type": "action", "seat": 1, "action": "fold"}
+      ]
+    },
+    {
+      "deck": [],
+      "events": [{"type": "mark", "name": "next"}]
+    }
+  ]
+}

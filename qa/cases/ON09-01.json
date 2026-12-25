@@ -1,0 +1,35 @@
+{
+  "id": "ON09-01",
+  "title": "한 차례의 두 번째 행동과 늦은 행동",
+  "rules": ["ON09", "ON02", "R07"],
+  "priority": "P1",
+  "runsOn": ["server"],
+  "features": [11, 16],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000"],
+  "scenario": "qa/scenarios/ON09-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": [
+    "1번이 최소보다 적은 150 레이즈를 보낸 뒤 콜을 보내고, 같은 차례의 번호로 폴드를 보낸다.",
+    "2번이 91초를 보내 시간이 끝난 뒤, 끝난 차례의 번호로 콜을 보낸다."
+  ],
+  "expected": {
+    "text": [
+      "거절된 레이즈는 차례를 쓰지 않으므로 콜은 처리된다.",
+      "뒤이은 폴드는 늦은 행동으로 거절되고, 1번은 콜한 상태 그대로다.",
+      "2번은 이미 폴드로 처리됐고, 늦은 콜은 거절된다. 칩이 빠져나가지 않는다."
+    ],
+    "check": {
+      "attempts": {
+        "low": {"accepted": false, "reason": "BELOW_MINIMUM"},
+        "second": {"accepted": false, "reason": "TOO_LATE"},
+        "late": {"accepted": false, "reason": "TOO_LATE"}
+      },
+      "marks": {
+        "one": {"toAct": 2, "folded": [], "stacks": {"1": 2900}},
+        "two": {"toAct": 3, "folded": [2], "stacks": {"1": 2900, "2": 2950, "3": 2900}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

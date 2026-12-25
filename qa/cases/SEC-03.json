@@ -1,0 +1,24 @@
+{
+  "id": "SEC-03",
+  "title": "남의 자리로 행동",
+  "rules": ["SEC-자리"],
+  "priority": "P1",
+  "runsOn": ["server"],
+  "features": [9, 11],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000, 3번 3,000"],
+  "scenario": "qa/scenarios/SEC-03.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번의 차례에 2번의 연결에서 1번 자리의 폴드를 보낸다.", "발급한 적 없는 토큰으로 1번 자리의 폴드를 보낸다.", "1번이 직접 콜한다."],
+  "expected": {
+    "text": ["두 폴드 모두 거절된다. 가짜 토큰의 이유는 \"잘못된 토큰\"이다.", "1번은 폴드되지 않았고, 직접 보낸 콜은 처리된다."],
+    "check": {
+      "attempts": {"steal": {"accepted": false}, "forged": {"accepted": false, "reason": "INVALID_TOKEN"}},
+      "marks": {
+        "same": {"toAct": 1, "folded": []},
+        "after": {"toAct": 2, "folded": [], "stacks": {"1": 2900, "2": 2950, "3": 2900}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

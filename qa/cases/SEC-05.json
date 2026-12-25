@@ -1,0 +1,29 @@
+{
+  "id": "SEC-05",
+  "title": "같은 행동을 되풀이해 보냄",
+  "rules": ["SEC-반복", "ON09"],
+  "priority": "P1",
+  "runsOn": ["server"],
+  "features": [11],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000"],
+  "scenario": "qa/scenarios/SEC-05.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번이 300 레이즈를 보낸 뒤 같은 메시지를 두 번 더 보낸다.", "2번이 900으로 레이즈해 1번의 차례가 다시 왔을 때, 앞 차례의 번호가 붙은 콜을 보낸다."],
+  "expected": {
+    "text": ["첫 번째 레이즈만 처리된다. 1번은 300만 낸 상태다.", "앞 차례의 번호가 붙은 콜은 지금이 1번의 차례여도 거절된다. 600이 빠져나가지 않는다."],
+    "check": {
+      "attempts": {
+        "r1": {"accepted": false, "reason": "TOO_LATE"},
+        "r2": {"accepted": false, "reason": "TOO_LATE"},
+        "r3": {"accepted": false, "reason": "TOO_LATE"}
+      },
+      "marks": {
+        "same": {"toAct": 2, "stacks": {"1": 2700, "2": 2900}},
+        "again": {"toAct": 1, "stacks": {"1": 2700, "2": 2100}},
+        "end": {"stacks": {"1": 2700, "2": 3300}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

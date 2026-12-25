@@ -1,0 +1,32 @@
+{
+  "formatVersion": 1,
+  "name": "R22-02",
+  "seats": [
+    {"seat": 1, "stack": 650},
+    {"seat": 2, "stack": 700},
+    {"seat": 3, "stack": 3000},
+    {"seat": 4, "stack": 200}
+  ],
+  "button": 1,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["2d", "As", "8d", "2s", "2h", "Ah", "7c", "3c", "2c", "9h", "Jd", "4s", "Kc"],
+      "events": [
+        {"type": "action", "seat": 4, "action": "raise", "amount": 200},
+        {"type": "action", "seat": 1, "action": "fold"},
+        {"type": "action", "seat": 2, "action": "fold"},
+        {"type": "action", "seat": 3, "action": "call"}
+      ]
+    },
+    {
+      "deck": ["As", "8d", "Td", "Ah", "7c", "6s", "2c", "9h", "Jd", "4s", "Kc"],
+      "events": [
+        {"type": "mark", "name": "h2"},
+        {"type": "action", "seat": 2, "action": "raise", "amount": 650},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"}
+      ]
+    }
+  ]
+}

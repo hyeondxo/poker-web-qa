@@ -1,0 +1,37 @@
+{
+  "id": "ON11-01",
+  "title": "아무도 없을 때 멈추고 이어 감",
+  "rules": ["ON11", "ON07"],
+  "priority": "P1",
+  "runsOn": ["server"],
+  "features": [10, 17],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 추가 시간 40초, 2번 3,000, 봇, 3번 3,000, 봇"],
+  "scenario": "qa/scenarios/ON11-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["사람은 1번뿐이고 2번과 3번은 봇이다. 1번의 차례 10초에 연결이 끊긴다.", "멈춘 동안 서버를 다시 켜고 20분을 보낸다.", "1번이 돌아와 콜한다."],
+  "expected": {
+    "text": [
+      "끊긴 지 14초에는 진행 중이고, 15초가 지나 끊김이 되면 멈춘다. 봇은 접속한 사람으로 세지 않는다.",
+      "서버를 다시 켜고 20분이 지나도 멈춘 상태이고 칩과 차례는 그대로다.",
+      "돌아오면 1번의 30초를 새로 센다. ON07의 \"이어짐\"을 쓰지 않는다.",
+      "추가 시간은 40초, 다음 레벨까지는 155초로 멈출 때의 값부터 이어 간다."
+    ],
+    "check": {
+      "marks": {
+        "s14": {"status": "running", "toAct": 1},
+        "paused": {"status": "paused", "connected": []},
+        "still": {"status": "paused", "toAct": 1, "stacks": {"1": 3000, "2": 2950, "3": 2900}},
+        "back": {
+          "status": "running",
+          "toAct": 1,
+          "turnRemainingSec": 30,
+          "extraTimeSec": {"1": 40},
+          "level": {"number": 2, "remainingSec": 155}
+        },
+        "end": {"street": "flop", "toAct": 2}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

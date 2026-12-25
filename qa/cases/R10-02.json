@@ -1,0 +1,45 @@
+{
+  "id": "R10-02",
+  "title": "행동하지 않은 빅 블라인드에게 묻지 않음",
+  "rules": ["R10", "R05", "R12", "R17"],
+  "priority": "P2",
+  "runsOn": ["engine"],
+  "features": [3, 4, 5],
+  "preconditions": [
+    "블라인드 150/300, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 200, 2번 250, 3번 3,000",
+    "1번째 핸드의 패: 1번 A♠ A♥, 2번 8♦ 7♣, 3번 K♠ K♥. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/R10-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["블라인드 150/300에서 1번이 올인 200, 2번이 올인 250으로 콜한다."],
+  "expected": {
+    "text": ["3번(BB)은 낼 금액이 없고 상대가 모두 올인이라 행동을 묻지 않는다.", "3번은 50을 돌려받는다. 메인팟 600은 1번, 사이드팟 100은 3번이 받는다."],
+    "check": {
+      "marks": {
+        "end": {"handOver": true, "stacks": {"1": 600, "2": 0, "3": 2850}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [{"seat": 3, "amount": 50}],
+          "pots": [
+            {
+              "amount": 600,
+              "eligible": [1, 2, 3],
+              "winners": [{"seat": 1, "amount": 600}]
+            },
+            {
+              "amount": 100,
+              "eligible": [2, 3],
+              "winners": [{"seat": 3, "amount": 100}]
+            }
+          ],
+          "shown": [1, 2, 3]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

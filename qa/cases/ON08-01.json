@@ -1,0 +1,24 @@
+{
+  "id": "ON08-01",
+  "title": "두 탭에서 같은 자리를 열었을 때",
+  "rules": ["ON08"],
+  "priority": "P2",
+  "runsOn": ["server", "screen"],
+  "features": [17],
+  "preconditions": ["블라인드 50/100, 첫 핸드의 버튼은 1번", "시작 칩: 1번 3,000, 2번 3,000"],
+  "scenario": "qa/scenarios/ON08-01.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["1번 자리를 연 채 같은 자리 링크를 다른 탭에서 연다.", "앞 탭에서 콜을 보낸 뒤, 나중에 연 탭에서 콜을 보낸다.", "앞 탭의 화면을 본다."],
+  "expected": {
+    "text": ["앞 탭의 콜은 거절되고 칩과 차례는 그대로다.", "나중에 연 탭의 콜은 처리된다.", "앞 탭에는 다른 탭에서 열렸다는 안내가 보인다."],
+    "check": {
+      "attempts": {"old": {"accepted": false}},
+      "marks": {
+        "after": {"toAct": 1, "stacks": {"1": 2950, "2": 2900}},
+        "flop": {"street": "flop", "stacks": {"1": 2900, "2": 2900}}
+      }
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

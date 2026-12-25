@@ -1,0 +1,7 @@
+sbt "scenario/run repro.json 기록.json"      (amount -2147483649)
+  hands[0].events[0]: amount는 -2147483648 이상입니다
+  종료 코드 1, 기록 파일 없음
+sbt "scenario/run boundary.json 기록.json"   (amount -2147483648)
+  종료 코드 0, attempts: {"a": {"accepted": false, "reason": "BELOW_MINIMUM"}}
+sbt "scenario/run positive.json 기록.json"   (amount 2147483648)
+  종료 코드 0, attempts: {"a": {"accepted": false, "reason": "INSUFFICIENT_CHIPS"}}

@@ -1,0 +1,80 @@
+{
+  "id": "R07-02",
+  "title": "모자란 올인 뒤에도 레이즈 폭은 그대로",
+  "rules": ["R07", "R08", "R13"],
+  "priority": "P1",
+  "runsOn": ["engine"],
+  "features": [4, 5],
+  "preconditions": [
+    "블라인드 50/100, 첫 핸드의 버튼은 1번",
+    "시작 칩: 1번 3,000, 2번 3,000, 3번 520, 4번 3,000",
+    "1번째 핸드의 패: 2번 8♦ 7♣, 3번 A♠ A♥, 4번 K♠ K♥. 보드 2♣ 9♥ J♦ 4♠ 5♣"
+  ],
+  "scenario": "qa/scenarios/R07-02.json",
+  "scenarioNote": "시나리오 파일을 끝까지 재생한다.",
+  "steps": ["플랍에서 2번이 300을 베팅하고 3번이 올인 420을 한다.", "4번이 719와 720으로 레이즈해 본다."],
+  "expected": {
+    "text": [
+      "콜은 420이고, 폭이 300 그대로라 다음 레이즈는 720부터다. 719는 거절된다.",
+      "720 다음의 최소 레이즈는 1,020이다.",
+      "처음 베팅한 2번은 420을 더 내야 하므로 다시 레이즈할 수 있다.",
+      "메인팟 1,660은 3번, 사이드팟 600은 4번이 받는다."
+    ],
+    "check": {
+      "attempts": {"x719": {"accepted": false, "reason": "BELOW_MINIMUM"}},
+      "marks": {
+        "d": {
+          "toAct": 4,
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 420,
+            "bet": null,
+            "raiseTo": {"min": 720, "max": 2900}
+          }
+        },
+        "a": {
+          "toAct": 1,
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 720,
+            "bet": null,
+            "raiseTo": {"min": 1020, "max": 2900}
+          }
+        },
+        "b": {
+          "toAct": 2,
+          "legal": {
+            "fold": true,
+            "check": false,
+            "callTo": 720,
+            "bet": null,
+            "raiseTo": {"min": 1020, "max": 2900}
+          }
+        },
+        "end": {"stacks": {"1": 2900, "2": 2180, "3": 1660, "4": 2780}}
+      },
+      "hands": [
+        {
+          "number": 1,
+          "refunds": [],
+          "pots": [
+            {
+              "amount": 1660,
+              "eligible": [2, 3, 4],
+              "winners": [{"seat": 3, "amount": 1660}]
+            },
+            {
+              "amount": 600,
+              "eligible": [2, 4],
+              "winners": [{"seat": 4, "amount": 600}]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "author": "AI 초안",
+  "leoReview": ""
+}

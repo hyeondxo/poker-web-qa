@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "name": "ON01-01",
+  "seats": [{"seat": 1, "stack": 3000}, {"seat": 2, "stack": 3000}, {"seat": 3, "stack": 3000}],
+  "button": 3,
+  "level": 2,
+  "hands": [
+    {
+      "deck": ["As", "8d", "2d", "Ah", "7c", "2h", "2c", "9h", "Jd", "4s", "5c"],
+      "events": [
+        {"type": "advance", "seconds": 45},
+        {"type": "action", "seat": 3, "action": "call"},
+        {"type": "action", "seat": 1, "action": "call"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"},
+        {"type": "advance", "seconds": 74},
+        {"type": "mark", "name": "edge"},
+        {"type": "advance", "seconds": 2},
+        {"type": "mark", "name": "checked"},
+        {"type": "action", "seat": 1, "action": "bet", "amount": 200},
+        {"type": "action", "seat": 2, "action": "call"},
+        {"type": "advance", "seconds": 31},
+        {"type": "mark", "name": "folded"},
+        {"type": "action", "seat": 1, "action": "check"},
+        {"type": "action", "seat": 2, "action": "check"}
+      ]
+    }
+  ]
+}
