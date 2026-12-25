@@ -1,0 +1,7 @@
+{"error":"RESULT_UNKNOWN"} 500
+방 만들기 200, {"error":"RESULT_UNKNOWN"} 500
+방 만들기 200, {"error":"RESULT_UNKNOWN"} 500
+방 만들기 200, {"error":"RESULT_UNKNOWN"} 500
+방 만들기 200, {"error":"RESULT_UNKNOWN"} 500
+방 만들기 200, {"error":"RESULT_UNKNOWN"} 500
+방 만들기 200, {"error":"RESULT_UNKNOWN"} 500

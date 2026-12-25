@@ -1,0 +1,5 @@
+{"rooms":10,"hands":108,"messages":2604,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":1944}
+{"rooms":5,"hands":95,"messages":5130,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":2768}
+{"rooms":5,"hands":1353,"messages":15404,"leaks":0,"chipErrors":0,"rejected":0,"stuck":0,"control":2980}
+verify_records.py: 20판, 1,556핸드, 행동 7,869개, 어긋남 0
+shapes.mjs events: 핸드 1,556개의 사건, 문서나 핸드 기록과 다른 것 0

@@ -1,0 +1,7 @@
+다시 켜기 전(재현 뒤 몇 분):
+{"error":"RESULT_UNKNOWN"} 500
+{"code":"DJJ8WE","started":true,"levelMinutes":3,"host":1,"seats":[{"seat":1,"nickname":"p1","bot":false},{"seat":2,"nickname":"p2","bot":false}]} 200
+다른 서버(같은 저장소):
+{"hands":[]} 200
+서버를 다시 켠 뒤:
+{"hands":[]} 200

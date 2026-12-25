@@ -1,0 +1,54 @@
+서버 닉네임 44가지, 다른 것 0 
+  ✓   3 [chromium] › recheck.spec.ts:35:1 › 닉네임: 서버 (934ms)
+chromium 이모지: 10번 입력 → 10자, 한 번 더 → 10자
+chromium 한글: 10번 입력 → 10자, 한 번 더 → 10자
+chromium 모두 폴드: 승자 표시 4019ms
+chromium 모두 폴드: 승자 표시 4019ms
+  ✓   1 [chromium] › recheck.spec.ts:137:5 › 결과 시간: 모두 폴드 1 (6.1s)
+  ✓   2 [chromium] › recheck.spec.ts:137:5 › 결과 시간: 모두 폴드 2 (5.9s)
+chromium 플랍 올인: 승자 표시 4000ms
+  ✓   5 [chromium] › recheck.spec.ts:137:5 › 결과 시간: 플랍 올인 1 (7.2s)
+chromium 화면 닉네임, 다른 것 0 
+  ✓   4 [chromium] › recheck.spec.ts:46:1 › 닉네임: 화면 (9.9s)
+chromium 플랍 올인: 승자 표시 4011ms
+  ✓   6 [chromium] › recheck.spec.ts:137:5 › 결과 시간: 플랍 올인 2 (6.6s)
+chromium 프리플랍 올인: 승자 표시 4018ms
+  ✓   7 [chromium] › recheck.spec.ts:137:5 › 결과 시간: 프리플랍 올인 1 (7.6s)
+chromium 프리플랍 올인: 승자 표시 4007ms
+  ✓   8 [chromium] › recheck.spec.ts:137:5 › 결과 시간: 프리플랍 올인 2 (7.1s)
+서버 닉네임 44가지, 다른 것 0 
+  ✓  12 [webkit] › recheck.spec.ts:35:1 › 닉네임: 서버 (671ms)
+webkit 이모지: 10번 입력 → 10자, 한 번 더 → 10자
+webkit 한글: 10번 입력 → 10자, 한 번 더 → 10자
+chromium 마지막 핸드 1: 승자 표시 4002ms 넘게 남음, 승자 표시 뒤 0ms에 끝 화면
+  ✓  11 [chromium] › recheck.spec.ts:179:1 › 결과 시간: 토너먼트의 마지막 핸드 (7.1s)
+webkit 모두 폴드: 승자 표시 4031ms
+  ✓  14 [webkit] › recheck.spec.ts:137:5 › 결과 시간: 모두 폴드 1 (4.8s)
+webkit 화면 닉네임, 다른 것 0 
+  ✓  13 [webkit] › recheck.spec.ts:46:1 › 닉네임: 화면 (13.7s)
+webkit 모두 폴드: 승자 표시 4016ms
+  ✓  15 [webkit] › recheck.spec.ts:137:5 › 결과 시간: 모두 폴드 2 (4.7s)
+webkit 플랍 올인: 승자 표시 4019ms
+  ✓  16 [webkit] › recheck.spec.ts:137:5 › 결과 시간: 플랍 올인 1 (6.7s)
+webkit 플랍 올인: 승자 표시 4009ms
+  ✓  17 [webkit] › recheck.spec.ts:137:5 › 결과 시간: 플랍 올인 2 (6.7s)
+webkit 프리플랍 올인: 승자 표시 4016ms
+  ✓  18 [webkit] › recheck.spec.ts:137:5 › 결과 시간: 프리플랍 올인 1 (7.2s)
+webkit 프리플랍 올인: 승자 표시 4005ms
+  ✓  19 [webkit] › recheck.spec.ts:137:5 › 결과 시간: 프리플랍 올인 2 (7.2s)
+webkit 마지막 사람의 탈락(핸드 1): 승자 표시 4016ms
+  ✓  20 [webkit] › recheck.spec.ts:148:3 › 결과 시간: 마지막 사람의 탈락 1 (13.7s)
+webkit 마지막 핸드 1: 승자 표시 3998ms 넘게 남음, 승자 표시 뒤 0ms에 끝 화면
+  ✓  22 [webkit] › recheck.spec.ts:179:1 › 결과 시간: 토너먼트의 마지막 핸드 (7.2s)
+chromium 마지막 사람의 탈락(핸드 1): 승자 표시 4002ms
+  ✓  10 [chromium] › recheck.spec.ts:148:3 › 결과 시간: 마지막 사람의 탈락 2 (1.7m)
+chromium 마지막 사람의 탈락(핸드 6): 승자 표시 4000ms
+  ✓   9 [chromium] › recheck.spec.ts:148:3 › 결과 시간: 마지막 사람의 탈락 1 (2.6m)
+  ✘  21 [webkit] › recheck.spec.ts:148:3 › 결과 시간: 마지막 사람의 탈락 2 (4.0m)
+    Test timeout of 240000ms exceeded.
+    Error: page.waitForTimeout: Test timeout of 240000ms exceeded.
+  1 failed
+  21 passed (4.8m)
+
+webkit 마지막 사람의 탈락(핸드 9): 승자 표시 4019ms
+  ✓  2 [webkit] › recheck.spec.ts:148:3 › 결과 시간: 마지막 사람의 탈락 2 (1.6m)

@@ -1,0 +1,3 @@
+  ✓  2 [webkit] › ui-checks.spec.ts:57:1 › F1, F2, F3 키 (2.3s)
+  ✓  1 [chromium] › ui-checks.spec.ts:57:1 › F1, F2, F3 키 (2.8s)
+  2 passed (3.4s)
