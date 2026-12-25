@@ -119,9 +119,11 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `level` | `number`, `remainingMs`(보낸 때 기준), `smallBlind`, `bigBlind`, `next`. 시작 전이면 `null` |
 | `hand` | 시작 전이면 `null`. 아래 |
 
-`hand`: `number`, `turn`, `level`, `smallBlind`, `bigBlind`, `button`, `smallBlindSeat`(없으면 `null`), `bigBlindSeat`, `street`, `board`, `pot`(이 핸드에 나온 칩, 끝났으면 0), `pots`(올인이 있을 때만. `amount`, `eligible`), `toAct`, `turnRemainingMs`(차례인 사람의 30초 가운데 남은 시간. 봇의 차례면 `null`), `over`, `legal`, `replay`, `events`.
+`hand`: `number`, `turn`, `level`, `smallBlind`, `bigBlind`, `button`, `smallBlindSeat`(없으면 `null`), `bigBlindSeat`, `street`, `board`, `pot`(이 핸드에 나온 칩, 끝났으면 0), `pots`(올인이 있을 때만. `amount`, `eligible`), `toAct`, `turnRemainingMs`(차례인 사람의 30초 가운데 남은 시간. 봇의 차례면 `null`), `toCall`, `over`, `legal`, `replay`, `events`.
 
 - `replay`는 핸드가 끝났을 때만 `{"stepMs": 700, "cuts": [...]}`이고 아니면 `null`입니다. `cuts`의 값 `i`는 `events`의 앞 `i`개까지 보여 주고 `stepMs`를 쉰다는 뜻입니다. 다음 핸드는 `cuts`의 수 × `stepMs`에 `POKER_HAND_PAUSE_MS`(3500보다 작으면 3500)를 더한 시간이 지난 뒤에 시작합니다.
+
+- `toCall`은 내 차례가 아직 오지 않은 자리가 콜하려면 더 내야 하는 칩입니다(없으면 0). 내 차례이거나, 폴드·올인했거나, 카드를 받지 않았거나, 핸드가 끝났으면 `null`입니다. 화면의 미리 고르기에 씁니다.
 
 - `legal`은 내 차례일 때만 `{"fold", "check", "callTo", "bet": {"min","max"} | null, "raiseTo": {...} | null}`이고 아니면 `null`입니다. 금액은 모두 그 라운드의 총액입니다.
 - `events`는 이 핸드에서 일어난 일을 차례대로 담습니다. `blind`(`seat`, `blind`, `amount`), `action`(`seat`, `action`, `amount`, `paid`, `auto`(`timeout`·`away`·`null`). `amount`는 핸드 기록 API처럼 그 행동 뒤에 그 라운드에 낸 총액이라 콜은 맞춘 총액, 폴드와 체크는 이미 낸 금액(없으면 0)), `street`(`street`, `cards`), `refund`(`seat`, `amount`), `reveal`(`hands`), `show`(`seat`, `cards`), `muck`(`seat`), `award`(`pot`, `amount`, `winners`), `end`.

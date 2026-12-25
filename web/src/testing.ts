@@ -114,6 +114,7 @@ export function playingState(hand: Partial<Hand> = {}): GameState {
       pots: [],
       replay: null,
       toAct: 1,
+      toCall: null,
       turnRemainingMs: 30_000,
       over: false,
       legal: {
@@ -151,6 +152,7 @@ export function allInState(): GameState {
       board: ['2c', '7d', '9h', 'Js', 'Ac'],
       pot: 0,
       toAct: null,
+      toCall: null,
       turnRemainingMs: null,
       over: true,
       legal: null,

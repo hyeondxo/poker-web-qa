@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ActionBar, type Actions } from './ActionBar';
 import { ActionLog } from './ActionLog';
 import { CardFace } from './Card';
-import { chips, clock } from './format';
+import { chips, clock, money as format, type Unit } from './format';
 import { Result } from './Result';
 import { SeatBox } from './SeatBox';
 import { navigate } from './route';
@@ -62,8 +62,10 @@ function LevelInfo({ state, elapsed }: { state: GameState; elapsed: number }) {
 
 export function Table({ state, receivedAt, rejection, send }: Actions & { state: GameState }) {
   const elapsed = useElapsed(state, receivedAt);
+  const [unit, setUnit] = useState<Unit>('chips');
   const { hand } = state;
   if (!hand) return null;
+  const money = (amount: number) => format(amount, unit, hand.bigBlind);
   // 차례인 사람의 남은 30초와 추가 시간. 봇의 차례는 서버가 시간을 주지 않는다.
   const turnLeft =
     hand.turnRemainingMs === null ? null : Math.max(0, hand.turnRemainingMs - elapsed);
@@ -83,6 +85,17 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
         {hand.number > 1 && (
           <span data-testid="previous-hand-number">이전 핸드 #{hand.number - 1}</span>
         )}
+        <button
+          type="button"
+          className="quit"
+          data-testid="unit-toggle"
+          aria-pressed={unit === 'bb'}
+          onClick={() => {
+            setUnit(unit === 'chips' ? 'bb' : 'chips');
+          }}
+        >
+          표시: {unit === 'chips' ? '칩' : 'BB'}
+        </button>
         {!state.finished && !state.aborted && (
           <button
             type="button"
@@ -113,13 +126,13 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
             })}
           </div>
           <span className="pot" data-testid="pot">
-            합계 {chips(hand.pot)}
+            합계 {money(hand.pot)}
           </span>
           {hand.pots.length > 1 && (
             <span className="pots" data-testid="side-pots">
               {hand.pots.map((pot, index) => (
                 <span key={index} data-testid={`pot-${String(index)}`}>
-                  {index === 0 ? '메인' : `사이드 ${String(index)}`} {chips(pot.amount)}
+                  {index === 0 ? '메인' : `사이드 ${String(index)}`} {money(pot.amount)}
                 </span>
               ))}
             </span>
@@ -141,6 +154,7 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
               rank={rank}
               won={hand.over ? (winnings.get(seat.seat) ?? 0) : 0}
             handOver={hand.over}
+            money={money}
               turnMs={acting && seat.extraMs !== null ? turnLeft : null}
               // 추가 시간의 원은 내 자리와, 30초를 다 써서 추가 시간을 쓰는 자리에만 둔다.
               extraMs={
@@ -158,7 +172,7 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
       </div>
 
       <div className="bottom">
-        <ActionLog state={state} />
+        <ActionLog state={state} money={money} />
         {state.finished || state.aborted ? (
           <Result state={state} />
         ) : (
@@ -168,7 +182,13 @@ export function Table({ state, receivedAt, rejection, send }: Actions & { state:
                 접속한 사람이 없어 멈췄습니다
               </p>
             )}
-            <ActionBar state={state} receivedAt={receivedAt} rejection={rejection} send={send} />
+            <ActionBar
+              state={state}
+              receivedAt={receivedAt}
+              rejection={rejection}
+              send={send}
+              money={money}
+            />
           </div>
         )}
       </div>

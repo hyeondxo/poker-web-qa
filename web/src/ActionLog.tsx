@@ -1,17 +1,17 @@
 import { useEffect, useRef } from 'react';
-import { cardText, chips } from './format';
+import { cardText, type Money } from './format';
 import type { GameState, HandEvent } from './types';
 
 const streets: Partial<Record<string, string>> = { flop: '플랍', turn: '턴', river: '리버' };
 const autos = { timeout: ' (시간 초과)', away: ' (자리 비움)' };
 
 /** 사건 하나를 기록의 줄로. 공개는 자리마다 한 줄이고, 끝(`end`)은 적지 않는다. */
-function lines(event: HandEvent, name: (seat: number) => string): string[] {
+function lines(event: HandEvent, name: (seat: number) => string, money: Money): string[] {
   const cards = (held: string[]) => `[${held.map(cardText).join(' ')}]`;
   switch (event.type) {
     case 'blind':
       return [
-        `${name(event.seat)}: ${event.blind === 'small' ? '스몰' : '빅'} 블라인드 ${chips(event.amount)}`,
+        `${name(event.seat)}: ${event.blind === 'small' ? '스몰' : '빅'} 블라인드 ${money(event.amount)}`,
       ];
     case 'action': {
       const word =
@@ -20,14 +20,14 @@ function lines(event: HandEvent, name: (seat: number) => string): string[] {
           : event.action === 'check'
             ? '체크'
             : event.action === 'call'
-              ? `콜 ${chips(event.paid)}`
-              : `${event.action === 'bet' ? '벳' : '레이즈'} ${chips(event.amount)}`;
+              ? `콜 ${money(event.paid)}`
+              : `${event.action === 'bet' ? '벳' : '레이즈'} ${money(event.amount)}`;
       return [`${name(event.seat)}: ${word}${event.auto ? autos[event.auto] : ''}`];
     }
     case 'street':
       return [`${streets[event.street] ?? event.street} ${cards(event.cards)}`];
     case 'refund':
-      return [`${name(event.seat)}: ${chips(event.amount)} 돌려받음`];
+      return [`${name(event.seat)}: ${money(event.amount)} 돌려받음`];
     case 'reveal':
       return event.hands.map((h) => `${name(h.seat)}: ${cards(h.cards)} 공개`);
     case 'show':
@@ -36,7 +36,7 @@ function lines(event: HandEvent, name: (seat: number) => string): string[] {
       return [`${name(event.seat)}: 패를 버림`];
     case 'award': {
       const pot = event.pot === 0 ? '팟' : `사이드 ${String(event.pot)}`;
-      return event.winners.map((w) => `${name(w.seat)}: ${pot}에서 ${chips(w.amount)} 획득`);
+      return event.winners.map((w) => `${name(w.seat)}: ${pot}에서 ${money(w.amount)} 획득`);
     }
     case 'end':
       return [];
@@ -44,7 +44,7 @@ function lines(event: HandEvent, name: (seat: number) => string): string[] {
 }
 
 /** 지금 핸드의 행동 기록. 상태에 든 사건만 그리므로 건너뛴 핸드가 있어도 틀린 내용이 남지 않는다. */
-export function ActionLog({ state }: { state: GameState }) {
+export function ActionLog({ state, money }: { state: GameState; money: Money }) {
   const list = useRef<HTMLOListElement>(null);
   const events = state.hand?.events ?? [];
   useEffect(() => {
@@ -58,7 +58,7 @@ export function ActionLog({ state }: { state: GameState }) {
       <h2>핸드 #{state.hand.number} 기록</h2>
       <ol ref={list}>
         {events.flatMap((event, index) =>
-          lines(event, name).map((line, part) => (
+          lines(event, name, money).map((line, part) => (
             <li key={`${String(index)}-${String(part)}`}>{line}</li>
           )),
         )}

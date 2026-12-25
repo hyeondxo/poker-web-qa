@@ -54,6 +54,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `extra-time-<자리>` | 추가 시간의 초록 원(남은 초). 내 자리와, 지금 추가 시간을 쓰는 자리에만 있음 |
 | `action-log` | 지금 핸드의 행동 기록. `data-hand`는 핸드 번호, 줄마다 `li` |
 | `seat-offline-<자리>` | `끊김`. 신호가 끊긴 사람의 자리에만 있음 |
+| `unit-toggle` | 칩과 BB 표시 전환 |
 | `table-leave` | "나가기". 누르면 자리 비움이 되고 첫 화면으로 감 |
 | `paused` | 접속한 사람이 없어 멈춤(구경하는 사람에게 보임). 행동 영역 위에 있음 |
 | `seat-won-<자리>` | 끝난 핸드에서 받은 금액(`+금액`) |
@@ -80,5 +81,16 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `amount-slider`, `amount-minus`, `amount-plus` | 슬라이더, 빅 블라인드만큼 줄이기와 늘리기 |
 | `amount-hint` | 넣은 금액이 범위를 벗어남(벳·레이즈 버튼이 꺼짐) |
 | `rejection` | 서버가 행동을 거절함. `data-reason`은 거절 코드 |
+
+미리 고르기(내 차례가 아직 오지 않았고 행동할 수 있을 때만 있음):
+
+| 이름 | 뜻 |
+|---|---|
+| `pre-actions` | 미리 고르기 영역 |
+| `pre-fold`, `pre-check-fold`, `pre-call` | 폴드, 체크/폴드, 콜(금액). 고른 것은 `aria-pressed="true"`. 내 차례가 오면 바로 보냄. 폴드도 체크할 수 있으면 체크(R11) |
+
+`pre-call`은 더 낼 금액이 있을 때만 있고, 금액이 바뀌면 풀립니다. 고른 것은 핸드나 스트리트가 바뀌어도 풀립니다.
+
+표시 단위는 왼쪽 위의 `unit-toggle`(`aria-pressed="true"`면 BB)로 바꿉니다. BB는 소수 첫째 자리까지 반올림하고 정수면 소수점이 없습니다(`12.8BB`). 블라인드, 금액 입력(`amount-input`)과 범위 안내, 서버로 보내는 값은 늘 칩입니다. 새로고침하면 칩으로 돌아옵니다.
 
 행동을 보낸 뒤에는 새 상태나 거절이 올 때까지 버튼이 꺼집니다.

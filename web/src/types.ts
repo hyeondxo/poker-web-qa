@@ -62,6 +62,8 @@ export interface Hand {
   pot: number;
   pots: { amount: number; eligible: number[] }[];
   toAct: number | null;
+  /** 내 차례가 아닐 때 콜하려면 더 낼 금액. 내 차례이거나 더 행동할 수 없으면 null */
+  toCall: number | null;
   /** 차례인 사람의 30초 가운데 남은 시간. 봇의 차례면 null */
   turnRemainingMs: number | null;
   over: boolean;

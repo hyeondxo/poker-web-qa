@@ -117,6 +117,13 @@ object SeatView:
         pots.map(p => ujson.Obj("amount" -> p.amount, "eligible" -> ints(p.eligible)))
       ),
       "toAct" -> optional(toAct)(ujson.Num(_)),
+      // 차례가 아직 오지 않은 자리가 콜하려면 더 내야 하는 금액. 미리 고르기에 쓴다. 차례이거나 더 행동할 수 없으면 `null`이다.
+      "toCall" -> optional(
+        Option.when(
+          !hand.over && hand.contenders.contains(viewer) && game.stacks(viewer) > 0 &&
+            !toAct.contains(viewer)
+        )(Betting.toCall(game, viewer))
+      )(ujson.Num(_)),
       // 차례인 사람의 30초 가운데 남은 시간. 봇의 차례와 차례가 없을 때는 `null`이다.
       "turnRemainingMs" -> optional(room.humanToAct)(_ =>
         ujson.Num((room.turnRemainingMillis - elapsed).max(0).toDouble)
