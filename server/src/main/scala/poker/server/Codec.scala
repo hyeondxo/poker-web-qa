@@ -10,8 +10,10 @@ import poker.engine.*
   * `Version`을 올리고 옛 버전을 읽는 길을 남긴다.
   */
 object Codec:
-  /** 2: 차례의 시간, 추가 시간, 자리 비움, 멈춤과 중단. 1의 기록은 그 값이 처음 값인 것으로 읽는다. */
-  val Version = 2
+  /** 2: 차례의 시간, 추가 시간, 자리 비움, 멈춤과 중단. 1의 기록은 그 값이 처음 값인 것으로 읽는다. 3: `preset` 이벤트(테스트 모드). 2의 기록은
+    * 그대로 읽는다.
+    */
+  val Version = 3
 
   def event(value: RoomEvent): ujson.Obj =
     val json = value match
@@ -23,15 +25,21 @@ object Codec:
       case RoomEvent.Game(happened) => ujson.Obj("type" -> "game", "event" -> gameEvent(happened))
       case RoomEvent.TurnSpent(millis) =>
         ujson.Obj("type" -> "turnSpent", "millis" -> millis.toDouble)
-      case RoomEvent.TimedOut(seat)  => ujson.Obj("type" -> "timedOut", "seat" -> seat)
-      case RoomEvent.AwayActed(seat) => ujson.Obj("type" -> "awayActed", "seat" -> seat)
-      case RoomEvent.Chose(seat)     => ujson.Obj("type" -> "chose", "seat" -> seat)
-      case RoomEvent.Returned(seat)  => ujson.Obj("type" -> "returned", "seat" -> seat)
-      case RoomEvent.WentAway(seat)  => ujson.Obj("type" -> "wentAway", "seat" -> seat)
-      case RoomEvent.Paused(at)      => ujson.Obj("type" -> "paused", "at" -> at.toDouble)
-      case RoomEvent.Resumed         => ujson.Obj("type" -> "resumed")
-      case RoomEvent.Aborted         => ujson.Obj("type" -> "aborted")
-      case RoomEvent.Closed          => ujson.Obj("type" -> "closed")
+      case RoomEvent.TimedOut(seat)      => ujson.Obj("type" -> "timedOut", "seat" -> seat)
+      case RoomEvent.AwayActed(seat)     => ujson.Obj("type" -> "awayActed", "seat" -> seat)
+      case RoomEvent.Chose(seat)         => ujson.Obj("type" -> "chose", "seat" -> seat)
+      case RoomEvent.Returned(seat)      => ujson.Obj("type" -> "returned", "seat" -> seat)
+      case RoomEvent.WentAway(seat)      => ujson.Obj("type" -> "wentAway", "seat" -> seat)
+      case RoomEvent.Paused(at)          => ujson.Obj("type" -> "paused", "at" -> at.toDouble)
+      case RoomEvent.Resumed             => ujson.Obj("type" -> "resumed")
+      case RoomEvent.Aborted             => ujson.Obj("type" -> "aborted")
+      case RoomEvent.Closed              => ujson.Obj("type" -> "closed")
+      case RoomEvent.Preset(spent, away) =>
+        ujson.Obj(
+          "type" -> "preset",
+          "extraSpentMs" -> longMap(spent),
+          "away" -> ints(away.toVector.sorted)
+        )
     json("v") = Version
     json
 
@@ -53,7 +61,12 @@ object Codec:
       case "resumed"   => RoomEvent.Resumed
       case "aborted"   => RoomEvent.Aborted
       case "closed"    => RoomEvent.Closed
-      case other       => sys.error(s"모르는 기록 $other")
+      case "preset"    =>
+        RoomEvent.Preset(
+          json("extraSpentMs").obj.map((k, v) => k.toInt -> v.num.toLong).toMap,
+          readInts(json("away")).toSet
+        )
+      case other => sys.error(s"모르는 기록 $other")
 
   /** 스냅샷 */
   def room(value: Room): ujson.Obj =

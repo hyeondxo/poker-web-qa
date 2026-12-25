@@ -13,6 +13,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 | `POKER_PORT` | 8080 | 서버 포트 |
 | `POKER_HAND_PAUSE_MS` | 4000 | 공개가 끝난 뒤 다음 핸드까지의 시간(밀리초). 3500보다 작으면 3500. 0이면 공개 시간도 기다리지 않고 바로 |
 | `POKER_CASSANDRA` | `127.0.0.1:9042` | Cassandra 주소 |
+| `POKER_TEST_CONFIG` | 없음 | 테스트 모드를 켜는 설정 파일. `server/test-mode.conf`. 아래 "테스트 모드" |
 | `POKER_BOT_DELAY_MS` | `1000-2000` | 봇이 행동하기 전의 시간(밀리초). `0`이면 바로 |
 
 ## 방 (HTTP)
@@ -47,7 +48,7 @@ docker compose down           # 끄기. 데이터는 볼륨에 남고 `down -v`�
 ## 저장과 복구
 
 - 토너먼트 하나를 액터 하나가 맡고(`persistenceId`는 `tournament|방 코드`), 이벤트를 저장한 뒤에만 상태를 바꿉니다. 저장에 실패하면 답하지 않고 액터를 다시 켜 저장된 기록으로 되살립니다.
-- 이벤트와 스냅샷은 `v`(형식 버전)가 있는 JSON입니다. 핸드가 끝날 때마다 스냅샷을 남깁니다. 블라인드 표나 형식을 바꾸면 버전을 올려야 옛 기록이 같게 읽힙니다.
+- 이벤트와 스냅샷은 `v`(형식 버전)가 있는 JSON입니다. 지금 버전은 3이고(테스트 모드의 `preset` 추가) 1과 2의 기록을 그대로 읽습니다. 핸드가 끝날 때마다 스냅샷을 남깁니다. 블라인드 표나 형식을 바꾸면 버전을 올려야 옛 기록이 같게 읽힙니다.
 - 저장소가 죽으면 저널과 스냅샷의 차단기(circuit breaker)가 열려 저장소에 보내지 않고, 1초마다 하나만 보내 봅니다. 액터는 200ms에서 2초까지 간격을 두고 다시 되살리고, 드라이버는 최대 2초 간격으로 다시 붙습니다(`application.conf`). 그래서 저장소가 다시 답하면 몇 초 안에 방이 돌아옵니다.
 - 되살린 방은 누군가 그 방 코드로 다시 물어볼 때 켜집니다. 레벨 시간은 마지막으로 저장한 값부터 이어 가고, 꺼져 있던 시간은 세지 않습니다.
 - 흐른 시간은 행동과 다음 핸드를 저장할 때 함께 넣습니다. 핸드의 레벨은 시작할 때 정합니다(R04).
@@ -94,6 +95,63 @@ sbt "scenario/run hand.json record.json"                             # 엔진에
 - **파일에는 덱(모든 손패와 보드)이 들어 있습니다.** 진행 중인 판의 파일은 같이 하는 사람에게 보이지 않게 합니다. 끝난 핸드만 뽑아도 덱의 순서는 그 핸드의 것입니다.
 - 출력 파일을 빼면 시나리오를 화면에 씁니다. 로그는 표준 오류로 갑니다.
 
+## 테스트 모드 (시나리오 재생)
+
+[시나리오 파일](../docs/scenario-format.md)을 서버에 넣어 재생하고 5절의 기록을 받습니다. 온라인 룰(ON), 접속, 시간, 두 탭, 서버 재시작을 다시 만들 때 씁니다. **일반 실행에서는 `/api/test` 아래의 주소가 모두 404입니다.**
+
+### 켜기
+
+저장소 맨 위에서 실행합니다. 켜지면 화면 위 가운데에 "테스트 모드"가 보입니다. 누구나 덱을 정하고 손패를 읽을 수 있으므로 사람과 게임할 때는 켜지 않습니다.
+
+```bash
+POKER_TEST_CONFIG=server/test-mode.conf sbt server/run
+curl -s localhost:8080/api/config    # {"testMode":true}
+```
+
+### 넣고 받기
+
+`POST /api/test/scenarios`의 본문에 시나리오 파일을 그대로 넣습니다.
+
+```bash
+curl -s --data-binary @server/src/test/resources/scenarios/all-events.json localhost:8080/api/test/scenarios
+curl -s --data-binary @시나리오.json "localhost:8080/api/test/scenarios?stopAt=before-call"   # 그 mark에서 멈춤
+```
+
+응답:
+
+```json
+{
+  "code": "ABC234",
+  "links": { "1": "/t/ABC234#…", "2": "/t/ABC234#…" },
+  "record": { "attempts": { … }, "marks": { … "end": { … } }, "hands": [ … ] }
+}
+```
+
+- `record`는 형식 문서 5절 그대로입니다. `end`는 마지막 사건(또는 `stopAt`의 `mark`) 뒤의 상태입니다.
+- 파일이 잘못됐거나 `action`이 거절되면 400 `{"error":"BAD_SCENARIO","message":"…"}`입니다. 위치와 이유가 들어 있습니다.
+
+`all-events.json`은 모든 사건과 `attempt`의 `tab`, `from`, `token`, `turn`을 한 번씩 씁니다. 예시로 쓰면 됩니다.
+
+### 화면으로 열기
+
+`links`의 주소를 화면 주소 뒤에 붙여 엽니다(개발 중에는 `http://localhost:5173/t/ABC234#…`).
+
+- **시계는 첫 화면이 열릴 때까지 멈춰 있습니다.** 연 때부터 실제 시간이 흐르고 봇과 다음 핸드가 움직입니다. `mark`를 보려면 `stopAt`으로 다시 넣습니다.
+- 재생을 마친 뒤의 접속은 모두 닫힙니다. 열지 않은 자리는 15초 뒤에 끊김이 됩니다. 여러 자리를 쓰면 곧이어 모두 엽니다.
+- 링크를 여는 것은 "다시 접속"이므로 그 자리의 자리 비움이 풀립니다(ON03).
+- 덱을 적지 않은 뒤의 핸드(파일에 없는 핸드)는 서버가 섞어서 나눕니다.
+
+### 재생하는 방법
+
+- 사람의 `action`, `attempt`, `connect`, `leave`, `return`은 서버가 자기 자신에게 **WebSocket으로 접속해** 보냅니다. 메시지 해석, 토큰과 차례 확인, 저장이 보통의 게임과 같습니다. 봇의 행동은 게임의 봇처럼 방의 결정 함수를 거쳐 저장합니다.
+- 시계는 `advance`로만 움직입니다. 1초씩 나누어 움직이며 접속한 자리는 신호를 보내고, 서버는 그때마다 시간 초과, 끊김, 멈춤, 중단을 살핍니다.
+- `serverRestart`는 그 방의 액터를 끄고 메모리의 상태를 버린 뒤 저장된 이벤트에서 되살립니다. 서버 프로세스는 그대로이고 다른 방에는 영향이 없습니다. 뒤에 `connect`를 적어야 다시 접속합니다.
+- 접속하지 않은 탭의 `action`, `attempt`, `leave`, `return`은 파일의 잘못으로 알립니다(`disconnect`는 연결은 두고 신호만 끊음).
+- `token: "invalid"`는 발급한 적 없는 토큰으로 `hello`를 보내 `INVALID_TOKEN`을 받는 것입니다.
+- `from`이 `seat`과 다르면 `from`의 연결이 `act`에 `seat`을 적어 보내고, 서버는 `INVALID_TOKEN`으로 거절합니다. 옛 탭의 행동은 `REPLACED_TAB`입니다.
+- 첫 핸드 뒤의 핸드는 멈춰 있으면 누가 돌아와 이어 갈 때 나눕니다.
+- 자리는 1~9를 받지만 게임의 화면은 6자리까지를 그리도록 만든 것입니다.
+
 ## 실시간 연결 (WebSocket)
 
 주소는 `ws://<서버>/ws/rooms/{code}`입니다. 토큰은 주소에 넣지 않고 첫 메시지로 보냅니다. 메시지는 JSON 글자 메시지이고 한 메시지는 2KB까지입니다. 서버는 15초마다 ping을 보냅니다.
@@ -106,7 +164,7 @@ sbt "scenario/run hand.json record.json"                             # 엔진에
 | `pong` | 없음 | `ping`의 답. 접속해 있다는 신호 |
 | `leave` | 없음 | "나가기" |
 | `return` | 없음 | 자리 비움을 풂("돌아오기") |
-| `act` | `hand`, `turn`, `action`(`fold`·`check`·`call`·`bet`·`raise`), `amount`(`bet`·`raise`만) | 내 차례의 행동. `hand`와 `turn`은 마지막 `state`의 `hand.number`, `hand.turn`. `amount`는 그 라운드에 낸 총액 |
+| `act` | `hand`, `turn`, `action`(`fold`·`check`·`call`·`bet`·`raise`), `amount`(`bet`·`raise`만) | 내 차례의 행동. `hand`와 `turn`은 마지막 `state`의 `hand.number`, `hand.turn`. `amount`는 그 라운드에 낸 총액. 선택으로 `seat`을 적을 수 있고, 이 연결의 자리가 아니면 `INVALID_TOKEN` |
 
 대기실의 조작(봇 넣기, 시작 등)은 위의 HTTP `commands`로 하고, 결과는 `state`로 옵니다.
 

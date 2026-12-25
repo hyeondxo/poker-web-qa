@@ -52,6 +52,9 @@ enum RoomEvent:
   /** 시작하지 않은 채 오래 비어 있던 방을 정리함 */
   case Closed
 
+  /** 시나리오로 시작한 판의 처음 값. 테스트 모드만 쓴다. */
+  case Preset(extraSpentMillis: Map[Int, Long], away: Set[Int])
+
 /** 방의 거절 이유. 이름이 곧 밖에 보내는 코드의 바탕이다. */
 enum RoomError(val code: String):
   case RoomNotFound extends RoomError("ROOM_NOT_FOUND")
@@ -125,9 +128,14 @@ final case class Room(
   /** 시작해서 끝나지도 멈추지도 않은 판 */
   def running: Boolean = started && !game.finished && !aborted && pausedAt.isEmpty
 
-  /** 탈락하지 않은 사람. 이 가운데 접속한 사람이 없으면 멈춘다(ON11). */
+  /** 탈락하지 않은 사람. 이 가운데 접속한 사람이 없으면 멈춘다(ON11). 칩 없이 앉아 구경만 하는 자리(시나리오의 `stack` 0)는 뺀다. */
   def remainingHumans: Iterable[Int] =
-    seats.collect { case (seat, player) if !player.bot && !game.ranks.contains(seat) => seat }
+    seats.collect {
+      case (seat, player) if !player.bot && !game.ranks.contains(seat) && playing(seat) => seat
+    }
+
+  private def playing(seat: Int): Boolean =
+    game.stacks.get(seat).forall(_ > 0) || game.hand.exists(_.players.contains(seat))
   def created: Boolean = levelDurationSec > 0 && !closed
   def started: Boolean = botSeed.isDefined
 
@@ -196,6 +204,7 @@ final case class Room(
       case RoomEvent.Resumed        => copy(pausedAt = None, turnRemainingMillis = Room.TurnMillis)
       case RoomEvent.Aborted        => copy(pausedAt = None, aborted = true)
       case RoomEvent.Closed         => copy(closed = true)
+      case RoomEvent.Preset(spent, gone) => copy(extraSpentMillis = spent, away = gone)
 
 object Room:
   val MaxSeats = 6
@@ -288,14 +297,25 @@ object Room:
       _ <- Either.cond(room.seats.size >= 2, (), RoomError.NotEnoughPlayers)
     yield
       val stacks = room.seats.keys.map(_ -> StartingStack).toMap
-      val seated =
-        decideGame(
-          room.game,
-          Command.SeatPlayers(stacks, levelDurationSec = room.levelDurationSec)
-        )
-      val afterSeating = Engine.replay(seated, room.game)
-      val dealt = decideGame(afterSeating, Command.StartHand(deck, Some(button)))
-      RoomEvent.Started(botSeed) +: (seated ++ dealt).map(RoomEvent.Game(_))
+      begin(
+        room,
+        botSeed,
+        Command.SeatPlayers(stacks, levelDurationSec = room.levelDurationSec),
+        button,
+        deck
+      )
+
+  /** 앉은 사람의 칩과 레벨을 정하고 첫 핸드를 나눈다. */
+  def begin(
+      room: Room,
+      botSeed: Long,
+      seating: Command.SeatPlayers,
+      button: Int,
+      deck: Vector[Card]
+  ): Vector[RoomEvent] =
+    val seated = decideGame(room.game, seating)
+    val dealt = decideGame(Engine.replay(seated, room.game), Command.StartHand(deck, Some(button)))
+    RoomEvent.Started(botSeed) +: (seated ++ dealt).map(RoomEvent.Game(_))
 
   /** 사람의 행동(ON09). 번호가 지난 것이면 늦은 것이고, 같은 차례에는 처음 받은 유효한 행동만 받아들인다. */
   def act(room: Room, seat: Int, hand: Int, turn: Int, action: Action): Decision =

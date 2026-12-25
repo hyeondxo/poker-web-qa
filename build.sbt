@@ -49,7 +49,7 @@ lazy val scenario = (project in file("scenario"))
   )
 
 lazy val server = (project in file("server"))
-  .dependsOn(engine, scenario % Test)
+  .dependsOn(engine, scenario)
   .settings(
     name := "poker-server",
     libraryDependencies ++= Seq(

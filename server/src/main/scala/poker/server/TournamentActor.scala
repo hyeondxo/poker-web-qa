@@ -37,8 +37,11 @@ final case class Env(
     handPauseMillis: Long = 4000,
     botDelayMillis: (Long, Long) = (1000, 2000),
     now: () => Long = Env.systemClock,
-    tickMillis: Long = 200
-)
+    tickMillis: Long = 200,
+    stage: Option[Stage] = None
+):
+  /** 시나리오를 재생하는 중이거나 화면이 열리기를 기다리는 방. 시간과 봇, 다음 핸드가 스스로 움직이지 않는다. */
+  def held: Boolean = stage.exists(_.held)
 
 object Env:
   /** 켠 때의 시각에서 뒤로 가지 않는 시계로 잰다. */
@@ -62,7 +65,8 @@ object TournamentActor:
         turn: Int,
         action: Action,
         replyTo: ActorRef[Either[RoomError, Unit]],
-        screen: Option[ActorRef[String]] = None
+        screen: Option[ActorRef[String]] = None,
+        claimed: Option[Int] = None
     )
 
     /** 시작 뒤의 "나가기" */
@@ -100,6 +104,22 @@ object TournamentActor:
     case BotTurn
     case NextHand
     case Logged(failure: Option[Throwable])
+
+    /** 시나리오 재생이 정하는 일(첫 시작, 다음 핸드, 봇의 행동). `decide`는 흐른 시간을 넣은 방을 받는다. */
+    case Script(
+        decide: Room => Either[String, Vector[RoomEvent]],
+        replyTo: ActorRef[Either[String, Unit]]
+    )
+
+    /** 시나리오 재생이 상태를 읽음 */
+    case Inspect(replyTo: ActorRef[Inspection])
+
+  /** @param stored
+    *   저장한 상태
+    * @param now
+    *   흐른 시간을 넣어 본 상태
+    */
+  final case class Inspection(stored: Room, now: Room, connected: Set[Int])
 
   private type Result = Effect[RoomEvent, Room]
 
@@ -153,7 +173,7 @@ object TournamentActor:
     private final case class Screen(tokenHash: String, order: Long)
 
     def behavior: Behavior[Msg] =
-      if env.tickMillis > 0 then timers.startTimerWithFixedDelay(Msg.Tick, env.tickMillis.millis)
+      if !env.held then startTicking()
       EventSourcedBehavior[Msg, RoomEvent, Room](
         PersistenceId("tournament", code),
         Room.empty,
@@ -173,6 +193,9 @@ object TournamentActor:
           scheduleBot(room)
           broadcast(room)
         }
+
+    private def startTicking(): Unit =
+      if env.tickMillis > 0 then timers.startTimerWithFixedDelay(Msg.Tick, env.tickMillis.millis)
 
     private def handle(room: Room, message: Msg): Result =
       message match
@@ -228,9 +251,12 @@ object TournamentActor:
               case Right(events) => save(events).thenReply(replyTo)(_ => Right(()))
           else leave(room, token, screen, replyTo)
 
-        case Msg.Act(token, hand, turn, action, replyTo, screen) =>
+        case Msg.Act(token, hand, turn, action, replyTo, screen, claimed) =>
           seatOf(room, token) match
-            case Left(error)                         => Effect.reply(replyTo)(Left(error))
+            case Left(error) => Effect.reply(replyTo)(Left(error))
+            // 남의 자리 이름으로 보낸 행동. 토큰이 그 자리의 것이 아니다.
+            case Right(seat) if claimed.exists(_ != seat) =>
+              Effect.reply(replyTo)(Left(RoomError.InvalidToken))
             case Right(_) if replaced(token, screen) =>
               Effect.reply(replyTo)(Left(RoomError.ReplacedTab))
             case Right(seat) =>
@@ -291,6 +317,18 @@ object TournamentActor:
             val timed = time.foldLeft(room)(_.apply(_))
             save(time ++ Room.nextHand(timed, env.dice.deck()))
 
+        case Msg.Script(decide, replyTo) =>
+          val time = elapsed(room)
+          decide(time.foldLeft(room)(_.apply(_))) match
+            case Left(reason)  => Effect.reply(replyTo)(Left(reason))
+            case Right(events) =>
+              if events.isEmpty then Effect.reply(replyTo)(Right(()))
+              else save(time ++ events).thenReply(replyTo)(_ => Right(()))
+
+        case Msg.Inspect(replyTo) =>
+          val now = elapsed(room).foldLeft(room)(_.apply(_))
+          Effect.reply(replyTo)(Inspection(room, now, connectedSeats(room)))
+
         case Msg.Logged(failure) =>
           failure.foreach(context.log.error("핸드 기록을 쓰지 못했습니다", _))
           Effect.none
@@ -302,7 +340,9 @@ object TournamentActor:
           if events.exists(isTiming) then since = env.now()
           // 시작할 때는 모두 접속한 것으로 보고 15초를 기다린다.
           if events.exists { case RoomEvent.Started(_) => true; case _ => false } then
-            next.remainingHumans.foreach(seat => lastSeen = lastSeen.updated(seat, env.now()))
+            next.remainingHumans
+              .filterNot(seat => env.stage.exists(_.absent(seat)))
+              .foreach(seat => lastSeen = lastSeen.updated(seat, env.now()))
           if events.contains(RoomEvent.Game(poker.engine.Event.HandEnded)) then writeHand(next)
           scheduleNext(next)
           scheduleBot(next)
@@ -337,6 +377,11 @@ object TournamentActor:
         order: Option[Long],
         replyTo: ActorRef[Either[RoomError, Int]]
     ): Result =
+      // 재생이 끝난 방은 첫 화면이 열릴 때부터 실제 시간이 흐른다.
+      if env.stage.exists(_.open()) then
+        startTicking()
+        scheduleNext(room)
+        scheduleBot(room)
       val holder = screens.find((ref, s) => s.tokenHash == tokenHash && ref != screen)
       // 다시 접속하는 탭보다 뒤에 연 탭이 자리를 갖고 있으면 물러난다. 두 탭이 서로 밀어내지 않는다.
       if order.exists(mine => holder.exists(_._2.order > mine)) then
@@ -467,12 +512,12 @@ object TournamentActor:
       Room.advance(room, (env.now() - since).max(0))
 
     private def scheduleNext(room: Room): Unit =
-      if room.betweenHands && !timers.isTimerActive(Msg.NextHand) then
+      if !env.held && room.betweenHands && !timers.isTimerActive(Msg.NextHand) then
         val pause = if room.humanDealt then Replay.pauseMillis(room, env.handPauseMillis) else 0
         timers.startSingleTimer(Msg.NextHand, Msg.NextHand, pause.millis)
 
     private def scheduleBot(room: Room): Unit =
-      if botToAct(room).isDefined && !timers.isTimerActive(Msg.BotTurn) then
+      if !env.held && botToAct(room).isDefined && !timers.isTimerActive(Msg.BotTurn) then
         val (min, max) = env.botDelayMillis
         val delay = if humansOut(room) || max <= 0 then 0L else env.dice.between(min, max)
         timers.startSingleTimer(Msg.BotTurn, Msg.BotTurn, delay.millis)

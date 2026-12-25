@@ -3,6 +3,7 @@ package poker.server
 import scala.concurrent.Future
 import scala.concurrent.duration.*
 
+import org.apache.pekko.Done
 import org.apache.pekko.actor.typed.{ActorRef, ActorSystem, Behavior}
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.actor.typed.scaladsl.AskPattern.*
@@ -17,6 +18,9 @@ object Rooms:
 
   /** 방의 액터가 할 일이 없다고 알림 */
   final case class Passivate(code: String, room: ActorRef[TournamentActor.Msg]) extends Command
+
+  /** 방의 액터를 끄고 메모리의 상태를 버린다. 다음 요청이 저장된 기록에서 되살린다. 테스트 모드의 `serverRestart`가 쓴다. */
+  final case class Restart(code: String, replyTo: ActorRef[Done]) extends Command
   private final case class Stopped(code: String) extends Command
 
   def apply(
@@ -27,6 +31,14 @@ object Rooms:
       // 끄는 중인 방으로 온 메시지. 다 꺼진 뒤에 새 액터로 보낸다.
       var waiting = Map.empty[String, Vector[TournamentActor.Msg]]
       var spawned = 0
+      var restarting = Map.empty[String, ActorRef[Done]]
+
+      def stop(code: String, child: ActorRef[TournamentActor.Msg]): Unit =
+        rooms = rooms.removed(code)
+        waiting = waiting.updated(code, Vector.empty)
+        context.watchWith(child, Stopped(code))
+        // 앞서 보낸 메시지를 모두 처리한 뒤에 멈춘다.
+        child ! TournamentActor.Msg.Stop
 
       def send(code: String, message: TournamentActor.Msg): Unit =
         waiting.get(code) match
@@ -49,21 +61,25 @@ object Rooms:
           send(code, message)
           Behaviors.same
         case Passivate(code, idle) =>
-          if rooms.get(code).contains(idle) then
-            rooms = rooms.removed(code)
-            waiting = waiting.updated(code, Vector.empty)
-            context.watchWith(idle, Stopped(code))
-            // 앞서 보낸 메시지를 모두 처리한 뒤에 멈춘다.
-            idle ! TournamentActor.Msg.Stop
+          if rooms.get(code).contains(idle) then stop(code, idle)
+          Behaviors.same
+        case Restart(code, replyTo) =>
+          rooms.get(code) match
+            case Some(child) =>
+              restarting = restarting.updated(code, replyTo)
+              stop(code, child)
+            case None => replyTo ! Done
           Behaviors.same
         case Stopped(code) =>
           val queued = waiting.getOrElse(code, Vector.empty)
           waiting = waiting.removed(code)
+          restarting.get(code).foreach(_ ! Done)
+          restarting = restarting.removed(code)
           queued.foreach(send(code, _))
           Behaviors.same
 
 /** 바깥(HTTP, WebSocket)에서 방에 묻는 곳 */
-final class RoomService(rooms: ActorRef[Rooms.Command], dice: Dice, handLog: HandLog)(using
+final class RoomService(val ref: ActorRef[Rooms.Command], dice: Dice, handLog: HandLog)(using
     system: ActorSystem[?]
 ):
   import TournamentActor.Msg
@@ -96,9 +112,10 @@ final class RoomService(rooms: ActorRef[Rooms.Command], dice: Dice, handLog: Han
       hand: Int,
       turn: Int,
       action: Action,
-      screen: ActorRef[String]
+      screen: ActorRef[String],
+      claimed: Option[Int]
   ): Future[Either[RoomError, Unit]] =
-    existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _, Some(screen))))
+    existing(code)(c => ask(c, Msg.Act(token, hand, turn, action, _, Some(screen), claimed)))
 
   def leave(
       code: String,
@@ -109,7 +126,7 @@ final class RoomService(rooms: ActorRef[Rooms.Command], dice: Dice, handLog: Han
 
   /** 화면에서 신호가 옴(ON05). 답은 없다. */
   def signal(code: String, screen: ActorRef[String]): Unit =
-    rooms ! Rooms.Deliver(code.toUpperCase(java.util.Locale.ROOT), Msg.Signal(screen))
+    ref ! Rooms.Deliver(code.toUpperCase(java.util.Locale.ROOT), Msg.Signal(screen))
 
   def comeBack(code: String, token: String): Future[Either[RoomError, Unit]] =
     existing(code)(c => ask(c, Msg.Return(token, _)))
@@ -140,4 +157,4 @@ final class RoomService(rooms: ActorRef[Rooms.Command], dice: Dice, handLog: Han
       case _              => Future.successful(Left(RoomError.RoomNotFound))
 
   private def ask[A](code: String, message: ActorRef[A] => Msg): Future[A] =
-    rooms.ask[A](reply => Rooms.Deliver(code, message(reply)))
+    ref.ask[A](reply => Rooms.Deliver(code, message(reply)))

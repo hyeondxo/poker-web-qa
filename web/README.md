@@ -37,6 +37,7 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm build
 | `add-bot-<자리>`, `remove-bot-<자리>` | 봇 추가(빈자리), 봇 빼기. 방장에게만 보임. 봇은 번호가 가장 작은 빈자리에 앉음 |
 | `invite-qr`, `invite-url`, `copy-invite`, `copy-result` | 초대 QR 코드, 직접 복사할 주소, 복사 버튼, 복사 결과 |
 | `start-button`, `leave-button` | 시작(방장), 나가기(시작 전) |
+| `test-mode` | "테스트 모드" 표시. 테스트 모드로 켠 서버에서만 모든 화면의 위 가운데에 보임 |
 | `offline`, `fatal-error` | 서버에 다시 접속하는 중, 이 링크를 쓸 수 없음 |
 | `replaced`, `reopen-here` | 같은 자리를 다른 탭에서 열어 물러난 화면, "이 탭에서 이어 하기"(누르면 새로 연 탭이 됨) |
 

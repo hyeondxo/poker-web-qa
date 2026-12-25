@@ -3,6 +3,7 @@ package poker.server
 import java.net.URI
 import java.net.http.{HttpClient, HttpRequest, HttpResponse}
 import java.util.concurrent.CompletionException
+import java.util.concurrent.atomic.AtomicReference
 
 import scala.concurrent.{Await, Future}
 import scala.concurrent.duration.*
@@ -24,6 +25,9 @@ final class TestServer(val port: Int):
       send(request(path).POST(HttpRequest.BodyPublishers.ofString(body)).build())
     (status, ujson.read(text))
 
+  def postRaw(path: String, body: String): (Int, String) =
+    send(request(path).POST(HttpRequest.BodyPublishers.ofString(body)).build())
+
   private def request(path: String) =
     HttpRequest.newBuilder(URI.create(s"http://127.0.0.1:$port$path"))
 
@@ -39,9 +43,28 @@ object TestServer:
   def using(body: TestServer => Unit): Unit =
     start(env => Rooms(TournamentActor(_, env, _)), MemoryHandLog())(body)
 
-  private def start(rooms: Env => Behavior[Rooms.Command], handLog: HandLog)(
-      body: TestServer => Unit
-  ): Unit =
+  /** 테스트 모드를 켠 서버 */
+  def testing(body: TestServer => Unit): Unit =
+    val bench = AtomicReference[TestBench]()
+    start(
+      env =>
+        Behaviors.setup: context =>
+          bench.set(TestBench(env.dice)(using context.system))
+          Rooms((code, idle) => TournamentActor(code, bench.get.env(code, env), idle))
+      ,
+      MemoryHandLog(),
+      () => {
+        // 액터 시스템이 켜지며 만든다.
+        while bench.get == null do Thread.sleep(5)
+        Some(bench.get)
+      }
+    )(body)
+
+  private def start(
+      rooms: Env => Behavior[Rooms.Command],
+      handLog: HandLog,
+      test: () => Option[TestBench] = () => None
+  )(body: TestServer => Unit): Unit =
     val env = Env(Dice(), handLog, handPauseMillis = 0, botDelayMillis = (0, 0))
     given system: ActorSystem[Rooms.Command] = ActorSystem(
       rooms(env),
@@ -50,7 +73,7 @@ object TestServer:
     )
     try
       val service = RoomService(system, env.dice, env.handLog)
-      val binding = Await.result(HttpServer.start("127.0.0.1", 0, service), 10.seconds)
+      val binding = Await.result(HttpServer.start("127.0.0.1", 0, service, test()), 10.seconds)
       try body(TestServer(binding.localAddress.getPort))
       finally Await.result(binding.terminate(3.seconds), 10.seconds): Unit
     finally

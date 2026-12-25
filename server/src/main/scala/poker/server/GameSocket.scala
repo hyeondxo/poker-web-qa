@@ -121,7 +121,8 @@ object GameSocket:
             keep(token)
           case (Some(own), Some(hand), Some(turn), Some(chosen)) =>
             rooms
-              .act(code, own, hand, turn, chosen, screen)
+              // `seat`은 적지 않아도 된다. 적었는데 이 연결의 자리가 아니면 거절한다.
+              .act(code, own, hand, turn, chosen, screen, int("seat"))
               .map(_.left.foreach(error => reject(error.code)))
               // 저장 결과를 알 수 없으면 거절이라고 답하지 않는다. 되살린 상태가 다시 간다.
               .recover { case _ => () }

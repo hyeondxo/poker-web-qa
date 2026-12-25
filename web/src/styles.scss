@@ -684,6 +684,23 @@ button.primary {
   }
 }
 
+// 테스트 모드 표시. 정보 칸과 버튼을 가리거나 누름을 막지 않게 위 가운데에 작게 둔다.
+.test-mode {
+  position: fixed;
+  z-index: 10;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: #8a2f2f;
+  color: #fff;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 // 휴대폰 세로 화면(375px부터). 시안의 휴대폰 배치: 위에 정보, 가운데 세로 테이블, 아래에 폭을 채운 행동 버튼.
 // 앞의 규칙을 덮어야 하므로 파일의 마지막에 둔다.
 @media (width <= 700px) {
