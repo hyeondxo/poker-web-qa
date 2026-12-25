@@ -106,10 +106,16 @@ class GameSocketSuite extends munit.FunSuite:
 
       for (seat, screen) <- screens do
         val other = 3 - seat
-        for text <- screen.received if ujson.read(text)("type").str == "state" do
-          val message = ujson.read(text)
+        // 덱과 토큰은 상태가 아닌 메시지(welcome, ping)에도 없어야 한다.
+        for text <- screen.received do
           assert(!text.contains("deck") && !text.contains("tokenHash"), text)
           assert(!tokens.values.exists(text.contains), "토큰이 메시지에 있음")
+          assert(
+            ujson.read(text)("type").str == "state" || cardPattern.findFirstIn(text).isEmpty,
+            text
+          )
+        for text <- screen.received if ujson.read(text)("type").str == "state" do
+          val message = ujson.read(text)
           val shown = message("hand")("events").arr.exists(e =>
             e("type").str == "reveal" ||
               (e("type").str == "show" && e("seat").num == other)
