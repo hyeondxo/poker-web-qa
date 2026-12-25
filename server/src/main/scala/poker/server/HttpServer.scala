@@ -2,7 +2,7 @@ package poker.server
 
 import java.io.File
 import java.util.concurrent.{CompletionException, TimeoutException}
-import scala.concurrent.{blocking, Future}
+import scala.concurrent.Future
 import scala.concurrent.duration.*
 import scala.util.Try
 
@@ -62,15 +62,14 @@ object HttpServer:
     )
 
   /** 화면의 주소(`/`, `/t/<코드>`)에는 index.html을, `/assets` 아래에는 파일을 준다. `/api`와 `/ws`의 없는 주소는 그대로 404다.
+    * 주소를 먼저 맞춘 뒤 방법을 본다. 거꾸로면 없는 주소의 POST가 "방법이 틀림"(405)이 된다.
     */
   private def screen(dir: File): Route =
     val index = File(dir, "index.html")
-    get(
-      concat(
-        pathSingleSlash(getFromFile(index)),
-        path("t" / Segment)(_ => getFromFile(index)),
-        pathPrefix("assets")(getFromDirectory(File(dir, "assets").getPath))
-      )
+    concat(
+      pathSingleSlash(get(getFromFile(index))),
+      path("t" / Segment)(_ => get(getFromFile(index))),
+      pathPrefix("assets")(get(getFromDirectory(File(dir, "assets").getPath)))
     )
 
   def start(
@@ -96,10 +95,13 @@ object HttpServer:
         withRequestTimeout(10.minutes)(
           parameter("stopAt".optional) { stopAt =>
             entity(as[String]) { text =>
-              // 재생은 답을 기다리며 스레드를 막으므로 따로 둔 곳에서 돈다.
+              // 재생은 답을 기다리며 스레드를 막으므로 재생만 쓰는 곳에서 돈다. 막힘 전용 디스패처를 같이 쓰면, 자기 서버에
+              // 접속할 때의 주소 조회(Pekko의 inet-address)가 같은 스레드를 기다려 서로 막힌다(Issue 51).
               val played =
-                Future(blocking(bench.run(rooms.ref, text, stopAt)))(using
-                  system.dispatchers.lookup(DispatcherSelector.blocking())
+                Future(bench.run(rooms.ref, text, stopAt))(using
+                  system.dispatchers.lookup(
+                    DispatcherSelector.fromConfig("poker.replay-dispatcher")
+                  )
                 )
               onSuccess(played) {
                 case Left(message) =>

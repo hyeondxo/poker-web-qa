@@ -2,7 +2,8 @@ package poker.server
 
 import java.net.URI
 import java.net.http.{HttpClient, WebSocket}
-import java.util.concurrent.{CompletionStage, LinkedBlockingQueue, TimeUnit}
+import java.util.concurrent.{CompletionStage, Executors, LinkedBlockingQueue, TimeUnit}
+import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.concurrent.duration.*
 import scala.io.Source
 
@@ -23,6 +24,21 @@ class TestModeSuite extends munit.FunSuite:
       assertEquals(server.postRaw("/api/test/scenarios", AllEvents)._1, 404)
       assertEquals(server.postRaw("/api/test/scenarios?stopAt=start", AllEvents)._1, 404)
       assertEquals(ujson.read(server.get("/api/config")._2)("testMode").bool, false)
+    }
+
+  test("막 켠 서버에 시나리오를 한꺼번에 48개 넣어도 모두 200(Issue 51)"):
+    val scenario =
+      """{"formatVersion":1,"name":"p","seats":[{"seat":1,"stack":3000},{"seat":2,"stack":3000}],
+        |"button":1,"level":2,
+        |"hands":[{"deck":[],"events":[{"type":"action","seat":1,"action":"fold"}]}]}""".stripMargin
+    TestServer.testing { server =>
+      val pool = Executors.newFixedThreadPool(48)
+      try
+        given ExecutionContext = ExecutionContext.fromExecutor(pool)
+        val posts = Vector.fill(48)(Future(server.postRaw("/api/test/scenarios", scenario)._1))
+        val statuses = Await.result(Future.sequence(posts), 90.seconds)
+        assertEquals(statuses, Vector.fill(48)(200))
+      finally pool.shutdown()
     }
 
   test("ON01 ON03 ON05 ON07 ON08 ON09 ON10 ON11 모든 사건을 재생해 5절의 기록을 받음"):

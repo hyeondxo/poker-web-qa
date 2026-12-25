@@ -20,6 +20,9 @@ final class TestServer(val port: Int):
 
   def get(path: String): (Int, String) = send(request(path).build())
 
+  def status(method: String, path: String): Int =
+    send(request(path).method(method, HttpRequest.BodyPublishers.noBody()).build())._1
+
   def post(path: String, body: String): (Int, ujson.Value) =
     val (status, text) =
       send(request(path).POST(HttpRequest.BodyPublishers.ofString(body)).build())
