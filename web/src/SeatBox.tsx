@@ -13,6 +13,8 @@ interface Props {
   won: number;
   /** 차례인 사람의 30초 가운데 남은 시간. 시간 막대를 그리지 않으면 null */
   turnMs: number | null;
+  /** 핸드가 끝났는지. 끝났는데 칩이 없으면 탈락이다(중단된 판은 순위가 없음). */
+  handOver: boolean;
   /** 남은 추가 시간. 초록 원을 그리지 않으면 null */
   extraMs: number | null;
 }
@@ -22,10 +24,10 @@ const TURN_MS = 30_000;
 const EXTRA_MS = 60_000;
 
 /** 자리 하나: 아바타, 카드, 이름표, 그 앞의 칩 */
-export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, extraMs }: Props) {
+export function SeatBox({ seat, style, me, acting, button, rank, won, turnMs, extraMs, handOver }: Props) {
   const id = String(seat.seat);
   // 순위가 정해졌으면 마지막 핸드에 카드를 받았어도 탈락한 자리다.
-  const out = seat.stack === 0 && (!seat.inHand || rank !== undefined);
+  const out = seat.stack === 0 && (!seat.inHand || rank !== undefined || handOver);
   const allIn = seat.stack === 0 && seat.inHand && !seat.folded;
   const status = out
     ? rank === undefined

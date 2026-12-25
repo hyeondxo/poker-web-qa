@@ -38,11 +38,9 @@ test('멈췄거나 중단된 판의 시간은 가지 않는다', () => {
   for (const stopped of [{ paused: true }, { aborted: true }]) {
     const view = draw({ ...playingState(), ...stopped });
     pass(20_000);
-    expect([bar(), extra(), screen.getByTestId('level-time').textContent]).toEqual([
-      '30',
-      '60',
-      '3:00',
-    ]);
+    expect([bar(), screen.getByTestId('level-time').textContent]).toEqual(['30', '3:00']);
+    // 중단된 판에는 추가 시간의 원도 없다.
+    expect(screen.queryByTestId('extra-time-1') === null).toBe('aborted' in stopped);
     view.unmount();
   }
 });
