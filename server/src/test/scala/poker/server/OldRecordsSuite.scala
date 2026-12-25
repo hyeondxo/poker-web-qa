@@ -37,3 +37,15 @@ class OldRecordsSuite extends munit.FunSuite:
     val written = Codec.room(room)
     assertEquals(written("v").num.toInt, Codec.Version)
     assertEquals(Codec.readRoom(ujson.read(ujson.write(written))), room)
+
+  test("버전 2의 이벤트는 버전 3의 서버가 그대로 읽는다"):
+    val events = Vector(
+      RoomEvent.TurnSpent(1000),
+      RoomEvent.TimedOut(2),
+      RoomEvent.Paused(5),
+      RoomEvent.Game(Event.HandEnded)
+    )
+    for event <- events do
+      val json = Codec.event(event)
+      json("v") = 2
+      assertEquals(Codec.readEvent(json), event)

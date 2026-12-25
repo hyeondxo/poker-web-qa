@@ -1,0 +1,76 @@
+{
+  "formatVersion": 1,
+  "name": "all-events",
+  "seats": [
+    { "seat": 1, "stack": 3000 },
+    { "seat": 2, "stack": 3000 },
+    { "seat": 3, "stack": 3000, "kind": "bot" },
+    { "seat": 4, "stack": 3000, "connected": false, "extraTimeSec": 10 },
+    { "seat": 5, "stack": 3000, "away": true }
+  ],
+  "button": 1,
+  "level": 1,
+  "levelDurationSec": 180,
+  "levelRemainingSec": 100,
+  "hands": [
+    {
+      "deck": ["As", "Ks", "7d", "2c", "Qs", "Ah", "Kh", "7c", "2d", "Qh", "Jd", "9c", "4h", "3s", "8d"],
+      "events": [
+        { "type": "mark", "name": "start" },
+        { "type": "return", "seat": 5 },
+        { "type": "attempt", "id": "bad-token", "seat": 4, "action": "call", "token": "invalid" },
+        { "type": "connect", "seat": 4 },
+        { "type": "advance", "seconds": 35 },
+        { "type": "mark", "name": "extra-time" },
+        { "type": "advance", "seconds": 5 },
+        { "type": "attempt", "id": "late", "seat": 4, "action": "call", "turn": "last" },
+        { "type": "action", "seat": 5, "action": "fold" },
+        { "type": "attempt", "id": "not-turn", "seat": 2, "action": "call" },
+        { "type": "attempt", "id": "other-name", "seat": 1, "from": 2, "action": "call" },
+        { "type": "connect", "seat": 1, "tab": "second" },
+        { "type": "attempt", "id": "old-tab", "seat": 1, "action": "call" },
+        { "type": "attempt", "id": "below-minimum", "seat": 1, "action": "raise", "amount": 60, "tab": "second" },
+        { "type": "attempt", "id": "too-many-chips", "seat": 1, "action": "raise", "amount": 9000, "tab": "second" },
+        { "type": "action", "seat": 1, "action": "call", "tab": "second" },
+        { "type": "disconnect", "seat": 2 },
+        { "type": "advance", "seconds": 15 },
+        { "type": "mark", "name": "cut" },
+        { "type": "connect", "seat": 2 },
+        { "type": "mark", "name": "back" },
+        { "type": "action", "seat": 2, "action": "call" },
+        { "type": "attempt", "id": "bot", "seat": 3, "action": "check" },
+        { "type": "serverRestart" },
+        { "type": "mark", "name": "restarted" },
+        { "type": "connect", "seat": 1 },
+        { "type": "connect", "seat": 2 },
+        { "type": "connect", "seat": 4 },
+        { "type": "connect", "seat": 5 },
+        { "type": "mark", "name": "resumed" },
+        { "type": "leave", "seat": 2 },
+        { "type": "mark", "name": "left" },
+        { "type": "action", "seat": 3, "action": "check" },
+        { "type": "action", "seat": 1, "action": "bet", "amount": 100 },
+        { "type": "action", "seat": 3, "action": "call" },
+        { "type": "connect", "seat": 2 },
+        { "type": "action", "seat": 3, "action": "check" },
+        { "type": "action", "seat": 1, "action": "check" },
+        { "type": "action", "seat": 3, "action": "check" },
+        { "type": "action", "seat": 1, "action": "check" },
+        { "type": "advance", "seconds": 50 }
+      ]
+    },
+    {
+      "deck": [],
+      "events": [
+        { "type": "mark", "name": "second-hand" },
+        { "type": "disconnect", "seat": 1 },
+        { "type": "disconnect", "seat": 2 },
+        { "type": "disconnect", "seat": 4 },
+        { "type": "disconnect", "seat": 5 },
+        { "type": "advance", "seconds": 15 },
+        { "type": "mark", "name": "paused" },
+        { "type": "advance", "seconds": 1800 }
+      ]
+    }
+  ]
+}

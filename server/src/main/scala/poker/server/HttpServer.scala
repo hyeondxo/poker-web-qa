@@ -1,11 +1,12 @@
 package poker.server
 
 import java.util.concurrent.{CompletionException, TimeoutException}
-import scala.concurrent.Future
+import scala.concurrent.{blocking, Future}
+import scala.concurrent.duration.*
 import scala.util.Try
 
 import com.datastax.oss.driver.api.core.DriverException
-import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.actor.typed.{ActorSystem, DispatcherSelector}
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.Http.ServerBinding
 import org.apache.pekko.http.scaladsl.model.*
@@ -14,9 +15,14 @@ import org.apache.pekko.http.scaladsl.server.{ExceptionHandler, Route}
 
 object HttpServer:
 
-  def route(rooms: RoomService)(using ActorSystem[?]): Route =
+  /** @param test
+    *   테스트 모드면 시나리오를 재생하는 곳. 없으면 `/api/test` 아래의 주소는 모두 404다.
+    */
+  def route(rooms: RoomService, test: Option[TestBench] = None)(using ActorSystem[?]): Route =
     concat(
       path("health")(get(complete("OK"))),
+      path("api" / "config")(get(ok(ujson.Obj("testMode" -> test.isDefined)))),
+      test.fold[Route](reject)(bench => pathPrefix("api" / "test")(testApi(rooms, bench))),
       path("ws" / "rooms" / Segment)(code => GameSocket.route(rooms, code)),
       pathPrefix("api" / "rooms")(handleExceptions(unknownResult)(api(rooms)))
     )
@@ -36,10 +42,46 @@ object HttpServer:
       case wrapped: CompletionException             => noAnswer(wrapped.getCause)
       case _                                        => false
 
-  def start(host: String, port: Int, rooms: RoomService)(using
+  def start(host: String, port: Int, rooms: RoomService, test: Option[TestBench] = None)(using
       system: ActorSystem[?]
   ): Future[ServerBinding] =
-    Http().newServerAt(host, port).bind(route(rooms))
+    Http()
+      .newServerAt(host, port)
+      .bind(route(rooms, test))
+      .map { binding =>
+        test.foreach(_.port = binding.localAddress.getPort)
+        binding
+      }(using system.executionContext)
+
+  private def testApi(rooms: RoomService, bench: TestBench)(using
+      system: ActorSystem[?]
+  ): Route =
+    path("scenarios")(
+      post(
+        withRequestTimeout(10.minutes)(
+          parameter("stopAt".optional) { stopAt =>
+            entity(as[String]) { text =>
+              // 재생은 답을 기다리며 스레드를 막으므로 따로 둔 곳에서 돈다.
+              val played =
+                Future(blocking(bench.run(rooms.ref, text, stopAt)))(using
+                  system.dispatchers.lookup(DispatcherSelector.blocking())
+                )
+              onSuccess(played) {
+                case Left(message) =>
+                  respond(
+                    StatusCodes.BadRequest,
+                    ujson.Obj("error" -> "BAD_SCENARIO", "message" -> message)
+                  )
+                case Right(result) =>
+                  val links = ujson.Obj()
+                  result.links.foreach((seat, link) => links(seat.toString) = link)
+                  ok(ujson.Obj("code" -> result.code, "links" -> links, "record" -> result.record))
+              }
+            }
+          }
+        )
+      )
+    )
 
   private def api(rooms: RoomService): Route =
     concat(
